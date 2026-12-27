@@ -1,0 +1,19 @@
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+main.pdf
+# Lean
+.lake/
+# Python
+__pycache__/
+# C
+numerics/three_loops/three_loops
+numerics/three_loops/split_diagrams
+*.exe
+*.obj

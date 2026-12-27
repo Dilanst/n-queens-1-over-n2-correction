@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite this repository and the paper it accompanies."
+title: "Lean formalization of the paper “The 1/n² correction to the canonical n-queens predictor”"
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: "Mejia"
+    given-names: "Dilan Steven"
+references:
+  - type: article
+    title: "The 1/n² correction to the canonical n-queens predictor"
+    authors:
+      - family-names: "Mejia"
+        given-names: "Dilan Steven"
+    year: 2026
+    doi: "10.5281/zenodo.25677209"
+    url: "https://github.com/Dilanst/n-queens-1-over-n2-correction"
