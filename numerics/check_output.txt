@@ -1,0 +1,26 @@
+Columns: n, d_0(n), T_2(n), and the differences from two_loops.csv.
+
+$ python3 cost_one.py --check 24 25 31 36 47 60
+  24  -0.039295121670357  0.443061833965956   differences 1e-13 6e-15
+  25  -0.037443762818016  0.441999523912853   differences 1e-13 8e-14
+  31  -0.036797219920997  0.441629569548824   differences 9e-14 1e-13
+  36  -0.037233902258041  0.441964102897257   differences 1e-13 8e-15
+  47  -0.036108618532834  0.441252820038596   differences 1e-13 2e-13
+  60  -0.036173193613783  0.441396684467643   differences 1e-13 1e-14
+
+Columns: n, T_3(n), and the difference from three_loops.csv.
+
+$ python3 three_loops.py 8 11 12 16 20 24
+   8  -0.284467787825   difference 5e-11
+  11  -0.276976459607   difference 6e-11
+  12  -0.218277897818   difference 7e-11
+  16  -0.156279954900   difference 4e-11
+  20  -0.139246291768   difference 2e-11
+  24  -0.156078727711   difference 4e-11
+
+Columns: n, log Q_pred(n) and n A_n.
+
+$ python3 stationary_term.py 24 60 107
+  24  33.043619718172  -0.086685177439
+  60  132.917079456408  -0.050903676739
+ 107  296.174392389113  -0.043396036170
