@@ -27,3 +27,4 @@ the decimals of c₂ are outside it.
 ## License
 
 The code in `lean/` and `numerics/` is distributed under the MIT License.
+The exception is the folder `lean/fuentes/SoporteL2/`: its three modules come from Mathlib and keep the Apache License 2.0.
