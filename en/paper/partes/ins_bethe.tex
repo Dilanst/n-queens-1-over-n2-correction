@@ -1,0 +1,60 @@
+\subsection{Comparison at an exterior state}
+
+The potential is built on the Poisson masses, whereas the predictor \(L(B)\) uses the Bethe weights. The
+next lemma shows that the two agree up to \(O(1/s)\) on the boards of the process. It is used in
+Appendix~\ref{sec:transferencia} for the boards of first exit, on which the discrepancy has reached the
+threshold.
+
+\begin{lema}\label{lem:compare}
+For an exterior parent and each child given by an actual choice, including a child of first exit, the
+Bethe predictor is defined and for fixed \(J\ge0\)
+\[
+ P_J(B)-L(B)=O_{b,J}(s^{-1}).
+\]
+For \(J\ge2\) we also have \(P_J(B)-P_2(B)=O_{b,J}(s^{-3})\).
+\end{lema}
+
+\begin{proof}
+The common row domain gives a balanced Poisson point at each of these children. To recover the Bethe
+point, replace each scaled site mass \(y=P_e e^{u_e^{\mathsf T}v}\) in the margin map by the small
+solution of \(t(1-t)^3=y\), and keep the exponential weights of the vacancies. This branch is \(y+O(y^2)\)
+with derivative \(1+O(y)\). By diffusion, the residual and the change of the Jacobian are \(O_b(1/s)\) in
+row norm, and the second derivative remains bounded. The same contraction as before gives
+\eqref{eq:bethe-poisson-local} in the child. By the scaling equations the solution is stationary, and it
+is unique because the entropy is strictly concave on \(p_e<1/4\).
+
+Let \(X=(P,h^P)\), \(x=(p,h)\), and \(H_0(x)=-\sum_a x_a\log x_a-3s\). Both mass vectors sum to \(|O|-s\),
+counting the \(2s\) occupied oblique incidences. The original weights are one, so \(\mathcal P=H_0(X)\)
+and \(\sum_a(x_a-X_a)\log X_a=0\) by balance. Thus
+\[
+ H_0(X)-H_0(x)=
+ \sum_a X_a\left(\frac{x_a}{X_a}\log\frac{x_a}{X_a}
+                         -\frac{x_a}{X_a}+1\right)=O_b(s^{-1}),
+\]
+where we have used the relative estimate, which holds even for small site masses. Put
+\(M_2=\sum_e p_e^2\). Since \(\sum_e p_e^3=O_b(1/s)\), the Bethe entropy and the local prefactor in
+\eqref{eq:finite} are respectively \(H_0(x)+3M_2/2+O_b(1/s)\) and \(3M_2+O_b(1/s)\).
+
+Let \(\Delta=S_B-G(X)\), where \(S_B\) is the residual response matrix in \eqref{eq:finite}. Its
+off-diagonal entries are \(O_b(s^{-2})\) by \eqref{eq:bethe-poisson-local} and the crossing rule. On the
+diagonal, balance gives
+\[
+ \Delta_{ii}=\sum_{e\ni i}\frac{3p_e^2}{1-4p_e},\qquad
+ \tr\Delta=12M_2+O_b(s^{-1}).
+\]
+Hence \(\|\Delta\|_\infty=O_b(1/s)\), and the total absolute sum is bounded. For \(0\le t\le1\) the
+entries of the inverse of \(W+t\Delta\) differ from those of \(I\) by \(O_b(1/s)\), by
+\eqref{eq:inverse-local}. Integrating the trace of this inverse against \(\Delta\) gives
+\[
+ \log\det(S_B+\Pi)-\log\det W=12M_2+O_b(s^{-1}).
+\]
+Both matrices restore the same null direction. Adding the three corrections gives
+\[
+ L(B)=H_0(X)-\tfrac12\log\det W+\tfrac12\log(4\pi s)
+       +(\tfrac32+3-6)M_2+O_b(s^{-1}).
+\]
+In \eqref{eq:potential}, Stirling's formula gives the same logarithmic normalization, and
+\(\mathcal B_0(X)=-3M_2/2+O_b(s^{-1})\) by Lemma~\ref{lem:cost}. The terms of positive cost are
+\(O_{b,J}(s^{-1})\) by the same lemma, which proves the first assertion. For the second, the difference
+\(P_J-P_2\) contains only terms of cost at least three.
+\end{proof}

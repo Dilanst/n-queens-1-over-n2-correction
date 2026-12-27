@@ -1,0 +1,49 @@
+\subsection{Choice of the auxiliary order}\label{sec:aux}
+Fix the cut-off and the constants in the diffusion, vacancy and gap bounds as above, so that
+\(\eta,\lambda\), \(\alpha_{\rm face}\) and \(\alpha_{\rm ext}\) are already determined. Let
+\(\sigma=5\log_R\mathcal L\) and take \(J\ge2\) large enough that
+\begin{equation}\label{eq:budgets}
+ \lambda(J+1)\ge3+\sigma,\quad
+ \alpha_{\rm face}(J+1)\ge4+\sigma,\quad
+ \alpha_{\rm ext}(J+1)\ge4 .
+\end{equation}
+These conditions allow for two losses. Adding the errors of up to \(n\) rows can cost one power of \(n\),
+and extending the estimates from small sets of active rows to all the rows costs a factor \(m^\sigma\).
+The number three in~\eqref{eq:budgets} is the order of the remainder in~\eqref{eq:T}. The additional unit
+compensates for the first loss, and \(\sigma\) for the second.
+
+With these choices made, let \(n\) grow. Two degrees appear, and they have different purposes. The degree
+\(\lceil(J+2)\log_2 n\rceil\), at which the local expansions are truncated, is eventually smaller than the
+size of every board in the tree of the small faces. The degree of interpolation is \(d=\lceil5\log_R
+m\rceil\), which gives \(\mathcal L^d\le\mathcal L m^\sigma\) and \(R^{-d}\le m^{-5}\).
+Equations~\eqref{eq:small} and~\eqref{eq:scalar} now yield
+\begin{equation}\label{eq:arrived}
+ |\log Y_\tau|\le C_{b,J}\left(m^{-3}+m^{2+\sigma}e^{-c_*\eta m}
+                                  +m^2m^{-5}\right)
+                 =O_b(n^{-3})\quad\text{on }H.
+\end{equation}
+Returning from the scaled weights of the arrival mask to the original weights does not change this error.
+
+\begin{proposicion}[Transfer at a single cut-off]\label{prop:transfer}
+For this choice of \(b\), equation~\eqref{eq:T} holds.
+\end{proposicion}
+\begin{proof}
+By Lemma~\ref{lem:weight} the mean of \(W_\tau\) differs from one by \(O_b(n^{-3})\), since
+\(\sum_{s>m}s^{-4}\le1/(3m^3)\). Use~\eqref{eq:arrived} on \(H\) and~\eqref{eq:exit} on \(H^c\). The
+pointwise bound on \(W_\tau\) and~\eqref{eq:macro} give
+\[
+ \begin{split}
+ |\mathbb E_{\rm B}(W_\tau Y_\tau)-1|
+ &\le |\mathbb E_{\rm B} W_\tau-1|
+       +(e^{C_b n^{-3}}-1)\mathbb E_{\rm B} W_\tau\\
+ &\quad+C_{b,J}e^{-c_b n}\left(1+e^{C_{b,J}(1+n^{2/3})}\right)
+ =O_b(n^{-3}).
+ \end{split}
+\]
+Thus the expectation is positive for large \(n\), and we can take logarithms in~\eqref{eq:change}. On the
+initial board, each fixed cost \(j\ge3\) contributes \(O_j(n^{-j})\) to both terms of the difference
+in~\eqref{eq:potential}. Dropping the finitely many costs from \(3\) to \(J\) gives~\eqref{eq:T}.
+\end{proof}
+
+The cut-off \(b\) is fixed, and no limit in \(b\) is taken. Because of the order in which the parameters
+are chosen, the threshold in \(n\) may be very large, and the proof gives no effective bound for it.

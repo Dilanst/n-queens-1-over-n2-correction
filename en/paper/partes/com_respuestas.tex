@@ -1,0 +1,52 @@
+\subsection{The two responses needed for the second coefficient}
+
+We now write \(d_0\) and \(d_1\) explicitly. In either measure let \(p,u,z\) denote the values at \(t=0\),
+and let \(p_i,z_i,S_i\) denote the Taylor coefficients of degree \(i\). In this subsection \(A\) and \(B\)
+are the first two coefficients of \(D(t)\), regarded as diagonal matrices or as the vectors of their
+entries, and all powers of vectors are taken componentwise. Equation~\eqref{eq:profile-disc} gives
+\begin{equation}\label{eq:response-equations}
+\begin{aligned}
+ A&=3\mathcal R(p^2),& Gz_1&=-A,& p_1&=p\mathcal T z_1+3p^2,\\
+ B&=3\mathcal R(2pp_1+4p^3),& Gz_2&=-\mathcal R F-Uz_1^2/2,&
+ p_2&=p\mathcal T z_2+F,
+\end{aligned}
+\end{equation}
+where \(F=p(\mathcal T z_1)^2/2+6pp_1-3p^3\), and \(G\) denotes the margin derivative in the chosen
+measure. These equations follow by comparing \(p(t)-3tp(t)^2+3t^2p(t)^3\) with the exponential through
+degree two and then expanding the margins. Both linear systems are solved in the gauge
+of~\eqref{eq:profile-disc}. In the discrete measure the crossing weights of \(S_1,S_2\), before division
+by \(n\), are \(p_1+3p^2\) and \(p_2+6pp_1+12p^3\), respectively. Their diagonals are \(A,B\). In
+particular
+\[
+ K_1=S_1-A(G_n+E_n),\qquad
+ K_2=S_2-AS_1+(A^2-B)(G_n+E_n).
+\]
+The traces that occur in \(d_0\) and \(d_1\) can be written as
+\begin{equation}\label{eq:comparison-jacobi}
+ b_{n,[1]}=\tfrac12\tr(LK_1)=-\tfrac12\tr(d_n S_1),
+ \qquad
+ b_{n,[2]}=\tfrac12\tr(LK_2)-\tfrac14\tr(LK_1LK_1).
+\end{equation}
+In the first formula we have used that \(E_nS_1=0\) and \(\tr S_1=\tr A\).
+
+For the local terms, through the degrees that are needed, we use \eqref{eq:comparison-action} and
+\[
+\begin{aligned}
+ l_n(t)&=\left\langle3t^2p(t)^2+10t^3p(t)^3+
+                         \tfrac{63}2 t^4p(t)^4\right\rangle+O(t^5),\\
+ [t^3]D(t)&=3\mathcal R(2pp_2+p_1^2+12p^2p_1+16p^4),\\
+ [t^3]\log D(t)&=[t^3]D(t)-AB+A^3/3 .
+\end{aligned}
+\]
+Inserting these expressions in \eqref{eq:comparison-coeff} and using \(\mu_L\mathcal
+R=4\langle\cdot\rangle\) gives, in continuum measure,
+\begin{equation}\label{eq:two-responses}
+\begin{aligned}
+ d_0&=\left\langle\tfrac92pp_1+\tfrac{27}2p^3\right\rangle
+              -\tfrac14\mu_L(A^2)+b_{[1]},\\
+ d_1&=\left\langle5pp_2+\tfrac52p_1^2+41p^2p_1+\tfrac{257}4p^4\right\rangle\\
+    &\hspace{2em}-\tfrac12\mu_L(AB)+\tfrac16\mu_L(A^3)+b_{[2]} .
+\end{aligned}
+\end{equation}
+With the solutions, measures and traces of the finite board, the same expressions give \(d_0(n)\) and
+\(d_1(n)\) exactly. To compute \(d_1\) one therefore solves the linearized margin equation twice.

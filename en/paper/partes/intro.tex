@@ -1,0 +1,46 @@
+\section{Introduction}\label{sec:intro}
+The \(n\)-queens problem asks how many ways there are to place \(n\) queens on an \(n\times n\) board so
+that no two attack each other. We denote this number by \(Q(n)\) and count solutions related by a symmetry
+separately. If the pieces were rooks, the answer would be \(n!\), since each row and each column receives
+exactly one piece. Queens must also occupy different diagonals in both directions, and \(Q(n)\) counts the
+rook placements that satisfy this additional condition.
+
+Bell and Stevens~\cite{bs} give an overview of the problem. Rivin, Vardi, and Zimmermann~\cite{rvz}
+conjectured the growth of \(Q(n)\), and the conjecture was settled by the upper bound of
+Luria~\cite{luria}, the lower bound of Luria and Simkin~\cite{ls}, and the work of Bowtell and
+Keevash~\cite{bk}. Simkin~\cite{simkin} determined \(\log Q(n)\) up to an error of \(o(n)\) by means of a
+variational problem, and Nobel, Agrawal, and Boyd~\cite{nab} computed tight numerical bounds for the
+constant that appears in it. The exact values of \(Q(n)\) are known only for small \(n\)~\cite{oeis,q27}.
+Beyond them the growth has been estimated by Monte Carlo counting~\cite{zm} and by means of a lattice-gas
+model~\cite{llw}.
+
+Our earlier works study what comes after the leading order. They describe the variational profile, that
+is, how the queens of a typical solution are distributed over the board~\cite{pv}, the last rows of a
+solution~\cite{ef}, the canonical predictor~\cite{pc}, and the constant term of \(\log Q(n)\)~\cite{tc}.
+The predictor \(Q_{\rm pred}(n)\) is computed on the finite board itself and takes into account the
+position and the length of each diagonal; Section~\ref{sec:finito} recalls its definition. The logarithms
+of \(Q(n)\) and of \(Q_{\rm pred}(n)\) are both equal to \(\log(n!)+n\Phi+C_{\rm pred}+o(1)\), with the
+same constants \(\Phi\) and \(C_{\rm pred}\)~\cite{pc,tc}. These terms cancel in the signed difference
+\[
+ R_Q(n)=\log Q(n)-\log Q_{\rm pred}(n).
+\]
+In~\cite{c1} we proved that \(nR_Q(n)\) converges to a constant \(\cerr\). We left open the order of the
+remainder \(R_Q(n)-\cerr/n\) and whether it retains the oscillation with \(n\) that is observed at small
+sizes.
+
+In this paper we show that the remainder is \(c_2/n^2+o(n^{-2})\), where the constant \(c_2\) does not
+depend on the residue class of \(n\) (Theorem~\ref{thm:second} and Corollary~\ref{cor:second}). On the
+toroidal board, by contrast, the residue class matters from the outset, since solutions exist there only
+when \(n\) is congruent to \(1\) or \(5\) modulo \(6\)~\cite{polya,bk}. The constants \(\cerr\) and
+\(c_2\) are corrections to the predictor. To pass from them to an expansion of \(\log Q(n)\) about
+\(\log(n!)+n\Phi+C_{\rm pred}\), one would have to add the coefficients of \(1/n\) and \(1/n^2\) in \(\log
+Q_{\rm pred}(n)\) itself, if those coefficients exist.
+
+Several counting problems have been solved beyond the leading factor. Eberhard, Manners, and
+Mrazović~\cite{emm} obtained the constant factor for semiqueens on the toroidal board. Expansions with any
+number of terms are known for Eulerian orientations of a graph~\cite{imz} and for regular
+graphs~\cite{depanafieu}, and Isaev and McKay~\cite{im} give general bounds for the integrals that arise
+in such problems. The predictor is closer in form to the approximations of Barvinok and Hartigan~\cite{bh}
+for the number of integer points in a polytope, which also combine the maximum of an entropy with a
+Gaussian correction.
+\input{partes/intro_dificultades}

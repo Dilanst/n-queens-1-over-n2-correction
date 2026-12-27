@@ -1,0 +1,99 @@
+\subsection{Balancing the parent and its restrictions}\label{sec:equilibrado}
+
+To continue the local estimates analytically we need balanced masses that depend holomorphically on a
+parameter, with bounds that do not depend on the board. We first record two estimates that are used in
+both complex domains. If \(W=I+T\) has bounded Euclidean inverse and entries of \(T\) of order \(1/s\),
+then, with \(O_b(s)\) lines,
+\begin{equation}\label{eq:inverse-local}
+ W^{-1}=I-T+TW^{-1}T,\qquad
+ \max_{i,j}|(W^{-1}-I)_{ij}|=O_b(s^{-1}),\qquad
+ \|W^{-1}\|_\infty=O_b(1),
+\end{equation}
+because the outer row and column of \(T\) have Euclidean norms \(O_b(s^{-1/2})\). The hypothesis on the
+entries holds at balance by the crossing rule, and also when the mass of each line has a residual of order
+\(1/s\).
+
+The second estimate is a contraction argument. For starting masses \(x\) write
+\[
+ F(v)=\sum_a x_a e^{u_a^{\mathsf T}v}u_a-\mathbf1,\qquad
+ R=(F'(0)+\Pi)^{-1}.
+\]
+If \(\|F(0)\|_\infty\le\delta\) and \(\|R\|_\infty\le K\), the map \(v\mapsto v-RF(v)\) displaces zero by
+at most \(K\delta\). It preserves \(\xi^\perp\) because \(\xi^{\mathsf T}F(v)=0\) and
+\(\xi^{\mathsf T}R=\xi^{\mathsf T}\). On the ball of radius \(2K\delta\) in this complement its derivative
+has norm at most \(2K^2\delta\sup\|F''\|_\infty\), and the second derivative is bounded on a fixed ball by
+the absolute line sums and the arity bound four. When the derivative of the map is smaller than \(1/2\),
+the map is a contraction, and for holomorphic parameters the uniform iteration has a holomorphic limit.
+For real nonnegative weights, a gap on the complement makes the equilibrium unique there, since the
+Hessian of \(\sum_a x_a e^{u_a^{\mathsf T}v}-\sum_i v_i\) stays positive on that complement: its kernel
+depends only on the support.
+
+\paragraph{Exterior parents.} At the Bethe masses the energy \(E=v^{\mathsf T}G(p,h)v\) dominates
+\(c_b\|v_O\|_2^2\) on real vectors. Let \(A_e\) be the sum of the two axial potentials at a site and
+\(O_e\) the sum of its two oblique potentials. On \(\xi^\perp\) we have
+\[
+ c_b\|v_{R,C}\|_2^2\le\sum_e p_e A_e^2
+ \le 2E+4\sum_{f\in O}(1-h_f)v_f^2 .
+\]
+This gives the full gap. Stationarity of the Bethe entropy says that \(p_e(1-p_e)^3\) is the product of
+two axial scale factors and the two vacancies at \(e\). Thus \((p_e(1-p_e)^3,h_f)\) is a scaling of the
+unit weights. By diffusion, its margin residual and the change in the Jacobian are \(O_b(1/s)\) in row
+norm, and by symmetry the same bound holds for the operator norm. By \eqref{eq:inverse-local} and the
+contraction there are Poisson masses with the full gap and
+\begin{equation}\label{eq:bethe-poisson-local}
+ P_e=p_e(1+O_b(s^{-1})),\qquad h_f^P=h_f(1+O_b(s^{-1})).
+\end{equation}
+
+\begin{lema}[Small faces]\label{lem:faces}
+One can choose \(\eta>0\) using only \(C,r\) so that in every descendant of a face of at most \(\eta m\)
+rows the balanced site mass at a crossing is at most \(2C/s\), the vacancies are at least \(1/2\) and the
+full gap is at least \((1-r)/8\). In particular \(\|D'-U_s\|_2\le1-(1-r)/8\) at a leaf.
+\end{lema}
+
+\begin{proof}
+After each choice, keep the original \(D\) and restrict it to the surviving lines. At depth \(l\le\eta m\)
+a surviving axis has lost at most \(l\) crossings with the opposite axes, together with the four-line
+weights of at most \(2l\) further crossings with deleted obliques. Its loss is at most \(3C\eta\). Each
+oblique has site mass at most \(C\eta\), as one sees by counting active rows. The residual before
+balancing is thus at most \(3C\eta\).
+
+Set \(\gamma=1-r\). Write the Jacobian before balancing, with the projector, as
+\[
+ \begin{pmatrix}A&B\\B^{\mathsf T}&I+E\end{pmatrix}.
+\]
+The original axial matrix with cross block \(D\) has gap \(\gamma\) by singular value decomposition.
+Extension by zeros preserves the axial complement, and deleting atoms changes the principal restriction by
+at most \(6C\eta\) in row norm. Before the projector is added, the axial block annihilates the new
+\(\xi\); hence \(A\ge(\gamma/2)I\) for small \(\eta\). To bound its inverse in row norm put
+\(D_0=\diag A\). The diagonal is bounded above and away from zero, and \(D_0^{-1/2}AD_0^{-1/2}-I\) has
+entries \(O_C(1/s)\). Applying \eqref{eq:inverse-local} on the \(2s\) axial indices alone gives
+\(\|A^{-1}\|_\infty=O_{C,r}(1)\), independently of the number of obliques.
+
+Now \(\|B\|_\infty\le2\) and \(\|B^{\mathsf T}\|_\infty+\|E\|_\infty\le4C\eta\). The upper triangular
+matrix formed by \(A,B,I\) has bounded inverse in row norm, and the lower row is a small perturbation.
+Also \(E\ge0\) and \(\|B\|_2\le2\sqrt{C\eta}\), so after reducing \(\eta\) the gap is at least
+\(\gamma/4\). The contraction gives a correction \(O_{C,r}(\eta)\) in sup norm. It changes the Jacobian by
+\(O_{C,r}(\eta)\) in row and column sums and the weights by a factor \(1+O_{C,r}(\eta)\). This proves the
+three assertions for small enough \(\eta\). At a leaf only rook atoms remain at the sites, and the
+singular values of their balanced matrix give the last bound.
+\end{proof}
+
+\paragraph{A common row domain.} Starting from a balanced parent of either class, interpolate affinely in
+\(z\) between \(T_s\) and its masses. Every axial crossing, even a forbidden one, then carries a
+fictitious two-line atom of weight \((1-z)/s\), the actual site atoms have weights \(zP_e\), and the
+vacancies have weights \(1-z(1-h_f^P)\). Atoms with the same incidence can be combined. The margins stay
+equal to one, and convexity gives a common gap on \([0,1]\).
+
+For any choice \(e\), including a fictitious one, restrict this deformation to the surviving indices.
+Before balancing, the Jacobian differs from the principal restriction by \(O_b(1/s)\) in row and column
+sums, because each surviving line loses at most one crossing for each deleted line and each arity, and a
+deleted vacancy has zero restriction. The same argument controls the margin residual and the \(z\)
+derivatives of the losses. Extending vectors by zeros, we see that the real restriction has the gap of the
+parent on the child's complement, so the child before balancing has at least half that gap for large
+\(s\). The affine Jacobians have bounded derivatives in operator norm. Perturbing from the nearest point
+of the segment therefore gives, once the respective projectors have been added, bounded Euclidean inverses
+in one common tube \(\operatorname{dist}(z,[0,1])<r_b\). By \eqref{eq:inverse-local} and the contraction,
+the corrections of the child are holomorphic and \(O_b(1/s)\) in sup norm, and the same inverse bounds
+hold after the correction. At \(z=0\) each surviving axis receives the factor \(\sqrt{s/(s-1)}\), which
+gives exactly \(T_{s-1}\); before this scaling \(Z(w|_{-e})(0)=(s-1)!/s^{s-1}\), even when \(w_e(0)=0\).
+All these families therefore satisfy the hypotheses of the first local estimate.

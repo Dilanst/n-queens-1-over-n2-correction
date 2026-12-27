@@ -1,0 +1,82 @@
+\subsection{Rook leaves and the activation disc}
+
+\paragraph{The rook leaves.} It remains to fix the constant of the potential. We do this at a rook leaf,
+where the count is a permanent for which Lemma~\ref{lem:gamma} gives an analytic estimate. At a balanced
+leaf let \(B=D'-U_s\), so that \(\|B\|_2\le r'=1-(1-r)/8<1\) and \(\|B\|_{\rm HS}=O_C(1)\).
+By~\eqref{eq:gamma-disk}, for all sufficiently large \(s\) and a fixed \(R_0>1\) with \(R_0r'<1\),
+uniformly on \(|z|\le R_0\),
+\[
+ H(z)=\frac{s^s}{s!}\per(U_s+zB)
+       =d_0(z)+O_{C,r}(1/s),\qquad
+ d_0(z)=\det(I-z^2 B^{\mathsf T}B)^{-1/2},
+\]
+where the branch is one at zero. By the logarithmic series and the bounds on the singular values,
+\(|\log d_0|=O_{C,r}(1)\). Thus \(|H/d_0-1|<1/2\) for large \(s\), and \(\log H\) is bounded and
+holomorphic on this disc. No greater precision is required of the estimate for the permanent.
+
+The matrices \(U_s+zB\) are already balanced. Splitting off the two constant axial vectors gives
+\(\det W/2=\det(I-z^2 B^{\mathsf T}B)\) and a bounded inverse on the disc. By \eqref{eq:inverse-local} and
+Lemma~\ref{lem:cost},
+\[
+ E_J(z)=\log H(z)-
+          \big(P_J(U_s+zB)-\log(s!/s^s)\big)
+\]
+is holomorphic and bounded by \(C_{b,J}\). Choose \(\rho\) above so that also \(2\rho<R_0\). The first
+local estimate, together with the Cauchy bound for the tail on the disc of radius \(2\rho\), gives
+\(\sup_{|z|\le\rho}|E_J(z)|=O_{b,J}(s^{-J-1})\). The three-circles theorem at the radii \(\rho,1,R_0\)
+proves the estimate at the leaves with \(\lambda=\log R_0/\log(R_0/\rho)\). Returning to the original
+scales does not change the error.
+
+\begin{lema}[Activation of arbitrary rows]\label{lem:activation}
+For \(\epsilon\le\epsilon_0(C,r)\) the potentials \(P_J(t\mathbf1_Y)\) are holomorphic on \(|t|<8\). They
+satisfy the last bound and the degree assertion of Theorem~\ref{thm:local}.
+\end{lema}
+
+\begin{proof}
+Put \(\chi_i=\mathbf1_{\{i\in Y\}}\). Before balancing, the two weights at \(e=(i,j)\) are
+\(D_e(1-t\chi_i),D_e t\chi_i\). On \(|t|\le8\) the axial residual is zero and the oblique residual is at
+most \(8\epsilon\) in sup norm. The Jacobian with projector has the form
+\[
+ \begin{pmatrix}G_a&B(t)\\B(t)^{\mathsf T}&I+E(t)\end{pmatrix},
+ \qquad
+ \|B(t)\|_\infty\le16,\quad
+ \|B(t)^{\mathsf T}\|_\infty+\|E(t)\|_\infty\le32\epsilon .
+\]
+The corrected axial block \(G_a\) is constant, since the two weights sum to \(D_e\), and its inverse is
+bounded in row norm by \eqref{eq:inverse-local} on the axes. Put \(K_T=1+17\|G_a^{-1}\|_\infty\), an upper
+bound for the inverse norm of the triangular matrix formed by \(G_a,B(t),I\). Let \(C_8\) bound the second
+derivative of the margins in the unit ball. Both constants can be bounded in terms of \(C,r\) alone by
+means of the absolute sums on individual lines. Choose \(\epsilon_0\) so that
+\[
+ 32K_T\epsilon_0\le1/2,\qquad
+ 64K_T^2 C_8\epsilon_0<1/2 .
+\]
+The inverse before balancing then has norm at most \(2K_T\). The contraction on \(\xi^\perp\) displaces
+zero by at most \(16K_T\epsilon\) and acts on the ball of radius \(32K_T\epsilon\). It gives a holomorphic
+equilibrium with final inverse norm at most \(4K_T\). On the real segment this equilibrium is the positive
+scaling of the nonzero weights, by uniqueness.
+
+Balance and the crossing rule give \(W-I=O(1/m)\) entrywise, and the identity \(I-W^{-1}=W^{-1}(W-I)\)
+gives the same bound for the entries of \(I-W^{-1}\). At zero the logarithm of the determinant equals
+\(\log2+\sum_{\nu\ge2}\log(1-\sigma_\nu(D)^2)\), which is bounded by the gap and by
+\(\sum_{\nu\ge2}\sigma_\nu(D)^2\le C-1\). On \(|t|\le4\) its derivative has size \(O_b(1)\) by Cauchy's
+estimate for \(W-I\) and the row norm of \(W^{-1}\). The action and the factorial are \(O_b(m)\), and
+Lemma~\ref{lem:cost} bounds each contraction sum. Applied to \(D\), the preceding estimate for permanents
+gives \(\log\per D=O(m)\). The required bound \(O(m^2)\) follows, with room to spare.
+
+For the degree assertion replace \(\chi_i\) by formal variables \(X_i\). In the margin equation
+\(F(v)+\Pi v=0\), \(v(0)=0\), the coefficient \(v_a=[t^a]v\), \(a>0\), enters only through \(W(0)v_a\). By
+induction, the other terms are homogeneous of degree \(a\) in \(X\), since the weights depend on \(t\)
+only through the products \(tX_i\). The inverse of \(W(0)\) is constant, so the same holds for \(v_a\) and
+hence for the balanced masses. The geometric series for the inverse and the trace series for the logarithm
+of the determinant around \(W(0)\) preserve this property. All labels, ranks and contractions are fixed,
+provided that the unused atoms are kept with weight zero. Thus \eqref{eq:potential} has the same
+homogeneity. When the \(X_i\) are the indicators of a set, every positive power reduces to the indicator
+itself, which gives
+\[
+ [t^a]P_J(t\mathbf1_Y)=
+ \sum_{\substack{T\subseteq[m]\\ |T|\le a}}
+      c_{a,T}\mathbf1_{\{T\subseteq Y\}} . \qedhere
+\]
+\end{proof}
+This completes the proof of Theorem~\ref{thm:local}.

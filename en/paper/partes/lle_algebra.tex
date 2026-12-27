@@ -1,0 +1,41 @@
+\subsection{The algebra of activation}
+
+The rest of this appendix proves Theorem~\ref{thm:activation}. The probability \(Z\) is a function of the
+set of active sites, and we look for its logarithm in an algebra of such functions whose norm is the sum
+in~\eqref{eq:activation-norm}. Write \(S_*=1+m\epsilon\). We shall take \(S_*/m\) sufficiently small after
+the constants in Lemma~\ref{lem:rook-inclusions} have been fixed. On the family of subsets of \(A\) use
+the basis \(z^U(F)=\mathbf1_{\{U\subseteq F\}}\). Its algebra \(\mathcal A\) has
+\[
+ z^Uz^V=z^{U\cup V},\qquad
+ \left\|\sum_U a_Uz^U\right\|_{\mathcal A}=\sum_U 2^{|U|}|a_U|.
+\]
+This norm is submultiplicative and dominates the value at every \(F\). For coefficients in a normed space
+we use the same sum, with the norms of the coefficients. The result is the projective tensor norm with
+\(\mathcal A\): one inequality follows by expanding in the basis, and the other by applying the triangle
+inequality to each decomposition.
+
+For tensors of degree \(l\) use the projective norm in \(E^{\otimes l}\) restricted to symmetric tensors.
+This is the infimum of the sum of products of norms over the decompositions into simple tensors of
+elements of \(E\). The product \(\odot\) symmetrizes by averaging and is contractive. For symmetric forms
+use the multilinear norm on \(E\). In all these products the coefficients are multiplied in \(\mathcal
+A\). In particular, the contraction of a form \(B\) with a tensor \(M\) satisfies
+\[
+ \|B[M]\|_{\mathcal A}\le
+ \sum_{U,V}2^{|U\cup V|}\|B_U\|_{\rm mult}\|M_V\|_\pi
+ \le\|B\|\,\|M\|.
+\]
+The same bound holds when some slots are left free, with the dual norm of \(E\) in those slots.
+
+Write \(L(T)=\sum_{q\ge1}B_q[T^{\otimes q}]\). Cauchy's bound on lines and polarization give \(\|B_q\|\le
+C'm(K_1/m)^q\). Indeed, extracting the coefficient of \(t_1\cdots t_q\) from the homogeneous polynomial at
+\(\sum_i t_i v_i\), for unit vectors \(v_i\) and \(|t_i|=1/q\), costs \(q^q/q!\le e^q\) after division by
+\(q!\). The same series defines \(\mathscr L\) on \(\mathcal A\otimes_\pi E\). For \(\|\mu\|\le r_Lm\)
+with \(r_L>0\) small, we obtain the following bounds, the last two by leaving one or two slots free:
+\begin{equation}\label{eq:field-bounds}
+ \|\mathscr L(\mu)\|\le C'\frac{\|\mu\|+\|\mu\|^2}{m},\qquad
+ \|D\mathscr L(\mu)\|\le C'\frac{1+\|\mu\|}{m},\qquad
+ \|D^2\mathscr L(\mu)\|\le C'/m .
+\end{equation}
+Here the first derivative is bounded in \(\mathcal A\otimes_\pi E^*\). For the linear term we have used
+the better bound on \(DL(0)\) in Lemma~\ref{lem:rook-inclusions}. The other estimates follow by summing
+geometric series with factors \(q\) or \(q(q-1)\).

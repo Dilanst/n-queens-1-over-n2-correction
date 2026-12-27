@@ -1,0 +1,72 @@
+\section{The absolute coefficient on the initial board}\label{sec:assembly}
+
+We now compare the potential of the initial board with the predictor and prove Theorem~\ref{thm:second}.
+
+\subsection{The constant of the rook background}
+The contraction sums enter the potential~\eqref{eq:potential} through their differences with those of the
+uniform rook background. The next lemma evaluates these background sums. They are the terms of Stirling's
+series~\cite[\S5.11(i)]{dlmf}, and they therefore cancel against the factorial in~\eqref{eq:potential}.
+
+\begin{lema}\label{lem:background}
+For the uniform rook background \(T_n\), \(\mathcal B_0(T_n)=0\) and
+\[
+ \mathcal B_{2a}(T_n)=0,\qquad
+ \mathcal B_{2a-1}(T_n)=\frac{{\rm B}_{2a}}{2a(2a-1)n^{2a-1}}
+ \qquad(a\ge1),
+\]
+where \({\rm B}_{2a}\) are Bernoulli numbers.
+\end{lema}
+\begin{proof}
+In the two axial variables of Lemma~\ref{lem:factorial}, keep the mark and take no insertions. With
+\(D_*=\alpha^2-w^2\) and \(\Phi=\log D_*-\alpha^2+1\), the integral, with its absolute normalization, is
+\[
+ 2n\sqrt{n/\pi}\int_{\alpha>|w|}
+       \frac{\alpha}{D_*}e^{n\Phi}\,d\alpha\,dw
+      =e^n\,\frac{n!}{n^n}.
+\]
+Indeed, in the variable \(w/\alpha\) we obtain the beta function \(\mathrm B(1/2,n)\), and the remaining
+radial integral is \(e^n\Gamma(n+1/2)/(2n^{n+1/2})\). The exponent \(\Phi\) has its unique maximum at
+\((1,0)\), with quadratic part \(-2(\alpha-1)^2-w^2\). The leading integral is \(\sqrt{2\pi n}\). We
+justify the expansion to any fixed order \(k\). Outside a fixed neighborhood of the maximum, one factor
+\((\alpha/D_*)e^\Phi\) is integrable and the remaining factor is exponentially small. Inside it, scale
+both coordinates by \(n^{-1/2}\) about the maximum. Beyond radius \(n^\delta\), \(0<\delta<1/6\), Gaussian
+decay beats every inverse power. Within that radius expand through degree \(2k+1\) in \(n^{-1/2}\).
+Taylor's remainder is bounded by \(C_kn^{-k-1}\) times a polynomial in the scaled variables times a
+Gaussian with a smaller exponent. Odd terms integrate to zero.
+
+The logarithm of the normalized integral has precisely the expansion of Appendix~\ref{sec:insertions} for
+the background, including the mark. All the axial labels that remain are free and give a factor \(n\)
+each, each field edge gives a constant times \(1/n\), and the sum over the mark keeps its factor
+\(1/(2n)\). The power of \(n^{-1}\) is thus the cost of the term, also in the products that come from the
+logarithm. Comparing this expansion with Stirling's series for \(\log n!\) proves the lemma.
+\end{proof}
+
+\subsection{Combining the two contributions}
+Let \(x\) be the Poisson masses of the initial board and \(G_n=G(x)\). We write \(\mathcal B_j(G_n)\) for
+\(\mathcal B_j(x)\). By Lemma~\ref{lem:background},
+\[
+ n+\log(n!/n^n)-\sum_{j=0}^{2}\mathcal B_j(T_n)
+       =\tfrac12\log(2\pi n)+O(n^{-3}).
+\]
+The determinant in~\eqref{eq:potential} is divided by two, which adds \(\frac12\log2\) to this constant.
+The term of cost zero of the queen board is \(-\frac32\sum_eP_e^2\). Thus the terms of \(P_2(B_0)-\ell_n\)
+that do not belong to the costs one and two add up to the quantity \(A_n\) of
+Appendix~\ref{sec:predictor}, and
+\[
+ P_2(B_0)-\ell_n=A_n+\mathcal B_1(G_n)+\mathcal B_2(G_n)+O(n^{-3}).
+\]
+Together with Proposition~\ref{prop:transfer}, this proves~\eqref{eq:descomposicion}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+Put \(u_j(n)=d_{j-1}(n)+\bar T_{j+1}(n)\) for \(j=1,2\). By~\eqref{eq:descomposicion} and
+Proposition~\ref{prop:comparison}, \(R_Q(n)=u_1(n)/n+u_2(n)/n^2+O_b(n^{-3})\). Subtract
+\((d_0+\bar\tau_2)/n\) and multiply by \(n^2\). The result is
+\[
+ n\{d_0(n)-d_0\}+n\{\bar T_2(n)-\bar\tau_2\}
+             +d_1(n)+\bar T_3(n)+O_b(n^{-1}).
+\]
+The first two terms carry a factor \(n\) and require the rate \(o(1/n)\). The first tends to zero by
+Proposition~\ref{prop:comparison}, and the second by Corollary~\ref{cor:mesh-cost}. For the next two it is
+enough that they converge, and by the same two results \(d_1(n)\to d_1\) and \(\bar T_3(n)\to\bar\tau_3\).
+All these limits are taken along the full sequence of integers, which proves the theorem.
+\end{proof}

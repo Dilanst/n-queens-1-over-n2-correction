@@ -1,0 +1,57 @@
+\subsection{Line fields and the absolute normalization}\label{sec:campos}
+
+Consider a weighted board with \(s\) free rows and \(s\) free columns. Let \(O\) be the set of its free
+oblique lines, and let \(\ell=2s+|O|\) be the number of all its free lines, including those without
+available cells. We call the available cells \emph{sites}. Each site can carry a two-line atom on its
+axes, a four-line atom on all its lines, or both, and each \(f\in O\) also carries a vacancy atom. For
+incidence columns \(u_a\) and weights \(w_a\) put
+\[
+ \begin{aligned}
+ F_w(y)&=\sum_a w_a y^{u_a}, & Z(w)&=[y_1\cdots y_\ell]\exp F_w(y),\\
+ M(x)&=\sum_a x_a u_a, & G(x)&=\sum_a x_a u_a u_a^{\mathsf T}.
+ \end{aligned}
+\]
+Thus \(Z(w)\) is the weighted count, \(M(x)\) collects the masses of the lines, and \(G(x)\) is their
+matrix of crossings. Choosing an atom \(e\) removes its lines and all the atoms that use any of them. We
+write \(w|_{-e}\) for the weights that survive. When the four-line atom at a crossing is removed but its
+two axes remain free, the two-line atom at the same crossing keeps its weight.
+
+We balance the weights by means of line potentials \(v\) for which the masses
+\(x_a=w_a\exp(u_a^{\mathsf T}v)\) satisfy \(M(x)=\mathbf1\), so that every line has mass one. These \(x\)
+are the Poisson masses. Put
+\[
+ \xi=(\mathbf1_R,-\mathbf1_C,0),\qquad
+ \Pi=\xi\xi^{\mathsf T}/(2s),\qquad W=G+\Pi,\qquad
+ G^+=W^{-1}-\Pi,\qquad d=I-G^+ .
+\]
+Every atom uses either both axes of a site or none, so \(G\xi=0\), and adding a multiple of \(\xi\) to
+\(v\) does not change the masses. We choose \(v\perp\xi\). These definitions are used only at balanced
+points at which \(G\) is invertible on \(\xi^\perp\), and there \(W\) is invertible as well. For real
+nonnegative weights this condition also makes \(v\) unique. For complex weights \(v\) denotes the branch
+continued from the base point that is specified in each case, and the transposes remain bilinear.
+
+Every board is compared with the uniform rook background \(T_s\), in which all pairs of axes have weight
+\(1/s\), the four-line weights vanish, and the vacancies weigh one. For this background \(\det W_T=2\).
+Its field \(d_T\) has entries \(3/(4s)\) within an axial family, \(-1/(4s)\) between the two axial
+families, and zero elsewhere, as one sees by restricting \(G_T\) to the two constant axial vectors and to
+their orthogonal complement.
+
+Set \(\mathcal P(w)=\sum_a x_a-\ell-\sum_i v_i\). The potential of order \(J\) is
+\begin{equation}\label{eq:potential}
+ \begin{split}
+ P_J(w)={}&\mathcal P(w)+s+\log(s!/s^s)
+       -\tfrac12\log(\det W/2)\\
+       &+\sum_{j=0}^J\{\mathcal B_j(x)-\mathcal B_j(T_s)\}.
+ \end{split}
+\end{equation}
+The first terms are the action at the balanced masses and the exact constant of the rook background: since
+\(\mathcal P(T_s)=-s\), we have \(P_J(T_s)=\log(s!/s^s)\). The determinant is the Gaussian correction, and
+the sums \(\mathcal B_j\), defined below, are the corrections of higher order. The logarithm of the
+determinant is real at a positive equilibrium. On each of the complex domains used below, it is continued
+from the base point indicated there.
+
+The potential behaves like the logarithm of \(Z\) under a change of scale. If \(w_a\) is replaced by
+\(w_a\exp(u_a^{\mathsf T}c)\), both \(P_J\) and the local logarithm of \(Z\) increase by \(\sum_i c_i\).
+Indeed, the balanced masses do not change, and subtracting \(c\) from \(v\) only requires a correction
+along \(\xi\), whose sum is zero. When a row is extracted, the chosen atom supplies exactly the factors
+that are missing from the restricted scaling.

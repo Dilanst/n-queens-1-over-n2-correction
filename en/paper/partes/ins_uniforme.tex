@@ -1,0 +1,66 @@
+\subsection{What is uniform in the order of insertion}
+
+The estimates of this appendix must hold along the whole process, whose boards have different sizes, and
+in a common disc of a complex parameter. We now describe the families of boards to which they apply.
+
+Fix \(b>0\) and consider sizes \(s\asymp_b n\). By a \emph{local insertion} we mean a family of weighted
+boards that depends on a complex variable \(z\) and is the rook background \(T_s\) at \(z=0\). More
+precisely, we assume that the balanced masses \(x_a\) are holomorphic in a disc about zero, that those of
+the sites are \(O_b(1/s)\) there, and that the sums of \(|x_a|\) over the atoms of each line are bounded.
+The logarithms of the scaling factors are analytic in the same disc. The disc and the constants in these
+bounds are common to the class and are fixed before the order \(J\) of the potential. For a child, the
+balanced masses at \(z=0\) are those of \(T_{s-1}\), as explained at the end of
+Section~\ref{sec:equilibrado}. For the coefficients of degree at most \(N\) in \(z\) we use the norm
+\[
+ \|A\|_{\rho,N}=\sum_{a=0}^N\rho^a|[z^a]A| .
+\]
+For a real row \(i\), the row defect of the potential is
+\begin{equation}\label{eq:row-potential}
+ a_J(B,i)=\log\sum_{e\ni i}w_e
+        \exp\{P_J(w|_{-e})-P_J(w)\},
+\end{equation}
+where \(B\) denotes the weighted board. We use two classes of parents.
+
+\begin{enumerate}
+\item The \emph{exterior} class contains the boards that occur before the stopping time. All their weights
+are one. We assume that the Bethe point \((p,h)\) of~\cite[\S2]{tc} satisfies \(p_e\le C_b/s\) and
+\(h_f\ge c_b>0\) and has an axial gap of at least \(c_b\). This means that the quadratic form
+\(\sum_e p_e(v_{R(e)}+v_{C(e)})^2\) is at least \(c_b\|v_{R,C}\|_2^2\) on the axial complement of \(\xi\).
+\item The \emph{arrival} class describes the board left at the stopping time. Start with a doubly
+stochastic rook matrix \(D\) of size \(m\asymp_b n\), with \(\max D_{ij}\le C/m\) and
+\(\|D-U_m\|_2\le r<1\), where all the entries of \(U_m\) are \(1/m\). On a set \(Y\) of rows, which we
+call a \emph{face}, split \(D_e\) into the weights \((1-t_e)D_e,t_eD_e\) of a two-line and a four-line
+atom, with \(0\le t_e\le1\). Outside \(Y\) keep the rook weights, and let the vacancies weigh one. For
+\(|Y|\le\eta m\) the class includes every parent obtained by revealing rows of \(Y\) in any order by
+positive choices. When the rows of \(Y\) have been exhausted, only rooks remain to be placed. We call this
+board a \emph{rook leaf} and denote its balanced matrix by \(D'\).
+\end{enumerate}
+We also write \(P_J(t\mathbf1_Y)\) for the potential with \(t_e=t\) on \(Y\) and no active rows outside
+\(Y\), before any row has been revealed. Let \(\epsilon=\max_{f\in O}\sum_{e\in f}D_e\) be the largest
+original load of an oblique line.
+
+\begin{teorema}[Uniform local estimates]\label{thm:local}
+There exist \(\eta,\epsilon_0>0\) depending only on \(C,r\). For the classes above there are
+\(\rho,\alpha_{\rm ext}, \alpha_{\rm face},\lambda>0\), chosen before \(J\), with the following
+properties. Fix any integer \(J\ge0\) and \(N=\lceil(J+2)\log_2 n\rceil\). For sufficiently large \(n\),
+\begin{equation}\label{eq:local-estimates}
+ \begin{aligned}
+ \|\log Z-P_J\|_{\rho,N}&\le C_{b,J}s^{-J-1}
+       &&\text{for a local insertion},\\
+ |a_J(B,i)|&\le C_{b,J}s^{-\alpha_u(J+1)}
+       &&(u=\mathrm{ext},\mathrm{face}),\\
+ |\log\per D'-P_J(D')|&\le C_{b,J}s^{-\lambda(J+1)}
+       &&\text{at each rook leaf},\\
+ \sup_{Y,\ |t|\le4}|P_J(t\mathbf1_Y)-\log\per D|
+       &\le C_{b,J}m^2 &&(\epsilon\le\epsilon_0).
+ \end{aligned}
+\end{equation}
+The local logarithm agrees with \(P_J\) at zero. The row sum includes every positive choice, even one
+causing the first exit. The last estimate includes all faces, and \([t^a]P_J(t\mathbf1_Y)\) is a
+polynomial of degree at most \(a\) in their row indicators, with coefficients common to all \(Y\).
+\end{teorema}
+
+The first estimate is proved by counting the insertions, and the second and third follow from it by
+analytic continuation in two different complex domains. The fourth is a bound on a larger disc, which is
+used in Appendix~\ref{sec:transferencia}. At the rook leaves we use Lemma~\ref{lem:gamma}, whose proof
+does not depend on the present theorem.

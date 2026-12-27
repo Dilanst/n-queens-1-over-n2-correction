@@ -1,0 +1,43 @@
+\section{The finite predictor and the residual boards}\label{sec:finito}
+Each square of the board lies on four lines: a row, a column, a diagonal on which the difference of the
+coordinates is constant, and a diagonal on which their sum is constant. We write \(R,C,D,A\) for these
+four families. The lines of \(R\) and \(C\) are called \emph{axial}, and those of \(D\) and \(A\)
+\emph{oblique}. On the initial board \(B_0\) let \(\mathcal D=D\cup A\) be the set of oblique lines.
+
+\paragraph{The entropy and its maximizer.} Consider a nonnegative array \(p\) on the squares whose rows
+and columns sum to one. The \emph{vacancy} of an oblique line \(f\in\mathcal D\) is the mass that is
+missing from it, \(h_f=1-\sum_{e\in f}p_e\). The canonical maximizer \(\pi\) maximizes
+\[
+ H_n(p)=\sum_e\{-p_e\log p_e+3(1-p_e)\log(1-p_e)\}
+             -\sum_{f\in\mathcal D}h_f\log h_f
+\]
+subject to \(p_e\le1/4,\ h_f\ge0\), with \(0\log0=0\). It is unique, and it is interior for all
+sufficiently large \(n\)~\cite[\S3 and (P2.7)]{pc}. The functional \(H_n\) is the Bethe entropy~\cite{yfw}
+of the system of rows, columns, and diagonals. For permanents, where only the rows and columns are
+present, the Bethe approximation is studied in~\cite{vontobel,cy,gurvits,ar} and its corrections
+in~\cite{wc,np}.
+
+\paragraph{The predictor.} Let \(A_{\rm cell}\) be the incidence matrix between cells, which index its
+rows, and lines, which index its columns. At the maximizer, define
+\[
+ \begin{split}
+ g_e&=\frac{\pi_e(1-\pi_e)}{1-4\pi_e},\\
+ S_n&=\diag(0_R,0_C,h_D,h_A)+
+       A_{\rm cell}^{\mathsf T}\diag(g) A_{\rm cell},\\
+ L_n&=-\tfrac12\sum_e\{\log(1-4\pi_e)-4\log(1-\pi_e)\}.
+ \end{split}
+\]
+With the normalization of~\cite[App.~I.1]{c1}, which we use throughout, the logarithm of the predictor is
+\begin{equation}\label{eq:finite}
+ \ell_n= H_n(\pi)+L_n-\tfrac12\log\operatorname{pdet}S_n
+                     +\tfrac12\log(4\pi n).
+\end{equation}
+In the last term \(\pi\) is the circle constant. The entropy gives the leading term, and \(L_n\) is a
+local correction at each cell. The pseudodeterminant, which is the product of the nonzero eigenvalues,
+depends on how the lines cross; its heuristic origin is the one-loop correction to the Bethe approximation
+in the form given in~\cite{wf} (see~\cite{pc}). At an interior maximizer every \(g_e\) and every \(h_f\)
+is positive, so the kernel of \(S_n\) is spanned by the vector that is \(+1\) on rows, \(-1\) on columns,
+and zero on oblique lines. It reflects a freedom in the line potentials: if every row potential is raised
+and every column potential is lowered by the same amount, nothing changes at any cell. The
+pseudodeterminant leaves out this direction and measures the change of volume in all the others.
+\input{partes/pre_recuento}

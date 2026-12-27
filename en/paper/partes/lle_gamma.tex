@@ -1,0 +1,90 @@
+\subsection{A common approximation for the balanced permanents}
+
+The inclusion probabilities are quotients of permanents, and we now approximate these permanents. Write
+\(\mathcal H(M)=s^s\per M/s!\) for a square matrix of side \(s\). The size of the minor that remains after
+a deletion varies with \(U\). To approximate \(\mathcal H(D')\) analytically we keep all \(2m\) labels and
+use the same truncation for every deletion, including the empty one. The determinant in the next lemma is
+the leading term obtained by Divoux and Wang~\cite{dw}, and McCullagh~\cite{mcc} develops formal
+corrections to it. Li~\cite{li} treats other perturbations of the uniform matrix, in the setting of the
+Godsil--McKay asymptotic for Latin rectangles~\cite{gm}. Here we need a remainder that is small relative
+to one analytic function of the deletions.
+
+\begin{lema}[Gamma approximation]\label{lem:gamma}
+The following holds for all sufficiently large \(m\), with a threshold that depends only on \(C\) and
+\(r_0\). Set \(\omega=(u,v)\), \(\Omega=\diag(\omega)\), and
+\[
+ K=\begin{pmatrix}0&W\\W^\top&0\end{pmatrix},\qquad
+ d_T(y)=\det(I+yK\Omega)^{-1/2}
+\]
+with the branch fixed at \(y=0\). On a ball \(\|T\|<\delta_1m\) there is a function \(H\) with a uniformly
+bounded holomorphic logarithm, real for real data, such that
+\begin{equation}\label{eq:gamma-comparison}
+ H(T)=d_T(1)+O(m^{-1}),\qquad
+ \mathcal H(D')=H(T_U)(1+O(e^{-\gamma m}))
+\end{equation}
+where the second formula holds at physical deletions, with \(\gamma>0\). Moreover, for
+\(B'=D'-\mathsf U_k\), uniformly on a disk \(|z|\le R_0\) with \(R_0>1\),
+\begin{equation}\label{eq:gamma-disk}
+ \mathcal H(\mathsf U_k+zB')
+ =\det(I-z^2 B'^\top B')^{-1/2}+O(k^{-1})
+\end{equation}
+has a bounded holomorphic logarithm vanishing at zero. By taking the empty deletion, the disk estimate and
+the existence of this logarithm hold for every doubly stochastic matrix of sufficiently large side \(k\)
+in a fixed class \eqref{eq:rook-class}, again with a threshold that depends only on \(C\) and \(r_0\).
+\end{lema}
+
+\begin{proof}
+We first bound \(d_T\) and a matrix \(C_T\). We then truncate the expansion whose leading term is \(d_T\),
+compare the truncation with the permanent at a physical deletion, and finally obtain \(H\) as an average
+of truncations over a fixed interval. Choose \(R>1\) with \(Rr'<1\), and put
+\[
+ C_T(y)=k^{-1}(I+yK\Omega)^{-1}yK .
+\]
+To estimate them, write \(\Omega=S\Theta S\), where \(S=\diag(\sqrt{|\omega|})\) and \(\Theta\) is
+diagonal unitary. The block bounds of Lemma~\ref{lem:common-scale} give \(\|M\|_2\le r'\),
+\(\|M\|_{\rm HS}=O(1)\) for \(M=SKS\Theta\). Interchanging the factors gives
+\[
+ \det(I+yK\Omega)=\det(I+yM),\qquad
+ k C_T(y)=yK-y^2KS\Theta(I+yM)^{-1}SK .
+\]
+These identities also hold at zero masses. Since \(\tr M=0\) and
+\(\left|\tr M^j\right|\le\|M\|_{\rm HS}^2(r')^{j-2}\) for \(j\ge2\), the trace series in \(K\Omega\) gives
+a bounded holomorphic logarithm. Rows of \(KS\) and columns of \(SK\) have bounded Euclidean norm.
+Consequently
+\begin{equation}\label{eq:gamma-resolvent}
+ |\log d_T(y)|\le C',\qquad \max_{i,j}|C_T(y)_{ij}|\le C'/m
+ \qquad (|y|\le R).
+\end{equation}
+Absolute values and phases have been used only in the bounds, so \(d_T\) and \(C_T\) remain holomorphic in
+\(T\). At a physical deletion, the columns of \(K\Omega\) at the deleted labels vanish. Ordering the
+surviving labels first, the live block of \(yK\Omega\) is
+\(O=y\left(\begin{smallmatrix}0&B'\\B'^\top&0\end{smallmatrix}\right)\). Thus
+\(d_T(y)=\det(I-y^2B'^\top B')^{-1/2}\) and \(C_T(y)\) restricts to \(O(I+O)^{-1}\).
+
+\smallskip
+\noindent\emph{The truncation.} Put \(c_j=[t^j](1+t)e^{-t+t^2/2}\), so \(c_0=1\) and \(c_1=c_2=0\). For
+excess \(\ell\ge1\), take \(s\ge1\), \(p=s+\ell\) and degrees \(j_1,\ldots,j_s\ge3\) of sum \(2p\). Give
+vertex \(\nu\) a label \(i_\nu\) and \(j_\nu\) distinguishable legs. Sum over ordered lists of distinct
+labels from the original \(2m\) and over all pairings \(\mathcal P\) of the legs, including loops. If
+\(i(a)\) denotes the label of the vertex of leg \(a\), the sum over these choices is
+\[
+ V_\ell(T,y)=
+ \sum_{s,\,\symbf{j}}\frac1{s!}
+ \sum_{\symbf{i}\ {\rm distinct}}
+ \left(\prod_{\nu=1}^s k\omega_{i_\nu}c_{j_\nu}\right)
+ \sum_{\mathcal P}\prod_{\{a,b\}\in\mathcal P}C_T(y)_{i(a),i(b)} .
+\]
+Each distinct label carries one survival factor, whatever its degree, and at a physical deletion this
+factor is zero or one. For complex data the absolute label sum before the \(c_j\)'s is bounded by
+\((|k|\|\omega\|_1)^s/s!\le(C'm)^s/s!\). Since \(3s\le 2p\), we have \(s\le2\ell\), \(p\le3\ell\).
+Cauchy's bound on the unit circle and the number of compositions together cost at most \((C')^p\). With at
+most \((2p)^p\) pairings, \eqref{eq:gamma-resolvent} and \(p^s/s!\le e^p\) give
+\[
+ |V_\ell(T,y)|\le(C'\ell/m)^\ell .
+\]
+Fix \(q=\lfloor\beta m\rfloor\), with \(\beta>0\) so small that successive majorants through \(q\) have
+ratio below \(1/2\). Throughout the complex ball and \(|y|\le R\) we obtain
+\begin{equation}\label{eq:trunc-gamma}
+ S_q(T,y)=d_T(y)\left(1+\sum_{\ell=1}^qV_\ell(T,y)\right)
+         =d_T(y)+O(m^{-1}).
+\end{equation}

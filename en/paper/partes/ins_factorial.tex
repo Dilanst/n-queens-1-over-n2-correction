@@ -1,0 +1,106 @@
+\subsection{The factorial identity and the mark}
+
+On the rook background the count is a factorial, and the expansion about it must reproduce the exact
+weights of the matchings of \(s\) rows with \(s\) columns. The next lemma expresses these weights by means
+of two Gaussian variables. Set \(\tau=y-\mathbf1\) and write
+\[
+ V_z(\tau)=F_x(\mathbf1+\tau)-F_x(\mathbf1)-\sum_i\tau_i,\qquad
+ V_T=\frac1s\Big(\sum_R\tau_i\Big)\Big(\sum_C\tau_i\Big),\qquad
+ \Delta V=V_z-V_T .
+\]
+Then \(Z=e^{\mathcal P}[y_1\cdots y_\ell]\exp(\sum y_i+V_z)\). The function \(V_z\) has no linear term,
+its Hessian at zero is \(G-I\), and its terms of higher degree are precisely the site vertices described
+above.
+
+We regard the size of the background as a variable. Enlarge its two axial families to \(M\ge s\) lines
+each, and leave \(\Delta V\) on the original indices with its original coefficients. In the variables
+\(y\), each monomial of \([z^a]e^{\Delta V}\) uses the same number \(h\le a\) of row and column factors,
+counted with multiplicity, because the linear terms in the axial variables cancel in the difference and
+every site contains one line of each axis. Write \(A_M,B_M\) for the two axial sums of \(y\). When a
+monomial is extracted against \(\exp(M+A_MB_M/M+\sum_O y_i)\), it gives zero if an index is repeated. If
+the indices are distinct, it gives \(e^M(M-h)!/M^{M-h}\), since the remaining axes must be matched and
+every remaining vacancy contributes one. Relative to the background, the weight is
+\begin{equation}\label{eq:factor-b}
+ b_h(u)=\prod_{i=0}^{h-1}(1-iu)^{-1},\qquad u=1/M .
+\end{equation}
+After this relative extraction, sum the monomials, take the logarithm, and let \(F_a(u)\) be its
+coefficient of \(z^a\). For \(0<a<s\) we recover \([z^a](\log Z-\mathcal P)=F_a(1/s)\).
+
+To identify the diagrams we need a second description of these rational functions. Use a formal parameter
+\(\omega\) with \(u=\omega^2\) and independent real Gaussian variables \(v_0,w_0\) of variances
+\(1/4,1/2\). Put
+\[
+ h_R=\omega(v_0+w_0),\quad h_C=\omega(v_0-w_0),\quad h_O=0,\qquad
+ p_i=1+h_i,\quad A=1+\omega v_0,\quad \Delta=p_Rp_C .
+\]
+Here \(h_i\) depends only on the family of the line \(i\). For \(K(t)=\log(1+t)-t\) and source variables
+\(\eta_i\) attached to the original lines, define
+\[
+ \begin{aligned}
+ U&=u^{-1}\sum_{\sigma=R,C}\big(K(h_\sigma)+h_\sigma^2/2\big),
+ &B&=\sum_i\big(K(h_i+\eta_i)-K(h_i)\big),\\
+ X_0&=\tfrac12\sum_{\sigma=R,C}K'(h_\sigma),
+ &X_1&=\tfrac u2\sum_{i\in R\cup C}
+              \big(K'(h_i+\eta_i)-K'(h_i)\big).
+ \end{aligned}
+\]
+The terms \(X_0\) and \(X_1\) together represent the mark. The first is its free part, and the second is
+its contact part, in which the mark falls on a line that is already in use.
+
+\begin{lema}[Factorial identity]\label{lem:factorial}
+With coefficientwise Gaussian expectation put
+\[
+ \mathcal N(z,\omega)=\mathbb E\left.
+ e^{\Delta V(z,\partial_\eta)}
+ \big[(1+X_0+X_1)e^{U+B}\big]\right|_{\eta=0}.
+\]
+Then for \(a>0\) and \(g\ge0\),
+\[
+ [z^a\omega^{2g}]\log\frac{\mathcal N(z,\omega)}{\mathcal N(0,\omega)}
+       =[u^g]F_a(u).
+\]
+Also \(|F_a(u)|\le(C_0s)^a\) on \(|u|\le1/(2a)\), with \(C_0\) depending only on the insertion class.
+\end{lema}
+
+\begin{proof}
+A factor \(y_i\) acts by \(1+\partial_{\eta_i}\), since \(\partial_{\eta_i}\) represents \(\tau_i\). When
+its \(k\)-th power is applied to the factor \((1+\eta_i/p_i)e^{-\eta_i}\) of \(e^B\) and evaluated at
+zero, the result is \(1,p_i^{-1},0\) for \(k=0,1,\ge2\), respectively. Moreover
+\[
+ 1+X_0=A/\Delta,\qquad
+ X_1e^B=\tfrac u2\sum_{i\in R\cup C}
+ (1+\partial_{\eta_i}-p_i^{-1})e^B .
+\]
+For the summand of \(X_1\) at the line \(i\), the corresponding three values are \(0,-p_i^{-2},0\). Thus
+monomials with a repeated index vanish. When the indices are distinct, evaluating the sources without the
+mark gives \(\Delta^{-h}\). With the mark, summing over the \(h\) occupied indices on each axis gives
+\[
+ J_h=(1-hu)T_h,\qquad
+ T_h=\mathbb E[e^U A\Delta^{-h-1}] .
+\]
+To evaluate the quotient observe that \(-2v_0^2-w_0^2+U=(\log\Delta-A^2+1)/u\). Differentiating
+\(e^{-2v_0^2-w_0^2+U}\Delta^{-h-1}\) in \(v_0\), multiplying by \(\omega/2\), and integrating gives
+\[
+ 0=(1-(h+1)u)T_{h+1}-T_h .
+\]
+This integration is formal. Since \(U\) starts in degree one in \(\omega\), each coefficient is the
+derivative of a polynomial times a Gaussian density, and the odd degrees integrate to zero by simultaneous
+reflection. The recursion gives \(T_h/T_0=\prod_{i=1}^{h}(1-iu)^{-1}\), and the factor \(1-hu\), which
+comes from the contact part of the mark, cancels the last denominator. Hence \(J_h/J_0=b_h(u)\). Both
+parts of the mark are needed here. At \(h=1\) the weight is one, whereas the free part \(X_0\) alone would
+give \(T_1/T_0=1/(1-u)\). Without \(X_0\) and \(X_1\) the weight would be
+\(\mathbb E[e^U\Delta^{-1}]/\mathbb E[e^U]=1+u/2\). To see this, put \(t=\omega w_0\) and
+\(L=(\log\Delta-A^2+1)/u\), and integrate the divergence
+\[
+ \partial_A\Big(e^L\frac A\Delta\Big)+\partial_t\Big(e^L\Big(\frac t\Delta-t\Big)\Big)
+ =e^L\Big(\frac2u\big(\Delta^{-1}-1\big)-1\Big)
+\]
+in the same way. Linearity and the relative constant one in \(z\) prove the identity of the lemma. We
+shall use it only for \(h\le a<s\le M\).
+
+For the bound, Cauchy's estimate and the absolute line sums give total absolute coefficient mass at most
+\(s C^l\) for \([z^l]\Delta V\) in \(y\), \(l\ge1\), with a class constant \(C\). At degree \(l\) the
+exponential costs at most \(C^l\sum_{p=1}^l\binom{l-1}{p-1}s^p/p!\le(2Cs)^l\). For \(l\le a\),
+\(|b_h(u)|\le2^l\) on the stated disc. The logarithm adds at most \(\sum_{p=1}^a\binom{a-1}{p-1}/p\le2^a\)
+to the multiplicative bound at degree \(a\). We may take \(C_0=8C\).
+\end{proof}

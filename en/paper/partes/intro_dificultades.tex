@@ -1,0 +1,49 @@
+
+\paragraph{Two difficulties.} The first difficulty is to estimate the number of completions of a partial
+placement with enough precision. The argument of~\cite{c1} follows a random solution row by row and
+compares the errors that remain at two stopping times, which is enough to find \(\cerr\). At the next
+order, the number of completions of the board left at the stopping time must be known up to a relative
+error smaller than \(n^{-2}\). Nor is it enough to have a good approximation in each row, since the errors
+of all the rows are multiplied together and their product could contribute at order \(1/n^2\).
+
+We therefore assign to every residual board an explicit approximation to the logarithm of its number of
+completions, which we call its \emph{potential}. The number of completions of a board is the sum of the
+numbers of completions of its children, that is, of the boards obtained by placing a queen in a given row.
+The exponentials of the potentials satisfy this identity only approximately, and we call the discrepancy
+the \emph{row defect}. We construct potentials whose row defect, on the boards that occur before the
+process stops, is smaller than any prescribed power of \(1/n\). Since we keep the exact product of the
+changes of weight along the process, the accumulated defect can be controlled through its conditional
+mean. A small row defect does not by itself show that the potential is close to the logarithm of the
+count, because adding the same constant to all the potentials leaves the defects unchanged. We therefore
+need a separate argument on the board left at the end of the process, where the constant is fixed by
+comparison with rook placements. This argument applies when all the boards of the process, including the
+last one, stay close to a deterministic trajectory (Section~\ref{sec:importados}). The other cases have
+exponentially small probability, and we bound their contribution separately.
+
+The second difficulty is the passage from the finite board to the continuum. The coefficients of the
+expansion are limits of sums over the squares of the board. In the expansion of \(R_Q(n)\) the sums that
+converge to \(\cerr\) are multiplied by \(1/n\), so an error of size \(a/n\) in them would add \(a\) to
+\(c_2\). We prove that these sums have no error of that order.
+
+\paragraph{What the proof relies on.} The proof of Theorem~\ref{thm:second} given here is not
+self-contained. It uses the existence and regularity of the profile at mass one~\cite{pv,ef}, the
+definition of the canonical maximizer and the fact that it is interior~\cite{pc}, and the part of the
+stopping argument of~\cite{tc} that concerns a positive fraction of the rows. Section~\ref{sec:importados}
+lists the statements used, with their hypotheses. The expansion has also been verified in the proof
+assistant Lean~4, with its constants defined as limits of finite sums, and there none of these statements
+is assumed. Section~\ref{sec:formal} describes what has been verified and what has not. The limit
+\(nR_Q(n)\to\cerr\) of~\cite{c1}, whose proof has two computer-assisted steps, is used only to identify
+the first coefficient in Corollary~\ref{cor:second}. The numerical value of \(c_2\) is an estimate and is
+not part of the theorem. The programs and the data that give it are available with the paper
+(Section~\ref{sec:disponibilidad}).
+
+\paragraph{Organization.} Section~\ref{sec:resultado} states the result. Section~\ref{sec:finito} recalls
+the predictor and introduces the residual boards. Section~\ref{sec:mapa} explains the strategy and lists
+the results taken from earlier papers. Section~\ref{sec:datos} collects the numerical evidence, the status
+of each claim, and the scope of the formal verification. The proof is given in the appendices.
+Appendix~\ref{sec:insertions} constructs the potential and bounds its row defect.
+Appendix~\ref{sec:arrival} studies the board left at the stopping time, and
+Appendix~\ref{sec:transferencia} returns from it to the initial board. Appendix~\ref{sec:mesh} replaces
+sums by integrals, Appendix~\ref{sec:predictor} treats the passage between the two maximizers, and
+Appendix~\ref{sec:assembly} assembles the coefficient. Section~\ref{sec:discusion}, which is placed after
+the appendices, lists what remains open and proposes directions for future work.

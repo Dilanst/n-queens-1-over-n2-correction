@@ -1,0 +1,104 @@
+\smallskip
+\noindent\emph{Comparison at a physical deletion.} Let \(R_{B'}(y)\) be the sum over partial matchings of
+the products of their entries of \(yB'\), including the empty product. If \(\tau\) has density
+\(e^{-t}t^k/k!\) on \(t>0\) and \(Y=k/\tau\), then \(\mathbb E Y^j=k^j(k-j)!/k!\) for \(0\le j\le k\).
+Expanding the permanent around its uniform part gives
+\[
+ \mathcal H(\mathsf U_k+zB')=\mathbb E R_{B'}(zY).
+\]
+To compare the coefficients of the powers of \(z\), take a real singular value decomposition
+\(B'=U\Sigma V^\top\) on the nonzero modes and independent standard circular complex Gaussians \(G_j\)
+with \(\mathbb E|G_j|^2=1\). The vectors \(a'=U\sqrt\Sigma G\), \(b'=V\sqrt\Sigma\,\overline G\) each have
+sum zero. The bilinear covariance of \(X=\sqrt y\,(a',b')\) is \(O\), and the pairing formula for Gaussian
+moments~\cite{isserlis} gives \(R_{B'}(y)=\mathbb E\prod_i(1+X_i)\). Extract \(e^{X_i-X_i^2/2}\) from each
+factor. The linear terms cancel because the sums are zero. The pairing functional of covariance \(O\) on
+\(e^{-X^\top X/2+w^\top X}\) equals
+\[
+ \det(I+O)^{-1/2}
+ \exp\!\left(\tfrac12 w^\top O(I+O)^{-1}w\right).
+\]
+Indeed, completing the square proves this near zero for positive definite real covariances. The identity
+is polynomial at each homogeneous degree in the covariance, so it also holds formally for \(O\).
+Differentiating in \(w\) for the remaining legs gives exactly the pairings that define the \(V_\ell\),
+since distinct factors have distinct labels and each derivative acts on a distinguished leg.
+
+It remains to see in which degree the two expressions begin to differ. Each edge starts in degree at least
+one in \(y\), and an edge within one family, including a loop, starts in degree at least two. Since a
+single vertex has only loops, a term of excess \(\ell\) starts in degree at least \(\ell+2\). Equality
+requires two vertices in opposite families joined entirely by linear terms. In particular for \(j=q+3\),
+\[
+ R_{B'}(y)-S_q(T_U,y)
+   =c_j^2 j!\left(\sum_{i,l}(B'_{il})^j\right)y^j+O(y^{j+1}).
+\]
+The two orders of the vertices cancel \(2!\), and there are \(j!\) bijections of their legs. The
+coefficient may vanish, but we use only the lower bound on the order of vanishing.
+
+For \(W_G=\sum_l\sigma_l|G_l|^2\), both squared vector norms are \(W_G\). Applying the
+arithmetic--geometric mean inequality separately to the two families of \(|1+X_i|^2\) and using the zero
+sums gives
+\begin{equation}\label{eq:rook-growth}
+ |R_{B'}(y)|\le\mathbb E_G(1+|y|W_G/k)^k
+ \le\prod_l(1-R\sigma_l)^{-1}\le e^{C'\sqrt k}
+ \qquad (|y|\le R).
+\end{equation}
+The last bound uses \(\sum_l\sigma_l\le\sqrt{k}\|B'\|_{\rm HS}\) and \(Rr'<1\). Choose \(R_0>1\) and
+\(0<\lambda<1\) so that \(R_0(1+\lambda)<R\), and put \(\mathcal I=[1-\lambda,1+\lambda]\). By maximum
+modulus after division by \(y^{q+3}\), for \(y\in\mathcal I\) and \(|z|\le R_0\),
+\[
+ |R_{B'}(zy)-S_q(T_U,zy)|
+ \le C'e^{C'\sqrt k}\left(\frac{R_0(1+\lambda)}{R}\right)^{q+3}
+ =O(e^{-\gamma m}).
+\]
+In subsequent estimates \(\gamma>0\) may decrease from line to line.
+
+\smallskip
+\noindent\emph{The gamma tail.} We now bound the contribution of the values of \(Y\) outside
+\(\mathcal I\). The first inequality of \eqref{eq:rook-growth} holds for all arguments. Multiply it by the
+density of \(\tau\), set \(w=R_0W_G\), and substitute \(s=t+w\). With
+\(I_k=[k/(1+\lambda),k/(1-\lambda)]\) this gives
+\[
+ \mathbb E\big[|R_{B'}(zY)|\mathbf1_{\{Y\notin\mathcal I\}}\big]
+ \le \mathbb E_G\left[e^w
+   \int_{\{s\ge w:\ s-w\notin I_k\}}\frac{e^{-s}s^k}{k!}\,ds\right].
+\]
+When \(w\le ck\), \(0<c<\lambda/(2(1+\lambda))\), the integration region excludes a fixed neighborhood of
+one in \(s/k\). The integral is \(O(e^{-c'k})\) by the exponential Markov bound with transform
+\((1-t)^{-k-1}\) at small fixed parameters of either sign, and \(\mathbb E_G e^w\le e^{C'\sqrt k}\). On
+\(w>ck\) bound the integral by one and the expectation by \(e^{-\xi ck}\mathbb E_G e^{(1+\xi)w}\) with
+\((1+\xi)R_0<R\). Both parts are \(O(e^{-\gamma m})\), since \(k\asymp m\). The same gamma estimate gives
+\(\Pr(Y\notin\mathcal I)=O(e^{-\gamma m})\).
+
+\smallskip
+\noindent\emph{Continuation on a fixed interval.} The interval \(\mathcal I\) does not depend on the
+deletion, so an average over it defines a function of the whole complex ball. Set \(\phi(y)=1/y+\log y-1\)
+and
+\[
+ J(k)=\int_{\mathcal I} y^{-2}e^{-k\phi(y)}\,dy,\qquad
+ H_z(T)=\frac{1}{J(k)}
+       \int_{\mathcal I} S_q(T,zy)y^{-2}e^{-k\phi(y)}\,dy .
+\]
+At a physical deletion the substitution \(y=k/t\) gives the conditional mean of \(S_q(T,zY)\) on
+\(\mathcal I\). By the comparison, the tail estimate and boundedness of \(S_q\) there,
+\(\mathcal H(\mathsf U_k+zB')=H_z(T_U)+O(e^{-\gamma m})\).
+
+On \(\mathcal I\), \(\phi(y)\asymp(y-1)^2\), hence \(J(m)\asymp m^{-1/2}\). For complex \(k\) with
+\(|k-m|\le\delta_1m\),
+\[
+ |J(k)-J(m)|\le |k-m|\int_{\mathcal I}
+ y^{-2}\phi(y)e^{-(1-\delta_1)m\phi(y)}\,dy
+ \le C'\delta_1m^{-1/2}.
+\]
+Taking \(\delta_1\) small gives \(|J(k)|\ge c m^{-1/2}\). The normalized absolute mass is bounded and its
+second absolute moment about one is \(O(m^{-1})\). The signed first moment is exponentially small since
+\[
+ \int_{\mathcal I}(y-1)y^{-2}e^{-k\phi(y)}\,dy
+   =-k^{-1}[e^{-k\phi(y)}]_{1-\lambda}^{1+\lambda}.
+\]
+We now expand \(d_T(zy)\) in \(y\) about one. The derivatives are bounded, because
+\(|zy|\le R_0(1+\lambda)<R\). With \eqref{eq:trunc-gamma} this gives \(H_z(T)=d_T(z)+O(m^{-1})\). By
+\eqref{eq:gamma-resolvent}, \(d_T(z)\) is bounded away from zero, so \(|H_z(T)/d_T(z)-1|<1/2\) once \(m\)
+exceeds a threshold that depends only on the class constants. For \(H=H_1\) take \(\log d_T(1)\) plus the
+power series logarithm of \(H/d_T(1)\) about one. This gives the real branch on real data, and it turns
+the absolute error in the comparison at a physical deletion into a relative one. The same argument for
+\(\mathcal H(\mathsf U_k+zB')\) divided by \(d_{T_U}(z)\) gives \eqref{eq:gamma-disk} and its logarithm.
+\end{proof}

@@ -1,0 +1,118 @@
+\subsection{The joint lattice of the outer sum}
+
+Each contraction is a sum over several cells and lines, linked by the identities, and all of them have to
+be treated on one lattice. Take finitely many cells and impose equalities between lines of the same family
+that pass through them. The label of every line that contains one of the cells is determined by that cell
+and is replaced by its expression in terms of it. The remaining line labels are free, and each ranges over
+all the lines of its family. The integer equations between cells are homogeneous, since the two offsets
+\(+1\) cancel in an equality of sum diagonals. Denote the real solution space, with the free labels
+included, by \(V_*\), its integer lattice by \(\Lambda_*\), and its dimension by \(D_*\). In geometric
+coordinates we sum at
+\[
+ (z+\sigma)/n,\qquad z\in\Lambda_*,
+\]
+where \(\sigma\) is \(1/2\) on cell coordinates and free axes, and zero on free obliques. Let \(\mathcal
+D_*\subset V_*\) be the set of points whose cells lie in the open square and whose free labels lie in the
+open intervals of their families.
+
+We allow a product \(W_n\) of the following factors.
+\begin{itemize}
+\item A Lipschitz weight of geometric coordinates, independent of the sheets and sampled with uniform
+error \(o(n^{-1})\).
+\item An entry of \(nd_n\) or \(nE_n\).
+\item A crossing of different families with a cell weight as in the first item, and value zero if the
+crossing is absent.
+\end{itemize}
+Every free oblique must occur in a crossing or an entry of \(nd_n\). The sum includes all the terms in
+which some labels coincide, also when this happens only for some assignments of the indices.
+
+The sheets of all the lines are determined together. For \(\lambda\in\Lambda_*/2\Lambda_*\) read them from
+any representative. A cell contributes \(i-j\) and \(i+j+1\) modulo two. A free oblique uses the parity of
+its own integer coordinate, with no translation by \(n\). Write \(W^{(\lambda)}\) for the corresponding
+product of continuous weights, replacing \(nd_n,nE_n\) by \(\mathfrak d,E\) and applying the geometric
+crossing rule on these sheets. Define
+\begin{equation}\label{eq:mesh-integral}
+ \mathcal I(W)=2^{-D_*}\!
+  \sum_{\lambda\in\Lambda_*/2\Lambda_*}
+    \int_{\mathcal D_*} W^{(\lambda)}(x)\,dx_{\Lambda_*}.
+\end{equation}
+The measure gives \(\Lambda_*\) covolume one. Its sublattice \(2\Lambda_*\) has index \(2^{D_*}\). The
+integer lattice must be formed before the residues are taken. For instance, if both oblique lines of two
+cells are equated, the cells coincide, whereas reducing the two equations modulo two first would leave a
+single equation.
+
+\begin{proposicion}[Fixed products]\label{prop:mesh}
+For each product and system of equalities just specified,
+\begin{equation}\label{eq:mesh-product}
+ n^{-D_*}\sum W_n=\mathcal I(W)+o(n^{-1})
+\end{equation}
+along the full sequence of sizes.
+\end{proposicion}
+
+\begin{proof}
+Expand each entry of the inverse by~\eqref{eq:mesh-resolvent} and~\eqref{eq:mesh-pointwise}. Fix the
+places in which a term of the series is chosen, let \(\mathbf s=(s_1,\ldots,s_k)\) be their degrees and
+put \(S=\sum_i s_i\). For the resulting normalized sum and integral \(F_{n,\mathbf s}\) and \(F_{\mathbf
+s}\), we first prove
+\begin{equation}\label{eq:mesh-majorant}
+ |F_{n,\mathbf s}|+|F_{\mathbf s}|\le C\rho^S,\qquad
+ n|F_{n,\mathbf s}-F_{\mathbf s}|\le C(1+S)\rho^S .
+\end{equation}
+The normalized counting mass is bounded by projecting onto \(D_*\) independent coordinates. At the mesh
+points, replacing all factors by their limiting samples costs at most \(C(1+S)\rho^S/n\) by
+\eqref{eq:mesh-powers} and \eqref{eq:mesh-input}. In each residue class the remaining integrand has
+supremum and piecewise Lipschitz bounds \(C\rho^S\). The pieces do not depend on \(\mathbf s\), because
+the only cuts come from the domain and from the direct crossings, including those inside \(H\).
+
+The cuts at the boundary of an admissible crossing are proper in \(V_*\). Indeed translating all cells in
+both coordinates by \(t\), the free axes by \(t\), the free sum diagonals by \(2t\) and the free
+difference diagonals by zero preserves every equality and translates both coordinates of any crossing by
+\(t\). The endpoints of a free oblique give proper cuts because its label is an independent variable. Tile
+each translated class by fundamental parallelepipeds of \(2\Lambda_*/n\). Those that meet the cuts lie in
+a band of volume \(O(n^{-1})\) in a fixed compact set. In the others the integrand varies by at most its
+Lipschitz constant times the diameter, which is \(O(n^{-1})\). This proves~\eqref{eq:mesh-majorant}, also
+when some cuts coincide. If there are no variables, the sum is a single evaluation.
+
+We now fix \(\mathbf s\) and expand each \(\mathcal H_n R_n^{s_i}\mathcal H_n\) as a polynomial in
+\(\mathcal H_n\). For each power use
+\[
+ n(\mathcal H_n^l)_{ab}=n^{-(l-1)}
+ \sum_{u_1,\ldots,u_{l-1}}
+ \prod_{i=1}^l(n\mathcal H_n)_{u_{i-1}u_i},
+ \qquad u_0=a,\quad u_l=b .
+\]
+Every intermediate label adds one dimension and one divisor \(n\), also when \(a=b\). Fix the families of
+the intermediate labels and expand \(\mathcal H_n=M_n+E_n\) in every factor. The scaled projector is
+constant on axial blocks and zero on obliques. Thus every free oblique in a nonzero summand occurs in a
+crossing, and the two added rows can be omitted.
+
+Represent each crossing by a new cell and the two equalities identifying its lines. Over the reals two
+independent forms determine the two new coordinates. Over the integers this is a bijection on existing
+crossings. In particular, for oblique labels \(b_D,b_A\) the new indices solve
+\[
+ i-j=b_D,\qquad i+j+1=b_A .
+\]
+The requirement that \(b_A-b_D\) be odd is thus already contained in the lattice of the cells. If the same
+crossing occurs twice, the second occurrence imposes the same condition and does not bring a further
+factor \(1/2\).
+
+Next, use one incidence of each free oblique to eliminate its label. The remaining incidences are
+equalities between cells, and the bounds of the eliminated label follow from the cell that has been
+chosen. This elimination preserves real dimension and the integer bijection. All remaining coordinates are
+centered, and their homogeneous equations admit translation by \(\mathbf1\). The indicators of the
+crossings are now part of the restriction to the cube, and only Lipschitz weights remain. The normalizing
+power of \(n\) is exactly the dimension of the resulting space. Lemma~\ref{lem:centered-mesh} therefore
+gives a limit with error \(o(n^{-1})\) for each monomial. The errors made in sampling the weights have the
+same order, since the normalized counting mass is bounded. By~\eqref{eq:mesh-majorant} the limit of the
+polynomial can only be \(F_{\mathbf s}\), and this also confirms the factor \(2^{-D_*}\)
+in~\eqref{eq:mesh-integral}.
+
+Thus \(n(F_{n,\mathbf s}-F_{\mathbf s})\to0\) for each fixed \(\mathbf s\). The second bound
+of~\eqref{eq:mesh-majorant}, which was obtained before the powers were expanded, is summable, since
+\[
+ \sum_{\mathbf s\in\mathbb N_0^k}(1+S)\rho^S
+   =(1-\rho)^{-k}+k\rho(1-\rho)^{-k-1}.
+\]
+There are finitely many choices of the places in which a term of the series is taken, and dominated
+convergence proves~\eqref{eq:mesh-product}.
+\end{proof}

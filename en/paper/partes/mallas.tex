@@ -1,0 +1,31 @@
+\section{The mesh error of the contraction sums}\label{sec:mesh}
+
+The normalized contraction sums \(\bar T_2(n)\) and \(\bar T_3(n)\) are sums over the cells of the board,
+and in this appendix we replace them by integrals. In the expansion of \(R_Q(n)\) the sum \(\bar T_2(n)\)
+is multiplied by \(1/n\). A term of order \(1/n\) in \(\bar T_2(n)\) would therefore contribute to the
+second coefficient, and we show that there is no such term.
+
+The argument has two parts. First, for any fixed polynomial in the matrix of line crossings, the sum can
+be written over a lattice of cell centers, for which the midpoint rule has no error of order \(1/n\).
+Second, for the inverse matrix, which is an infinite series of such polynomials, we bound the error of
+each term, multiplied by \(n\), by a convergent series. The limit can then be taken term by term, and we
+do not need to know how the constants of the quadrature grow with the degree of the polynomial.
+
+Throughout this appendix we work on the full board and use
+\[
+ r=(i+1/2)/n,\qquad c=(j+1/2)/n,\qquad D=r-c,\qquad A=r+c,
+ \qquad 0\le i,j<n .
+\]
+Write \(P_e=p_n(e)/n\) for the Poisson mass and \(u_{\ell,n}\) for the vacancy of an oblique line. Besides
+the exact margins, we use only
+\begin{equation}\label{eq:mesh-input}
+ p_n(e),\,u_{\ell,n}\ge c_*>0,\qquad
+ \max_e|p_n(e)-p(r_e,c_e)|=o(n^{-1})
+\end{equation}
+with \(p\) Lipschitz on the closed square. These estimates are proved in Lemma~\ref{lem:profile-disc},
+independently of the present appendix.
+\input{partes/mal_centrada}
+\input{partes/mal_cruces}
+\input{partes/mal_inversa}
+\input{partes/mal_red}
+\input{partes/mal_costes}

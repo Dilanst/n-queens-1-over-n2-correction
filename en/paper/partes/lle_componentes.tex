@@ -1,0 +1,90 @@
+\subsection{Diagonal components and a change of weights}
+
+We now express \(Z\) through the inclusion probabilities and take its logarithm by means of a cluster
+expansion. Let \(a_U=\Delta_U\mathbf1_{\{\text{no diagonal pair}\}}\). Möbius inversion on \(\mathcal
+R\cap F\), followed by expectation, gives
+\[
+ Z=\sum_U a_U p_U z^U,\qquad
+ w_U=a_U z^U\prod_{e\in U}D_e .
+\]
+From now on we sum only over sets \(U\) that are compatible on the axes. Join two sites of \(U\) if they
+share a diagonal. For every subset of \(U\) the indicator factors over the connected components of this
+graph, and therefore \(w_U\) also factors over them. A component with a single site gives zero. In the
+terminology of statistical mechanics, the \emph{polymers} are the connected sets \(\gamma\), of size
+\(v_\gamma\ge2\), that are compatible on the axes. Two polymers are incompatible, written
+\(\gamma\not\sim\gamma'\), if they share any line; in particular, every polymer is incompatible with
+itself.
+
+Since \(|a_U|\le 2^{|U|}\), for \(B=22\) and a fixed site \(e\),
+\[
+ \sum_{\gamma\ni e,\ v_\gamma=v}\|w_\gamma\|e^{Bv}
+ \le D_e(4e^B)^v\,\frac{v^{v-2}}{(v-1)!}(2\epsilon)^{v-1}.
+\]
+To prove this bound, root a labeled spanning tree at \(e\) and sum from its leaves, allowing each neighbor
+the full mass of the two diagonals. There are \(v^{v-2}\) trees. If the other sites are ordered, each set
+is counted \((v-1)!\) times, and afterwards we may drop the condition that the sites are distinct. The
+factorial ratio is at most \(e^v\), so summing from \(v=2\) costs \(C'D_e\epsilon\). Each site lies on
+lines of mass at most \(1,1,\epsilon,\epsilon\). Consequently
+\begin{equation}\label{eq:polymer-bounds}
+ \begin{split}
+ \sum_\gamma\|w_\gamma\|e^{Bv_\gamma}&\le C'S_*,\\
+ \sum_{\gamma'\not\sim\gamma}\|w_{\gamma'}\|e^{Bv_{\gamma'}}
+ &\le C'v_\gamma S_*/m,\\
+ \sum_U\|w_U\|e^{B|U|}&\le e^{C'S_*}.
+ \end{split}
+\end{equation}
+In the last inequality we have allowed all families of polymers, with the factorial divisor for their
+orderings.
+
+For \(\xi\in\mathcal A\otimes_\pi E^*\) of norm at most one put
+\[
+ Z_\xi=\sum_U w_U e^{\xi[T_U]},\qquad
+ T_{\symbf{\gamma}}=\sum_{i=1}^p T_{\gamma_i},\qquad
+ V=\sum_{i=1}^p v_{\gamma_i}.
+\]
+Let \(\varphi(\symbf{\gamma})\) sum \((-1)^{|F|}\) over connected spanning edge sets \(F\) of the
+incompatibility graph on the \(p\) indices. For \(p=1\) it is one. Then \(Z_\xi=\exp C_\xi\) with
+\begin{equation}\label{eq:polymer-log}
+ C_\xi=\sum_{p\ge1}\frac1{p!}\sum_{\gamma_1,\ldots,\gamma_p}
+ \varphi(\symbf{\gamma})\left(\prod_iw_{\gamma_i}\right)
+ e^{\xi[T_{\symbf{\gamma}}]} .
+\end{equation}
+This is the cluster expansion~\cite{kp,fp}. Formally, it follows by expanding the product of
+\(1-\mathbf1_{\{\gamma_i\not\sim\gamma_j\}}\) over pairs and grouping the graphs by connected components.
+The logarithmic series contains repeated polymers, and the bound \(\|T_{\symbf{\gamma}}\|\le3V\) counts
+them with their multiplicity.
+
+We verify absolute convergence with the extra weight \(e^{10V}\). Order the incompatibility edges
+strictly, and group the connected graphs according to their minimum spanning tree (Penrose's identity;
+see~\cite{fp,ss}). For each tree, the edges that may be added are exactly those larger than every edge on
+the path of the tree that joins their ends. Their alternating sum has modulus at most one, so
+\(|\varphi|\) is at most the number of trees. Choosing a root only increases the majorant. Put
+\(u_\gamma=\|w_\gamma\|e^{13v_\gamma}\), including the tilt. By induction on the depth of the trees, the
+sum with prescribed root \(\gamma\) is at most \(u_\gamma e^{v_\gamma}\). Indeed, attaching branches
+multiplies the weight of the root by at most
+\[
+ \exp\left(\sum_{\gamma'\not\sim\gamma}u_{\gamma'}e^{v_{\gamma'}}\right)
+ \le e^{v_\gamma}
+\]
+by \eqref{eq:polymer-bounds} when \(C'S_*/m\le1\). The exponential comes from distributing the remaining
+labels among the branches with the factorial divisor for the children. Letting the depth grow and summing
+over the roots gives \(O(S_*)\). The formal identity holds first when every polymer is multiplied by a
+common small parameter, and by absolute convergence it holds at parameter one. In particular
+\(\|Z_\xi^{-1}\|\le e^{C'S_*}\).
+
+If \(\xi\) is kept fixed, differentiating with respect to an additional linear source inserts
+\(T_{\symbf{\gamma}}\) into~\eqref{eq:polymer-log}. This gives the mean
+\[
+ \mu_\xi=Z_\xi^{-1}\sum_U w_U e^{\xi[T_U]} T_U .
+\]
+One and two insertions multiply the bounds by at most \(3V\) and \((3V)^2\), so both \(\|\mu_\xi\|\) and
+\(\|D_\xi\mu_\xi\|\) are \(O(S_*)\). By \eqref{eq:field-bounds}, the map \(\xi\mapsto D\mathscr
+L(\mu_\xi)\) has norm at most \(C'(1+S_*)/m\) and Lipschitz constant \(C'S_*/m\) on the unit ball. For
+small \(S_*/m\) it therefore has a fixed point, which is real because it is the limit of an iteration that
+starts at zero. Fix this \(\xi\) and write
+\[
+ \mu=\mu_\xi,\qquad \xi=D\mathscr L(\mu),\qquad
+ N_\xi=\exp\{C_\xi+\mathscr L(\mu)-\xi[\mu]\}.
+\]
+The function \(N_\xi\) is positive at every \(F\). Its real logarithm has norm \(O(S_*)\), and
+\(\|N_\xi^{\pm1}\|\le e^{C'S_*}\).

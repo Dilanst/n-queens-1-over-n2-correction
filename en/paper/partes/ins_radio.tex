@@ -1,0 +1,55 @@
+\paragraph{A common radius.} We need a bound that holds for any selection of openings according to their
+degree \(g\). For this reason we take absolute values before making the selection. Write
+\[
+ B_*=I+|d_T|,\qquad H_\rho=\sum_{a\ge1}\rho^a|[z^a]D_G|
+\]
+entrywise. The row and column norms of \(B_*\) are at most two. Balance cancels the diagonal of \(D_G\)
+identically. Off the diagonal we may take absolute values separately for each arity. Two distinct lines
+determine at most one site of each arity, so Cauchy's estimate and the line bounds give
+\[
+ \max\{\|H_\rho\|_1,\|H_\rho\|_\infty,s\max_{i,j}(H_\rho)_{ij}\}
+        \le C_b\rho .
+\]
+Here the two matrix norms are the maximum absolute column and row sums. Fix \(\rho\) small enough that
+\(2C_b\rho\le1/2\). The openings of a field edge between two given ports are then bounded, all together,
+by the corresponding entry of
+\[
+ |d_T|+\sum_{l\ge1}B_*(H_\rho B_*)^l .
+\]
+Reserving one entry of \(H_\rho\) and summing on its two sides gives the bound \(4C_b\rho\,2^{1-l}/s\) for
+the \(l\)-th term. The same coefficient norm on a site with three or four ports costs \(O_b(1/s)\). Since
+these bounds concern the total absolute mass, they also control every partial sum of the openings.
+
+For \(j\ge1\) the number of knot ports is at most \(4q+x_*+2k\le28j\), and there are at most \(46j\) ports
+in all. Ordered vertex types, choices of directions and compositions of the total into valencies cost at
+most \(C^j\). Pairings of the numbered ports cost at most \((46j)^{23j}\), and knot factorials at most
+\((28j)^{28j}\). The equations and their rank are determined by the pairings and the choices of identity
+edges. Applying the assignment bound of Lemma~\ref{lem:cost} with the preceding majorant for the openings
+gives for each connected sum, with or without a mark,
+\[
+ C_b^j(46j)^{23j}(28j)^{28j}s^{-j}
+     \le K_b^j(j!)^{51}s^{-j}.
+\]
+This bound covers the absolute contributions in all degrees \(a,g\), weighted by \(\rho^a\) at \(M=s\). In
+the ordered products we use \(\prod j_i!\le j!\) and count compositions of \(j\). Thus a majorant at
+positive cost, including all the products, is
+\begin{equation}\label{eq:majorant}
+ M_j=(2K_b)^j(j!)^{51}s^{-j},
+\end{equation}
+since \(1+\sum_{p=1}^j\binom{j-1}{p-1}/p\le2^j\). The distributions of \(a\) need not be counted
+separately.
+
+\paragraph{The two remainders.} Truncating in \(g\) and then comparing with the terms of cost at most
+\(J\) produces two remainders. For the first, reduce \(\rho\) if necessary so that \(C_0\rho\le1/2\). For
+\(1\le a\le N\) retain \(g\le G_*=2N+5J+2\) in \(F_a(u)\). For large \(n\) we have \(2N\le\sqrt s\), and
+Lemma~\ref{lem:factorial} and Cauchy's estimate at \(u=1/s\) bound the discarded tail by
+\[
+ \sum_{a=1}^N 2(C_0\rho s)^a(2a/s)^{G_*+1}
+    \le 2s^{-(5J+3)/2}.
+\]
+For the second, note that by~\eqref{eq:gcost} the retained rectangle includes every opening of cost at
+most \(J\) and all the pure cycles at these degrees in \(z\). The terms in excess have cost \(J<j\le
+N+3G_*=7N+15J+6\). On this finite interval the ratio \(M_{j+1}/M_j= 2K_b(j+1)^{51}/s\) tends uniformly to
+zero for fixed \(J\), so these terms cost at most \(2M_{J+1}\). The relative constant term is canceled by
+the exact background in \eqref{eq:potential}. This proves the first line of \eqref{eq:local-estimates}.
+The argument does not assume that the sum over all costs converges at a fixed size.

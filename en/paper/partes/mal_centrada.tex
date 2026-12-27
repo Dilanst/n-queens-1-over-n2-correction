@@ -1,0 +1,54 @@
+\subsection{A centered lattice in the cube}
+
+For smooth functions on a polytope with integral vertices, Euler--Maclaurin formulas give complete
+expansions of the sums over lattice points~\cite{ksw,gs}. Our weights are only Lipschitz, and we need only
+the absence of a term of order \(1/n\), so we give a direct argument.
+
+
+\begin{lema}\label{lem:centered-mesh}
+Let \(V\subset\mathbb R^a\) be a rational subspace of dimension \(m\) containing the all-ones vector
+\(\mathbf1\). Give \(\Lambda=V\cap\mathbb Z^a\) covolume one. For every Lipschitz function \(f\) on
+\(V\cap[0,1]^a\),
+\begin{equation}\label{eq:mesh-cube}
+ n^{-m}\!\!\sum_{\substack{z\in\Lambda\\
+             x=(z+\mathbf1/2)/n\in(0,1)^a}}\!\! f(x)
+    =\int_{V\cap[0,1]^a} f(x)\,dx_\Lambda+o(n^{-1}).
+\end{equation}
+\end{lema}
+
+\begin{proof}
+Put \(W=V\cap\{x_1=0\}\) and \(\Lambda_0=\Lambda\cap W\). The splitting \(\Lambda=\Lambda_0\oplus\mathbb
+Z\mathbf1\) gives \(x=y+t\mathbf1\) with measure \(dy_{\Lambda_0}\,dt\). The open fiber over \(y\) is
+\[
+ I(y)=(-\min_i y_i,\,1-\max_i y_i).
+\]
+An interval of nonpositive length is taken to be empty. When \(y\in n^{-1}\Lambda_0\), both ends are
+integer multiples of \(1/n\). Thus the points of the sum on this fiber are the midpoints of all its mesh
+intervals. The function \(g(y)=\int_{I(y)} f(y+t\mathbf1)\,dt\) is Lipschitz on \(W\) and has compact
+support. Indeed \(y_1=0\) confines the fiber to \([0,1]\) and forces \(|y_i|\le1\) on the support. It is
+Lipschitz because the two ends move at bounded speed and the integrands can be compared on the common
+interval.
+
+We first compare the sum of \(g\) over the base with its integral. Tile \(W\) by centered fundamental
+parallelepipeds of \(n^{-1}\Lambda_0\). The difference between the central value of \(g\) and its average
+on a tile, multiplied by \(n\), is bounded uniformly and tends to zero on the tile containing almost every
+fixed \(y\). At a point of differentiability the affine approximation has error \(o(n^{-1})\) throughout
+that tile, and the central value integrates the affine part exactly. Rademacher's theorem and dominated
+convergence on a fixed compact set give an error \(o(n^{-1})\) for the normalized sum of \(g\). In
+dimension zero this sum is exact.
+
+It remains to bound the errors along the fibers, where the base points also depend on \(n\). Let \(y_n\)
+be the center of the tile containing \(y\), and let \(J_n(t)\) be the mesh interval containing \(t\), with
+midpoint \(t_n\). On the set where \(J_n(t)^\circ\subset I(y_n)\), form
+\[
+ n\left(f(y_n+t_n\mathbf1)-
+        n\int_{J_n(t)}f(y_n+s\mathbf1)\,ds\right)
+\]
+and extend it by zero elsewhere. Its integral is \(n\) times the difference between the sum in
+\eqref{eq:mesh-cube} and the normalized sum of \(g\). It is bounded on a fixed compact set and zero
+outside it. At almost every interior point \(y+t\mathbf1\), relative differentiability in \(V\) gives an
+affine approximation with error \(o(n^{-1})\) on the whole segment used here, since \(|y_n-y|=O(n^{-1})\).
+As before, the affine part cancels. At exterior points the integrand eventually vanishes. The boundary has
+relative measure zero because \(\mathbf1\) is transverse to every face. Dominated convergence completes
+the proof.
+\end{proof}

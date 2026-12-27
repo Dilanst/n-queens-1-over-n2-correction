@@ -1,0 +1,50 @@
+\subsection{Formal verification}\label{sec:formal}
+The expansion of Theorem~\ref{thm:second} has also been verified in the proof assistant
+Lean~4~\cite{lean4}, version 4.19.0, with the library Mathlib~\cite{mathlib} at revision \texttt{c44e0c8}.
+No result of Section~\ref{sec:importados} is a hypothesis of the formal statements. According to the
+command \texttt{\#print axioms}, their proofs use only the three standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The declarations are the following.
+\begin{center}
+\small
+\begin{tabular}{@{}L{.38\linewidth}L{.56\linewidth}@{}}\toprule
+Declaration & Statement\\\midrule
+\texttt{Puente.final} & For all sufficiently large \(n\) there are solutions and the entropy \(H_n\) has a
+unique maximizer. There is exactly one pair \((c_1,c_2)\) such that \(\log
+Q(n)=\ell_n+c_1/n+c_2/n^2+o(n^{-2})\) as \(n\to\infty\) through all the integers\\\addlinespace
+\texttt{ReinasSegundo.formulaSegundo} & The same expansion with \(c_1=d_0+\bar\tau_2\) and
+\(c_2=d_1+\bar\tau_3\), where \(n(d_0(n)-d_0)\to0\), \(n(\bar T_2(n)-\bar\tau_2)\to0\), \(d_1(n)\to d_1\),
+and \(\bar T_3(n)\to\bar\tau_3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is verified.} The file \texttt{Elemental.lean} depends only on Mathlib. It defines the
+number of placements, the entropy \(H_n\), its maximizer, and the number \(\ell_n\) of~\eqref{eq:finite}
+as in this paper, so the first statement can be read without the rest of the project. In the second
+statement the four constants are limits of finite sums. The numbers \(d_0(n)\) and \(d_1(n)\) are those
+of~\eqref{eq:comparison-coeff}, and \(\bar T_2(n)\) and \(\bar T_3(n)\) are those
+of~\eqref{eq:descomposicion}, with the contraction sums~\eqref{eq:marked-products}. The absence of an
+error of order \(1/n\) in the sums that give \(c_1\) is therefore part of what has been verified.
+
+\paragraph{What is not verified.} Three points are outside the formalization: the equality of \(c_1\) with
+the explicit formula for \(\cerr\) of~\cite{c1}, the formulas that express \(d_0\), \(d_1\),
+\(\bar\tau_2\), and \(\bar\tau_3\) as integrals, and the numerical estimates of Table~\ref{tab:cifras}.
+The integral formulas are proved in Appendices~\ref{sec:mesh} and~\ref{sec:predictor}. For the
+contractions of cost two the formal proof gives the limit \(\bar\tau_3\) but not the rate of
+Corollary~\ref{cor:mesh-cost}, which Theorem~\ref{thm:second} does not need. Moreover, Lean checks the
+statements and not the proofs written in the appendices.
+
+\paragraph{Size and checks.} The declarations depend on 2049 modules, of which 536 belong to the
+formalization that accompanies~\cite{ef}. All these modules were compiled from their sources, with the
+precompiled version of Mathlib. A separate program then sent to the kernel of Lean, in a single run that
+started from an empty environment, every constant on which the two declarations depend, including those of
+the library. The kernel checked and accepted them all.
+
+\subsection{Data and code availability}\label{sec:disponibilidad}
+The programs and the data are available at
+\begin{center}\url{https://github.com/Dilanst/n-queens-1-over-n2-correction}\end{center}
+in two directories. The directory \texttt{lean} contains the project of Section~\ref{sec:formal}. The
+directory \texttt{numerics} contains the programs and the finite values that give Table~\ref{tab:cifras}.
+One of the programs generates the list of contractions of cost one. The lists of cost two are included as
+data, with the programs that evaluate them and without the program that produced them. No proof uses this
+material.

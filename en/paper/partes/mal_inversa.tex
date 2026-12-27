@@ -1,0 +1,54 @@
+\subsection{A summable bound for the inverse}
+
+The field \(d_n\) contains the inverse of \(I+\mathcal H_n\). We write it as a series of powers in which
+each term keeps one factor \(\mathcal H_n\) at each end, and we show that the terms decrease
+geometrically, uniformly in \(n\), together with their distance to the limit.
+
+By \eqref{eq:mesh-rows} the bounds \eqref{eq:mesh-gap} pass to \(I+\mathcal H\). Choose
+\(0<\theta<1/C_0\), and put
+\[
+ R_n=I-\theta(I+\mathcal H_n),\qquad R=I-\theta(I+\mathcal H),
+ \qquad \rho=1-\theta c_0,\qquad a_0=1-\theta .
+\]
+Then \(0<a_0<\rho<1\) and \(R_n,R,\widehat R_n=I-\theta(I+\widehat{\mathcal H}_n)\) have \(L^2\) operator
+norm at most \(\rho\) on their respective spaces. Since \(G_n^+=(G_n+E_n)^{-1}-E_n\), we have
+\begin{equation}\label{eq:mesh-resolvent}
+\begin{aligned}
+ d_n=I-G_n^+
+ &=E_n+\mathcal H_n-\mathcal H_n(I+\mathcal H_n)^{-1}\mathcal H_n\\
+ &=E_n+\mathcal H_n-\theta\sum_{s\ge0} \mathcal H_n R_n^s \mathcal H_n .
+\end{aligned}
+\end{equation}
+The two outer factors are kept also for the diagonal entries. For \(s\ge0\) let
+\[
+ Y_s(x,y)=\langle H(x,\cdot),R^s H(\cdot,y)\rangle_{L^2(X)},
+ \qquad Y_{s,n}(a,b)=n(\mathcal H_nR_n^s\mathcal H_n)_{ab}.
+\]
+For \(Y_{s,n}\) the same formula holds exactly, with the step sections and \(\widehat R_n\) in place of
+\(H\) and \(R\). On each pair of sheets or axial intervals,
+\begin{equation}\label{eq:mesh-powers}
+\begin{aligned}
+ \|Y_s\|_\infty+\operatorname{Lip}(Y_s)+\max_{a,b}|Y_{s,n}(a,b)|
+   &\le C\rho^s,\\
+ \max_{a,b}|Y_{s,n}(a,b)-Y_s(x_a,x_b)|
+   &\le C(1+s)\rho^s/n .
+\end{aligned}
+\end{equation}
+To prove these bounds, take \(T=a_0I-\theta U\) with \(U=\mathcal H\) or \(\widehat{\mathcal H}_n\). In
+\[
+ T^s=a_0^sI-\theta\sum_{i=0}^{s-1}a_0^i U T^{s-1-i},
+\]
+the operator \(U\) maps \(L^2\) to \(L^\infty\) uniformly by the bounded row norms. Since \(X\) has finite
+measure and \(a_0<\rho\), we obtain \(\|T^s\|_{\infty\to\infty}\le C\rho^s\). Combined with the \(L^1\)
+bounds in~\eqref{eq:mesh-rows}, this controls the variation of the first outer section, and by symmetry
+that of the second. The middle factors satisfy \(\|\widehat R_n^s-R^s\|_{2\to2}\le Cs\rho^{s-1}/n\) by
+telescoping for \(s\ge1\). This proves~\eqref{eq:mesh-powers}. It is important here to compare the outer
+sections in \(L^1\): at a jump, a comparison in \(L^2\) would lose the square root of the mesh size.
+
+The pointwise kernel for the scaled entries of \(d_n\) is therefore
+\begin{equation}\label{eq:mesh-pointwise}
+ \mathfrak d(x,y)=E(x,y)+H(x,y)-\theta\sum_{s\ge0}Y_s(x,y).
+\end{equation}
+The sum converges in Lipschitz norm on each pair of sheets. Equivalently the subtracted term is \(\langle
+H(x,\cdot),(I+\mathcal H)^{-1}H(\cdot,y)\rangle\). This formula fixes the value of the kernel at every
+point, and therefore also on sets of lower dimension such as the diagonal \(x=y\).

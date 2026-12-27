@@ -1,0 +1,93 @@
+\subsection{From the auxiliary degree to the cost}
+
+We now derive the pairing rules from Lemma~\ref{lem:factorial}. Introduce two common shifts
+\(\zeta_R,\zeta_C\), take \(\zeta_O=0\), and write \(\theta_i=h_i+\zeta_i\) according to the family of
+\(i\). Use the exponent
+\[
+ \mathcal E=u^{-1}\sum_{\sigma=R,C}
+ \big(K(\theta_\sigma)+h_\sigma^2/2\big)
+ +\sum_i\big(K(\theta_i+\eta_i)-K(\theta_i)\big).
+\]
+If we act on \(e^{\mathcal E}\) with \(1+(u/2)(\partial_{\zeta_R}+\partial_{\zeta_C})\) and then set the
+shifts to zero, we obtain precisely \((1+X_0+X_1)e^{U+B}\). The shifts thus represent the mark. The term
+\(h_\sigma^2/2\) does not depend on them, only the part of the exponent that is linear in them is needed,
+and a possible power \(\omega^{-1}\) in that part is absorbed by the factor of the mark.
+
+Write \(K(t)=-t^2/2+L_*(t)\). The derivatives \(L_*^{(l)}(0)=(-1)^{l-1}(l-1)!\) for \(l\ge3\) give the
+weights of the knots. In \(u^{-1}L_*(\theta_\sigma)\) the line of the knot runs freely over a whole axial
+family. In \(L_*(\theta_i+\eta_i)-L_*(\theta_i)\) at least one source must be hit by a derivative coming
+from a site, which may be quadratic. The remaining quadratic terms, through degree one in the shifts, are
+\[
+ -\sum_i(h_i\eta_i+\eta_i^2/2)
+ -\sum_{\sigma=R,C}\zeta_\sigma
+       \Big(u^{-1}h_\sigma+\sum_{i\in\sigma}\eta_i\Big).
+\]
+They give the identity signs \(-,+,0\) for \(SS,SK,KK\). A field at a site or mark has sign minus and a
+field at a knot sign plus. In particular, the mark at a field contributes \(-h_\sigma/2\), the mark at a
+site contributes \(-u\eta_i/2\), and differentiating a knot by the mark has positive sign with factor
+\(u/2\). The covariance of the fields \(h_i\) is \(d_{T,M}\), which is the background field with \(1/s\)
+replaced by \(u\). We have obtained the signs of \eqref{eq:pairing}, with \(d_{T,M}\) in place of \(d\).
+The pairings themselves come from the fact that the expectation of the Gaussian exponential of a linear
+form is the exponential of half its variance. If each field port is given a different variable and their
+squarefree product is extracted, each pairing is counted exactly once, including those that pair two ports
+of the same vertex.
+
+Let \(P\) be the number of elementary field pairs, \(f_0\) the number of knots without an identity to any
+site, and \(x_b^0,x_d^0\) the numbers of marks on identities and on fields at this stage. Even with one
+mark attached by an identity, such a free knot still has field ports, so only axial labels contribute to
+it. The sum over the label of a mark on a field cancels the divisor of the mark, whereas a mark joined by
+an identity to a free knot leaves a single free sum. Hence the degree in \(u\) obeys
+\begin{equation}\label{eq:auxdegree}
+ \begin{aligned}
+ g&=P-f_0+x_b^0,&
+ 2P&\ge3f_0-x_b^0+x_d^0,\\
+ f_0+x_*&\le2g,& P+x_*&\le3g .
+ \end{aligned}
+\end{equation}
+For fixed \(a\) and \(g\) there are at most \(4a\) site derivatives and a bounded number of fields and
+knot ports, so the expansion is finite at each pair of degrees. In particular, marked terms have positive
+auxiliary degree. The degree \(g\) is assigned at this stage. A knot pinned to an original quadratic site
+never acquires an extra sum over \(M\) when this site is later absorbed in a path of quadratic sites.
+Equivalently, we evaluate on the \(s\) original axes and record an extra factor \((s/M)^g\) on each
+opening of the diagram.
+
+Let \(Y_0\) be the unmarked series and \(Y_1\) the series with one mark. The logarithm of their sum is
+\(\log Y_0+\log(1+Y_1/Y_0)\). When the ordered vertices are distributed among the components, the
+multinomial coefficients cancel the exponential divisors, since distinct components sum their indices
+independently. Thus \(\log Y_0\) retains the connected unmarked diagrams, and \(Y_1/Y_0\) retains the
+connected component that carries the mark. This gives the ordered products of \eqref{eq:marked-products}.
+The indices of different components must be allowed to coincide here. The cancellation of repeated indices
+in the factorial extraction concerned complete monomials in \(y\), and imposing it on the individual
+components in \(\tau\) would destroy this factorization.
+
+\paragraph{Summing the quadratic sites.} It remains to show that the field \(d\) of~\eqref{eq:pairing}
+contains the sum over the quadratic sites. At \(M=s\) put \(D_G=G-G_T\), \(P_T=G_T^+\). The quadratic part
+of \(\Delta V\) is \(\tau^{\mathsf T}D_G\tau/2\). Consider open paths with \(l\) such sites, and order
+each path by its two terminal ports, which are distinguishable even when they belong to the same vertex.
+For prescribed lengths, the \(l!\) orders of the sites and the two orientations at each site cancel \(2^l
+l!\) in the denominator. Pure cycles of length \(l\) retain \(1/(2l)\) for the choice of origin and
+orientation, including \(l=1,2\) when they are counted by ports. Their sum is
+\[
+ \sum_{l\ge1}\frac{(-1)^l}{2l}\tr((P_TD_G)^l)
+    =-\tfrac12\log(\det W/2).
+\]
+Here \(D_G\xi=0\), and the determinant of the background is two. This is the determinant term of the
+potential. The open paths are summed by the geometric series, which gives
+\[
+ P_*=(I+P_TD_G)^{-1}P_T=G^+,\qquad
+ \begin{pmatrix}-P_*&P_*\\ P_*&I-P_*\end{pmatrix}
+\]
+for the full matrix of the two port types. Indeed, a path of length one adds \(P_TD_GP_T\) with signs
+\(+,-,+\), and each further quadratic site inserts \(-D_GP_T\). These are identities between series at
+zero. Removing the pure identity from each entry gives the field column of \eqref{eq:pairing}, which
+therefore contains the elementary field and every nonempty path.
+
+Finally, we compare the auxiliary degree with the cost. For an opening with \(l\) quadratic sites we have
+\(q+l\le a\), \(P\le k+l\), and \(k\le P+l\), since each field edge uses an elementary field or a
+quadratic site. From \eqref{eq:size}, \eqref{eq:auxdegree} and \(\mathfrak r\le2q\) we obtain at positive
+cost
+\begin{equation}\label{eq:gcost}
+ g\le k+l+x_*\le a+5j,\qquad
+ j\le q+k+x_*\le a+3g .
+\end{equation}
+Pure cycles have \(g\le a\) and the closed double has \(g=0\).

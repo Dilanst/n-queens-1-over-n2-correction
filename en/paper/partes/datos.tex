@@ -1,0 +1,49 @@
+\section{Numerical evidence and status of the claims}\label{sec:datos}
+This section gives numerical estimates of the two summands of \(c_2\) and specifies the type of evidence
+that supports each claim of the paper. The last two subsections describe the formal verification and the
+programs that accompany the paper.
+
+\subsection{Numerical estimates}\label{sec:cifras}
+The estimates of Table~\ref{tab:cifras} come from evaluating the formulas of Section~\ref{sec:resultado}
+on finite meshes and extrapolating in the mesh size. None of them uses the values of \(Q(n)\). The value
+of \(d_1\) was obtained by solving the balance equations and their first two derivatives on meshes with
+between \(24\) and \(384\) cells per side, with Richardson extrapolation~\cite{richardson} in the mesh
+size. The second row of the table is a check of this value. By~\eqref{eq:descomposicion} and the results
+of Appendices~\ref{sec:mesh} and~\ref{sec:predictor}, the quantity \(nA_n+\bar T_2(n)\) equals
+\(\cerr+d_1/n+o(1/n)\), so its slope in \(1/n\) must be \(d_1\). In the fit that gives the slope, the
+constant term is the numerical value of \(\cerr\) computed in~\cite{c1}. This slope is already part of
+\(c_2\) and must not be added to it again.
+
+The value of \(\bar\tau_3\) comes from the sums \(\bar T_3(n)\) with \(n\le48\) and with
+\(n=50,52,\ldots,60\). By Corollary~\ref{cor:mesh-cost} they differ from their limit by \(o(1/n)\), so we
+fit them without terms of order \(1/n\), by a constant and a term of order \(1/n^2\). The sums oscillate
+with \(n\), and we let the coefficient of \(1/n^2\) depend on the parity of \(n\), on whether \(3\)
+divides \(n\), and on whether \(n\equiv2\) modulo \(4\). This choice is empirical. The fit is made with
+and without a common term of order \(1/n^3\), and with a smallest size between \(12\) and \(30\). In these
+\(38\) fits the constant term lies between \(-0.1401\) and \(-0.1345\). The table gives the midpoint of
+this range and half its length.
+\begin{center}
+\small
+\begin{tabular}{@{}L{.62\linewidth}rl@{}}\toprule
+Quantity & Estimate & Status\\\midrule
+Stationary term \(d_1\) & \(-0.761450\) & \status{N}\\
+Slope in \(1/n\) of \(nA_n+\bar T_2(n)\), for \(n\le107\)
+ & \(-0.762\pm0.004\) & \status{N}\\
+Limit \(\bar\tau_3\) of the sums \(\bar T_3(n)\) of cost two, from \(n\le60\) & \(-0.1373\pm0.0028\) &
+ \status{N}\\
+Second coefficient \(c_2=d_1+\bar\tau_3\) & \(-0.8987\pm0.0028\) & \status{N}\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:cifras}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} Numerical estimates of the second coefficient and of its two summands.
+\end{center}
+The last row is the sum of the first and the third. Its error is that of \(\bar\tau_3\), because the last
+two extrapolated values of \(d_1\) differ by less than \(10^{-6}\). The \(38\) values of \(c_2\) lie
+between \(-0.9015\) and \(-0.8959\), and all of them round to \(-0.90\). The error of the slope reflects
+the spread of the fits when the smallest size varies from \(24\) to \(60\), with and without a term of
+order \(1/n^4\). The slopes lie between \(-0.7662\) and \(-0.7601\).
+
+These errors measure how much the results change with the range of sizes and with the form of the fit.
+They are not confidence intervals, since the data are not random, and they do not bound the error
+rigorously. A certified evaluation would also require a proof that the list of contractions used for
+\(\bar T_3(n)\) contains every contraction exactly once.

@@ -1,0 +1,59 @@
+\section{The second coefficient}\label{sec:resultado}
+All logarithms are natural. Write \(\ell_n=\log Q_{\rm pred}(n)\), with the normalization given in
+Section~\ref{sec:finito}, and \(R_Q(n)=\log Q(n)-\ell_n\). The predictor is defined whenever the maximizer
+from which it is built is interior, in particular for all sufficiently large \(n\)~\cite[\S3 and
+(P2.7)]{pc}.
+
+We first state an expansion whose two coefficients are given by explicit formulas, without any reference
+to the earlier expression for \(\cerr\). Theorem~\ref{thm:second} is proved \status{D}, given the results
+imported in Section~\ref{sec:importados}. The expansion has also been verified in Lean~4 without assuming
+those results, with its constants defined as limits of finite sums (Section~\ref{sec:formal}).
+Appendices~\ref{sec:mesh} and~\ref{sec:predictor} identify these limits with the integral formulas used
+here. Corollary~\ref{cor:second} identifies the first coefficient with the constant \(\cerr\)
+of~\cite{c1}, and therefore depends also on the computer-assisted steps of that work \status{D/O}.
+Section~\ref{sec:claim-ledger} explains these labels.
+
+\begin{teorema}[Second correction]\label{thm:second}
+Let \(d_0\) and \(d_1\) be the continuum coefficients defined in Proposition~\ref{prop:comparison}, and
+let \(\bar\tau_2\) and \(\bar\tau_3\) be the limits, given by Corollary~\ref{cor:mesh-cost}, of the
+normalized contraction sums of cost one and cost two. Then, as \(n\to\infty\) through all the integers,
+\begin{equation}\label{eq:second}
+ R_Q(n)=\frac{d_0+\bar\tau_2}{n}+
+         \frac{d_1+\bar\tau_3}{n^2}+o(n^{-2}).
+\end{equation}
+\end{teorema}
+\begin{corolario}\label{cor:second}
+With the constant \(\cerr\) of~\cite{c1}, we have
+\[
+ d_0+\bar\tau_2=\cerr,\qquad
+ c_2:=\lim_{n\to\infty} n^2\left(R_Q(n)-\frac{\cerr}{n}\right)
+       =d_1+\bar\tau_3 .
+\]
+Consequently, the coefficient of \(n^{-2}\) in the ratio \(Q(n)/Q_{\rm pred}(n)\) is \(c_2+\cerr^2/2\).
+\end{corolario}
+\begin{proof}
+Multiply~\eqref{eq:second} by \(n\) and let \(n\to\infty\). Since \(nR_Q(n)\to\cerr\) by~\cite{c1}, the
+first identity follows. To obtain the second, subtract \(\cerr/n\) from~\eqref{eq:second}. The last
+assertion follows by taking exponentials.
+\end{proof}
+
+The four constants are defined as follows. The coefficients \(d_0\) and \(d_1\) are given
+by~\eqref{eq:comparison-coeff}, and~\eqref{eq:two-responses} writes them out explicitly. The constants
+\(\bar\tau_2\) and \(\bar\tau_3\) are given by~\eqref{eq:mesh-cost}, with the list of contractions of
+Appendix~\ref{sec:campos} and the rule of integration~\eqref{eq:mesh-integral}.
+
+The two summands of \(c_2\) have different origins. The predictor is evaluated at the maximizer of the
+Bethe entropy, which we call the Bethe point, whereas the count is expanded about the maximizer of a
+simpler entropy, which we call the Poisson point. The coefficient \(d_1\) measures, at order \(1/n^2\),
+the passage from one point to the other. The constant \(\bar\tau_3\) comes from the expansion at the
+Poisson point. Its terms, called \emph{contractions}, pair line indices and may link several squares
+through the lines that they share. A contraction of cost \(j\) contributes \(O(n^{-j})\). By analogy with
+the loop expansions of statistical mechanics~\cite{mr,cc}, we call \(j+1\) its effective loop order, which
+explains the subscripts of \(\bar\tau_2\) and \(\bar\tau_3\). The number of independent cycles of its
+diagram can be different, because the identities between lines need not be independent. The bar indicates
+that the sum is complete: it includes the terms in which several of the squares coincide.
+
+Theorem~\ref{thm:second} is proved in Appendix~\ref{sec:assembly}. It is an asymptotic statement. The
+stopping time and the precision of the potential are chosen in the proof only so that the error terms are
+small enough, and we obtain neither an explicit constant in the remainder nor a size from which the
+expansion is accurate.

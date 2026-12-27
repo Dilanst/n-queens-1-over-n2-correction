@@ -1,0 +1,64 @@
+
+\paragraph{The count as a coefficient.} To compare the predictor with the count, we write the count in
+terms of the same lines. A solution uses every row and every column exactly once, whereas an oblique line
+may be left unused. We say that an unused oblique line is occupied by its vacancy, so that in a solution
+every line has exactly one occupant. Give each line \(f\) a formal variable \(y_f\), and let brackets
+denote the extraction of the coefficient of a monomial. Then
+\[
+ Q(n)=\left[\prod_{\text{all lines }f}y_f\right]
+ \exp\left(\sum_{\text{cells }e}y_{R(e)}y_{C(e)}y_{D(e)}y_{A(e)}
+                      +\sum_{f\in\mathcal D}y_f\right).
+\]
+Indeed, two queens on the same line would give its variable an exponent of at least two, and the vacancies
+are determined by the oblique lines that the queens leave unused. Every solution therefore contributes
+exactly one to the coefficient. The predictor preserves the same balance on average. Its masses are
+fractional, the mass missing from an oblique line is its vacancy \(h_f\), and the entropy selects one
+array of masses among all those that satisfy the constraints. This paper measures the change in the
+logarithm when the balance is required to hold exactly. Appendix~\ref{sec:campos} starts from the weighted
+version of this identity on a residual board.
+
+\paragraph{Residual boards.} After some queens have been placed, with no two attacking each other, the
+\emph{residual board} \(B\) consists of the \(s\) rows and the \(s\) columns that are still free, the
+oblique lines that are not occupied, and the cells that no queen attacks. Lines and cells keep their
+original labels. A free oblique line that has lost all its cells still has vacancy one. Let \(Q(B)\) be
+the number of completions of \(B\); in particular \(Q(B_0)=Q(n)\). The board that results from placing a
+queen on the cell \(e\) is a \emph{child} of \(B\), which we denote by \(B_e\) or \(B-e\). Since every
+completion has one queen in each free row \(i\),
+\[
+ Q(B)=\sum_{e\ni i}Q(B_e).
+\]
+Figure~\ref{fig:residual} shows the board left by one queen. The identity holds for each of its three free
+rows, and children without completions contribute zero. Deciding whether a given placement can be
+completed is a problem in its own right~\cite{gms}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.90cm,y=.90cm,
+ libre/.style={circle,draw=btinta,line width=1pt,fill=white,inner sep=0pt,minimum size=9pt}]
+  \bcuadriculacero{4}
+  \draw[btinta,line width=.9pt] (0,3.5)--(4,3.5) (1.5,0)--(1.5,4);
+  \draw[btinta,dashed,line width=1pt] (1,4)--(4,1) (2,4)--(0,2);
+  \breina{4}{1}{2}
+  \foreach \x/\y in {3.5/2.5,.5/1.5,2.5/1.5,.5/.5,2.5/.5,3.5/.5}{\node[libre] at (\x,\y) {};}
+  \draw[btinta,->] (4.14,.5)--(5.1,.5);
+  \node[anchor=west,font=\small] at (5.28,3.35) {Occupied: row \(0\), column \(1\),};
+  \node[anchor=west,font=\small] at (5.28,2.72) {difference \(0-1=-1\), sum \(0+1=1\).};
+  \node[anchor=west,font=\small] at (5.28,1.70) {Free: \(s=3\) rows and columns.};
+  \node[anchor=west,font=\small] at (5.28,.50) {Children in row \(3\): \(Q(B_e)=0,1,0\).};
+\end{tikzpicture}
+\caption{The board left by a queen at \((0,1)\), with indices starting at zero. The circles mark the six
+available cells. The only completion consists of the queens \((1,3),(2,0),(3,2)\).}
+\label{fig:residual}
+\end{figure}
+
+In the appendices we also use weighted boards. Each way of occupying lines is then called an \emph{atom}
+and carries a weight: a queen atom uses the four lines of its cell, a rook atom uses only the two axial
+lines, and a vacancy, whose weight is one, occupies an unused oblique line. In the weighted version of the
+identity above, each summand is multiplied by the weight \(w_e\) of the chosen atom. If the weights of all
+the atoms on a line are multiplied by a common factor, the partition sum is multiplied by the same factor,
+since every covering uses the line exactly once.
+
+On a residual board we write \(L(B)\) for the expression~\eqref{eq:finite} with \(n\) replaced by \(s\),
+and \(p_e\) for the corresponding maximizer, whose entries we call the \emph{Bethe weights} of \(B\). In
+particular \(L(B_0)=\ell_n\). They must be distinguished from the Poisson weights \(P_e\), which are used
+in the insertion formula of Appendix~\ref{sec:insertions}.

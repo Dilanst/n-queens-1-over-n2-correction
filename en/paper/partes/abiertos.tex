@@ -1,0 +1,61 @@
+\section{Discussion, open problems, and future work}\label{sec:discusion}
+When the limit \(\cerr\) was found in~\cite{c1}, two things were not known about the remainder
+\(R_Q(n)-\cerr/n\): its order, and whether it retains the oscillation of period four that is observed at
+small sizes. Theorem~\ref{thm:second} answers these questions at order \(1/n^2\). The remainder is
+\(c_2/n^2+o(n^{-2})\) along all the integers, so any oscillation must be of smaller order. In particular
+the remainder is \(O(n^{-2})\). Its exact order is \(n^{-2}\) if \(c_2\ne0\), which we do not prove.
+
+The result depends on a cancellation in the passage to the continuum. A sum over the squares of the board
+could differ from its limit by a term of order \(1/n\), because the boundary of the region of summation
+cuts the mesh. In Lemma~\ref{lem:centered-mesh} we divide the region into segments parallel to the vector
+\((1,\ldots,1)\). Their ends are points of the mesh and the squares are the midpoints of its intervals, so
+the errors of order \(1/n\) cancel. The argument uses only that the weights of a product are Lipschitz, so
+it applies to all the residue classes of \(n\) at once. The products that come from the inverse matrix are
+then added by means of a summable bound.
+
+\subsection{What remains open}\label{sec:open}
+\begin{enumerate}
+\item \emph{The sign and the digits of \(c_2\).} The numerical estimates suggest that \(c_2\) is negative,
+but they have no rigorous error bounds. A proof requires certified enclosures of both summands. For
+\(d_1\) one has to enclose the solutions of the two linear equations in~\eqref{eq:response-equations}. For
+\(\bar\tau_3\) one has to enclose a finite sum of integrals of both signs and to prove that the list of
+contractions used in the computation is complete.
+\item \emph{An effective expansion.} The cut-off and the order of the potential in~\eqref{eq:budgets} are
+chosen only to show that the expansion exists. We give neither an explicit constant in the remainder nor a
+size from which the expansion is accurate.
+\item \emph{The predictor itself.} The constants \(\cerr\) and \(c_2\) are corrections to
+\(Q_{\rm pred}(n)\), which is computed on the finite board. We do not decide whether
+\(\log Q_{\rm pred}(n)\) has an expansion in powers of \(1/n\) about \(\log(n!)+n\Phi+C_{\rm pred}\). For
+this reason we do not obtain the terms of order \(1/n\) and \(1/n^2\) of \(\log Q(n)\) about that
+expression.
+\item \emph{The oscillation at small sizes.} The exact counts for \(16\le n\le27\) show an oscillation of
+period four whose fitted amplitude decreases exponentially~\cite[App.~J]{c1}. Theorem~\ref{thm:second}
+shows that no oscillation remains at order \(1/n^2\), but it does not explain the one that is observed.
+\end{enumerate}
+
+\subsection{Future work}\label{sec:next}
+We propose four directions.
+\begin{enumerate}
+\item \emph{The next orders.} The error of the transfer in Appendix~\ref{sec:transferencia} can be made
+smaller by increasing the order \(J\) of the potential, and the problem again reduces to sums over a
+finite mesh. The cancellation described above removes only the first error of these sums. The next one
+depends on how an oblique boundary meets the points of the lattice, and this position changes with \(n\).
+One has to determine whether the effect survives when all the contractions are added, that is, whether the
+arithmetic of \(n\) enters the expansion.
+\item \emph{Other placement problems.} The proof uses three features of the queens. The constraints are
+given by a few families of lines, the maximizer of the entropy is interior, and a board that is nearly
+full can be compared with rook placements. Other pieces and boards of other shapes share some of these
+features. General conditions on the lines under which the count has a predictor with explicit corrections
+would turn the method into a tool for a whole class of enumeration problems.
+\item \emph{Approximate counting with guarantees.} The predictor requires a concave maximization and one
+determinant of size \(6n-2\), so it can be computed for boards far beyond the reach of exact enumeration.
+With an explicit bound for the remainder, the predictor and its two corrections would give \(Q(n)\) with a
+guaranteed relative error. Bethe approximations are also used for permanents and for statistical models on
+graphs~\cite{yfw,cc,vontobel}, and an extension of the theorem to more general systems of constraints
+would provide error bounds for such approximations.
+\item \emph{Certified and formally verified constants.} An interval evaluation of \(d_1\) and
+\(\bar\tau_3\) that keeps the cancellations between integrals of both signs would settle the sign of
+\(c_2\). The formal verification of Section~\ref{sec:formal} treats the constants as limits. Its extension
+to the integral formulas and to such an enclosure would make the numerical value of \(c_2\) a statement
+verified in Lean.
+\end{enumerate}

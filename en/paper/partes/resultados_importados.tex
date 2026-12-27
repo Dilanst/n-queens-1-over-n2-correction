@@ -1,0 +1,52 @@
+\subsection{Results used from earlier papers}\label{sec:importados}
+This section lists the statements that we take from our earlier works on the variational
+profile~\cite{pv}, on completability~\cite{ef}, on the canonical predictor~\cite{pc}, on the constant
+term~\cite{tc}, and on the first correction~\cite{c1}. We use only the statements. The one exception is
+the choice of the constants in the paragraph on discrepancy and reconstruction, for which we refer to a
+proof. Throughout, \(s\) is the size of a residual board and \(n\) is the size of the initial board.
+
+\paragraph{The profile at mass one~\cite[Thm.~2.2]{ef}, \cite[Thms.~1.2--1.3 and Prop.~5.2]{pv}.} The
+optimal density of mass one on the unit square factors as \(\nu_1(r,c)=b_0r_R(r)r_C(c)u_D(r-c)u_A(r+c)\).
+Its row and column marginals equal one, and \(u_D,u_A\) are its vacancies on the two oblique families. The
+constant \(b_0\) and the four factors are positive and bounded above and below, and the factors are
+Lipschitz. This density is the solution at \(t=0\) in Lemma~\ref{lem:profile-disc}, and the discrepancies
+defined below are measured with respect to it.
+
+\paragraph{The canonical maximizer~\cite[\S3 and (P2.7)]{pc}.} For all sufficiently large \(n\) the
+maximizer \(\pi\) of Section~\ref{sec:finito} is interior, with \(c/n\le\pi_e\le C/n\) and
+\(h_f\ge\eta_0>0\) for constants independent of \(n\). For these \(n\), formula~\eqref{eq:finite} defines
+the predictor.
+
+\paragraph{Bethe point and auxiliary law~\cite[\S2]{tc}.} On a residual board the Bethe entropy is
+strictly concave on \(0<p_e<1/4\), \(h_f>0\) with unit row and column masses, so it has at most one
+stationary point. This is the Bethe point of the board. The law \(\mathbb P_{\rm B}\) takes a uniformly
+random order of the rows and, given the next row \(i\), chooses the cell \(e\ni i\) with probability
+\(p_e\).
+
+\paragraph{Discrepancy and reconstruction~\cite[\S4.2, Lemma~4.6, Props.~4.7 and~4.9]{tc}.} As in the
+differential equation method~\cite{wormald}, the boards of a history are compared with a deterministic
+trajectory. Fix \(0<\delta<1\) and a partition of \([0,1]\) into intervals. The discrepancy
+\(\Delta=\Delta_0+\Delta_F+\Delta_R\) of a history measures the distance to the trajectory of three kinds
+of observables: \(\Delta_0\) concerns the free rows and columns on intervals, \(\Delta_F\) the available
+cells along each line, and \(\Delta_R\) the rectangle counts. The observation of a line is frozen when the
+line is occupied. At residual fraction \(x=s/n\), the target for the number of available cells on a free
+difference diagonal, divided by \(n\), is the integral of \(x^2U_A\) along it, with
+\(U_f=u_f+x(1-u_f)\le1\); on a sum diagonal it is the integral of \(x^2U_D\). If \(\Delta\), the mesh of
+the partition and \(1/n\) are sufficiently small in terms of \(\delta\) and the profile, then at every
+size \(s\ge\delta n\) the Bethe point exists and satisfies a diffusion bound \(s\max_ep_e\le C\), a
+vacancy bound \(h_f\ge c\) and a gap bound. The constants \(C,c\) and the gap can be chosen from the
+profile alone, before \(\delta\) (see the proof of~\cite[Cor.~4.12]{tc}).
+
+\paragraph{Stopping~\cite[Prop.~4.11]{tc}.} For every sufficiently small radius \(\varrho\) one can fix
+the partition so that, for large \(n\), the probability under \(\mathbb P_{\rm B}\) that the discrepancy
+reaches \(\varrho\) at some board of size at least \(\lceil\delta n\rceil\), that size included, is at
+most \(Ce^{-cn}\). Here \(C,c>0\) depend on \(\delta\) and \(\varrho\). We use this with \(\delta=b\).
+
+\paragraph{Cost of a macroscopic exit~\cite[Prop.~6.4]{tc}.} Let \(B\) be a residual board of size \(s\)
+with an interior stationary Bethe point of unit row and column masses that satisfies the diffusion,
+vacancy and gap bounds. If \(2n-1\le 2s/\delta\), then \((\log Q(B)-L(B))^+\le C_\delta s^{2/3}\), where
+the left-hand side is read as zero when \(Q(B)=0\).
+
+\paragraph{The first correction~\cite[Thm.~2.1]{c1}.} The limit \(\cerr=\lim_{n\to\infty}nR_Q(n)\) exists
+and has an explicit formula. Two steps of the proof given in~\cite{c1} are computer-assisted. In this
+paper only Corollary~\ref{cor:second} uses this result.

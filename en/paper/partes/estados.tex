@@ -1,0 +1,44 @@
+\subsection{Status of each claim}\label{sec:claim-ledger}
+The label \status{D} identifies proved results. We use \status{D/O} for a result whose proof also relies
+on a computer-assisted step of an earlier work, and \status{N} for a numerical estimate. Results marked
+\status{D} are proved here given the statements imported from our earlier works~\cite{pv,ef,pc,tc}
+(Section~\ref{sec:importados}). The word ``Lean'' in the third column means that the result has also been
+verified formally, without assuming those statements and with the constants defined as limits of finite
+sums (Section~\ref{sec:formal}). The ``Paper'' column gives the section (a number) or appendix (a letter)
+of this paper.
+
+{\small
+\begin{longtable}{@{}L{.08\linewidth}L{.36\linewidth}L{.37\linewidth}L{.11\linewidth}@{}}
+\toprule
+Status & Claim & Verification & Paper\\ \midrule
+\endhead
+\status{D} & Second correction along the full sequence~\eqref{eq:second} &
+ Transfer at one cut-off, limit of the mesh sums and absolute normalization. Lean & \ref{sec:resultado},
+ \ref{sec:assembly}\\*
+\status{D} & Uniform local estimates for the potential &
+ Factorial identity, rank count and continuation from a common disc & \ref{sec:insertions}\\*
+\status{D} & Activation of arbitrary sites at arrival &
+ Analytic approximation of the minors and expansion in components & \ref{sec:arrival}\\
+\status{D} & Transfer at a single cut-off~\eqref{eq:T} &
+ Scalar continuation from small faces and exact change of weights & \ref{sec:transferencia}\\
+\status{D} & Mesh error \(o(1/n)\) at every fixed cost &
+ Centered lattice for fixed products and a summable bound for the inverse & \ref{sec:mesh}\\
+\status{D} & Expansion of the stationary comparison &
+ Holomorphic profile on a common disc and Cauchy estimates & \ref{sec:predictor}\\
+\status{D} & Profile at mass one, with vacancies bounded below &
+ Imported from~\cite{pv,ef} & \ref{sec:importados}\\
+\status{D} & Persistence of the regular class and cost of an exit &
+ Imported from~\cite[\S4 and Prop.~6.4]{tc} & \ref{sec:importados}\\
+\status{D/O} & Equality \(d_0+\bar\tau_2=\cerr\), and the limit in Corollary~\ref{cor:second},
+ which is centered at \(\cerr/n\) &
+ Theorem~\ref{thm:second} and the first correction of~\cite{c1} & \ref{sec:resultado}\\
+\status{N} & Decimal estimates of \(d_1,\bar\tau_3,c_2\) &
+ Evaluation and extrapolation, without certified bounds & \ref{sec:cifras}\\
+Open & Enclosure of \(c_2\) and size of the remainder &
+ Enclosures for both summands; effective constants & \ref{sec:discusion}\\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+} The computer-assisted steps of~\cite{c1} enter only in the row marked \status{D/O}, where the
+coefficient of \(1/n\) is identified with the formula obtained in that work. Theorem~\ref{thm:second}
+gives its own expression for this coefficient, \(d_0+\bar\tau_2\), and its proof does not use those steps.

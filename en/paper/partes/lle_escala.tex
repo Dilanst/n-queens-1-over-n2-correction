@@ -1,0 +1,70 @@
+\subsection{Balancing with the original labels}
+
+Deleting the rows and columns of a set \(U\) changes the size of the matrix. To compare all these
+deletions with one analytic function, we keep the original \(m\) row labels and \(m\) column labels and
+describe each deletion by a point of a fixed complex space. On the complex space
+\[
+ E=\{T=(h,r,c):\ \textstyle\sum_i r_i=\sum_j c_j=h\},
+ \qquad \|T\|=|h|+\|r\|_1+\|c\|_1 ,
+\]
+put \(T_e=(1,\delta_i,\delta_j)\) for \(e=(i,j)\), using coordinate vectors, and \(T_U=\sum_{e\in U}T_e\).
+When the sites of \(U\) lie in different rows and in different columns, we say that \(U\) is compatible on
+the axes. The vectors \(r,c\) of \(T_U\) then indicate the deleted rows and columns, and we call these
+points physical deletions. In general set
+\[
+ k=m-h,\qquad u_i=(1-r_i)/k,\qquad v_j=(1-c_j)/k,\qquad d=mD.
+\]
+Both measures \(u\) and \(v\) have mass one. With \(\nu=\mathbf1/m\) and \(\delta=\|T\|/m\le1/2\) we have
+\(\|u-\nu\|_1+\|v-\nu\|_1\le4\delta\).
+
+\begin{lema}[Common scaling]\label{lem:common-scale}
+For \(\delta<\delta_0\), with \(\delta_0>0\) a class constant, there are holomorphic potentials \(a,b\),
+real for real data, satisfying
+\begin{equation}\label{eq:common-scale}
+ \sum_i a_i=\sum_j b_j,\qquad P_{ij}=d_{ij}e^{a_i+b_j},\qquad
+ Pv=P^\top u=\mathbf1,\qquad \|(a,b)\|_\infty\le C'\delta .
+\end{equation}
+This includes zero-mass labels. With \(W=P-\mathbf1\mathbf1^\top\) and
+\(A_T=\diag(\sqrt{|u|})W\diag(\sqrt{|v|})\), we have
+\[
+ \|A_T\|_2\le r'<1,\qquad \|A_T\|_{\rm HS}\le C'.
+\]
+At a physical deletion, \(D'=P_{\rm surv}/k\) on the surviving axes is doubly stochastic, \(k\max
+D'_{ij}\le C'\), and \(\|D'-\mathsf U_k\|_2\le r'\).
+\end{lema}
+
+\begin{proof}
+Let \(x=(a,b)\), \(g=(\mathbf1,-\mathbf1)\), \(\Pi=gg^\top/(2m)\), and \(F(x,T)=(Pv-\mathbf1,P^\top
+u-\mathbf1)\). The functional \((u^\top,-v^\top)\) annihilates \(F\) and takes the value two on \(g\).
+Thus \((I-\Pi)F=0\) implies the full equations. At zero the derivative in \(x\) and a regularized inverse
+are
+\[
+ J_0=\begin{pmatrix}I&D\\D^\top&I\end{pmatrix},\qquad
+ K_0=(J_0+\Pi)^{-1}.
+\]
+By the singular values of \(D\), \(\|K_0\|_2\le(1-r_0)^{-1}\). For \(B=J_0+\Pi-I\) we have
+\(K_0=I-B+BK_0B\). The entries of \(B\) are \(O(m^{-1})\), and its rows and columns have Euclidean norm
+\(O(m^{-1/2})\). Thus every entry of \(K_0-I\) is \(O(m^{-1})\), and the absolute row sums of \(K_0\) are
+bounded.
+
+For \(\|x\|_\infty\le1\), the bounds on \(d,u,v\) give
+\[
+ \|F(0,T)\|_\infty\le C_1\delta,\qquad
+ \|\partial_xF(x,T)-J_0\|_\infty
+ \le C_1(\delta+\|x\|_\infty).
+\]
+Indeed, the change in each row of the first cross block is the change in \(P_{ij}v_j\), summed in absolute
+value, and it also bounds the corresponding diagonal change. The second block is treated in the same way,
+with \(u\). On \(g^\perp\), \(K_0(I-\Pi)J_0\) is the identity. Hence the map \(x\mapsto
+x-K_0(I-\Pi)F(x,T)\) preserves this subspace, moves zero by at most \(C_2\delta\), and has derivative
+there of norm at most \(C_2(\delta+\|x\|_\infty)\). Choose \(\delta_0\) so that the ball of radius
+\(2C_2\delta_0\) lies in the unit ball and the last bound is less than \(1/2\). The iteration from zero
+then converges uniformly to a holomorphic solution with norm at most \(2C_2\delta\).
+
+In \(A_T\), replacing \(P\) by \(d\) costs \(O(\delta)\) in Hilbert--Schmidt norm, since both absolute
+masses are bounded. Also \(\|\sqrt{|u|}-\sqrt{\nu}\|_2^2\le\|u-\nu\|_1\), and likewise for \(v\). The
+bounded entries of \(d-\mathbf1\mathbf1^\top\) therefore give \(\|A_T-(D-\mathsf U_m)\|_{\rm
+HS}=O(\sqrt\delta)\). Decreasing \(\delta_0\) proves both estimates, and no bound on the individual atoms
+of the complex measures is needed. At a physical deletion the nonzero block is \(D'-\mathsf U_k\), and
+\eqref{eq:common-scale} gives the margins.
+\end{proof}

@@ -1,0 +1,64 @@
+\begin{proof}
+We write \(A_n\) as the value at \(t=1/n\) of a single function,
+\begin{equation}\label{eq:comparison-regular}
+ W_n(t)=\frac{J_n(0)-J_n(t)}t-\frac{l_n(t)}{t^2}
+                 +b_n(t)-b_n(0)-\tfrac32M_2 .
+\end{equation}
+Evaluating at the two endpoints gives \(W_n(1/n)=A_n\). The singularity of \(h_n\) at zero is removable,
+and the expansion of \(l_n\) begins in degree two. We check that \(W_n\) vanishes at zero. When \(h_n\) is
+differentiated, the two vacancies vary as well, and the coefficient that multiplies \(p'(t)\) is
+\[
+ -\log p-3\log(1-tp)-4+(\log u_D+1)+(\log u_A+1)
+    =-z_R-z_C-2 .
+\]
+Its integral against \(p'(t)\) vanishes, because the axial margins do not depend on \(t\). Only the
+explicit dependence on \(t\) remains, and it yields
+\begin{equation}\label{eq:comparison-action}
+ h_n'(t)=3\left\langle\sum_{q\ge2}t^{q-2}p(t)^q/q\right\rangle .
+\end{equation}
+Thus \(h'_n(0)=3M_2/2\), \([t^2]l_n=3M_2\) and \(\mu_L(D'_{\ell\ell}(0))/2=6M_2\). In \(W_n(0)\) the
+coefficients of \(M_2\) add up to \(-3/2+6-3-3/2=0\), so \(W_n(0)=0\).
+
+The local terms and their removable quotients are bounded uniformly on an interior disc by
+Lemma~\ref{lem:profile-disc}. To bound the determinant increment, observe that \(K_n,K_n'\) have entries
+\(O(1/n)\) and hence bounded Hilbert--Schmidt norm. This holds because the diagonal of \(S(t)-D(t)\)
+cancels exactly and two lines of distinct families cross at most once. With \(V_n=(I+K_n)^{-1}\), Jacobi's
+formula gives
+\[
+ 2b_n'=\tr K_n'-\tr(V_nK_nK_n').
+\]
+The first trace involves only the axial entries of \((D^{-1})'E_n\). The second is bounded in modulus by
+\(\|V_n\|_{\rm op}\|K_n\|_{\rm HS}\|K_n'\|_{\rm HS}\). This controls \(b_n(t)-b_n(0)\) on a fixed disc. On
+a circle of radius \(R\) inside it, \(|W_n|\le C_0\) uniformly. Cauchy's formula and summation of the tail
+for \(Rn\ge2\) give \eqref{eq:comparison-remainder} with \(C=2C_0\).
+
+For the passage to the limit let \(K_i=[t^i]K_n(t)\), \(L=(G_n+E_n)^{-1}=I-d_n+E_n\). Factoring
+\(I+K_n(0)\) out of the determinant and expanding the logarithm at the identity gives
+\begin{equation}\label{eq:comparison-traces}
+ b_{n,[j]}:=[t^j]b_n(t)=
+ \tfrac12\sum_{v=1}^j\frac{(-1)^{v+1}}v
+ \sum_{\substack{i_1+\cdots+i_v=j\\i_1,\ldots,i_v\ge1}}
+ \tr(LK_{i_1}\cdots LK_{i_v}) .
+\end{equation}
+These compositions are ordered. Every \(K_i\) is a sum of scaled crossings and projectors multiplied by
+diagonal weights. Its weights before the divisor \(n\) are Lipschitz samples to \(O_i(n^{-2})\) by
+\eqref{eq:profile-sampling} and the same midpoint estimate on fibers for \(\mathcal R(p^2/(1-4tp))\). The
+piecewise bounds needed for this last estimate follow by composition, or by expanding in powers of
+\(\exp(\mathcal Tz)\) as in the proof of Lemma~\ref{lem:profile-disc}. Expand \(L\) and resolve the
+identities. The simple trace is
+\[
+ \tr K_j=\tfrac12\mu_{R,C}([t^j](D^{-1})_{\ell\ell}).
+\]
+All these products, including those in which a line is visited more than once, satisfy the hypotheses of
+Corollary~\ref{cor:mesh-cost}. It follows that \(b_{n,[j]}=b_{[j]}+o_j(n^{-1})\), where \(b_{[j]}\) is the
+finite combination of integrals so defined. Both sheets of each oblique family enter this computation,
+although the profile takes the same values on them.
+
+The local parts of \eqref{eq:comparison-coeff} have error \(O_j(n^{-2})\). Indeed, only \(O(n)\) cells of
+the square meet the two cuts, and the error on each of them is \(O(n^{-1})\) on average. On the other
+cells the midpoint rule integrates the affine part exactly. The same rule is used on the axes. On the
+oblique families the cuts are points of the grid and the sums are given by the trapezoidal rule, since
+\(u\log u\) and \(\log D_{\ell\ell}\) vanish at the omitted ends, where the fibers are empty. These
+estimates are uniform on an interior disc, and by Cauchy's formula they hold for the coefficients.
+Together with the estimates for the traces, they prove the proposition.
+\end{proof}

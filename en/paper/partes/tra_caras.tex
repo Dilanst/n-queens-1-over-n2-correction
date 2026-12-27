@@ -1,0 +1,75 @@
+\subsection{Small sets of active rows}\label{sec:small}
+Suppose that the process arrives at the cut-off on the event \(H\). We replace the weights of the residual
+board, which are equal to one, by the weights \(D\) of the rook scaling. This adds the same constant to
+the logarithm of the count and to the potential, so their difference does not change. Let \(Y\) be a set
+of rows. In the rows of \(Y\) we require the pieces to be queens, and in the other rows we place rooks, so
+that only two pieces in rows of \(Y\) can violate a diagonal condition. Figure~\ref{fig:faces} shows a
+rook placement that is allowed for one choice of \(Y\) and forbidden for another. Let \(L_{\rm phys}(Y)\)
+be the logarithm of the weighted count minus \(\log\per D\). Let \(P_Y(t)\) be the potential \(P_J\),
+minus the same constant, when the weights in the rows of \(Y\) are split into \(tD_e\) for a queen and
+\((1-t)D_e\) for a rook. Set
+\[
+ E(Y)=L_{\rm phys}(Y)-P_Y(1),\qquad
+ D_m=\max_{|Y|\le\eta m}|E(Y)|.
+\]
+In all these comparisons the constant that is subtracted is the one for the original scaled mask. We want
+to bound \(E([m])\), the error when all the rows are active, and we begin with the small sets.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.78cm,
+ idle/.style={circle,draw=btinta,line width=.9pt,fill=white,inner sep=0pt,minimum size=8pt}]
+ \begin{scope}
+  \bcuadriculacero{4}
+  \breina{4}{1}{1}\breina{4}{3}{4}
+  \node[idle] at (1.5,2.5) {};
+  \node[idle] at (2.5,.5) {};
+  \node[font=\small] at (2,-.55) {\(Y=\{0,2\}\)};
+ \end{scope}
+ \begin{scope}[xshift=5.5cm]
+  \bcuadriculacero{4}
+  \draw[btinta,line width=1.1pt] (.5,3.5)--(1.5,2.5);
+  \breina{4}{1}{1}\breina{4}{2}{2}
+  \node[idle] at (3.5,1.5) {};
+  \node[idle] at (2.5,.5) {};
+  \node[font=\small] at (2,-.55) {\(Y=\{0,1\}\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{One rook placement with two choices of the active rows. The pieces in active rows are drawn as
+queens, and the circles denote rooks. On the left the two queens do not attack each other. On the right
+they share a diagonal, and the placement is forbidden. For this permutation the forbidden pairs of rows
+are \(\{0,1\}\) and \(\{2,3\}\).}
+\label{fig:faces}
+\end{figure}
+
+If each row in Figure~\ref{fig:faces} is activated independently with probability \(z\), this permutation
+survives with probability \((1-z^2)^2\). In the next subsection we also average over independent
+activations, but the average is taken of the logarithm of the total mass, after the contributions of all
+the permutations have been added.
+
+Let \(\eta>0\) be the fraction given by Lemma~\ref{lem:faces}, and let \(|Y|\le\eta m\). We reveal the
+rows of \(Y\) first. Each positive choice leads to another board of the arrival class, so the possible
+revelations form a tree whose leaves are the rook leaves. At a rook leaf the balanced matrix is doubly
+stochastic, so by Birkhoff's theorem~\cite{birkhoff} its support contains a perfect matching and its
+permanent is positive. Since every parent in the tree has at least one positive choice, an induction from
+the leaves to the root shows that the count is positive at every vertex.
+
+Let \(\mathcal E(B)=\log Z(B)-P_J(B)\) be the logarithmic error at a vertex, without subtracting any
+constant, and define the probability of a child by
+\[
+ \pi_e=w_e\exp\{P_J(B_e)-P_J(B)-a_J(B,i)\},\qquad
+ a_J(B,i)=\log\sum_{e\ni i}w_e e^{P_J(B_e)-P_J(B)} .
+\]
+The row recursion gives exactly
+\[
+ \mathcal E(B)=a_J(B,i)+\log\sum_{\pi_e>0}\pi_e
+                         \exp\{\mathcal E(B_e)\}.
+\]
+The second term lies between the smallest and the largest of the errors of the children. By the estimates
+of Theorem~\ref{thm:local} at the rook leaves and for the row defect,
+\begin{equation}\label{eq:small}
+ D_m\le C_{b,J}\bigl(m^{-\lambda(J+1)}
+              +m^{1-\alpha_{\rm face}(J+1)}\bigr).
+\end{equation}
+The first term is the error at one leaf, and the second accounts for at most \(m\) row defects. All the
+boards of the tree have size at least \((1-\eta)m\), and the exponents are fixed before \(J\).

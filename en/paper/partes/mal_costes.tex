@@ -1,0 +1,44 @@
+\begin{corolario}[Costs and cyclic traces]\label{cor:mesh-cost}
+For each fixed \(j\ge1\), evaluate the complete signed sum of Appendix~\ref{sec:insertions} at the
+full-board Poisson masses, denoting it by \(\mathcal B_j(G_n)\). Retain its signs and symmetry factors and
+use \eqref{eq:mesh-integral} for each normalized product to define \(\bar\tau_{j+1}\). Then
+\begin{equation}\label{eq:mesh-cost}
+ \bar T_{j+1}(n):=n^j\mathcal B_j(G_n)=\bar\tau_{j+1}+o_j(n^{-1}).
+\end{equation}
+The same error estimate holds for any fixed cyclic trace with at least one factor \(d_n,E_n\) or a
+crossing matrix with weights divided by \(n\), and otherwise only such factors, identities and diagonal
+weights sampled as above.
+\end{corolario}
+
+\begin{proof}
+In the count that leads to~\eqref{eq:cost}, a mark joined by an identity to a free knot leaves only the
+sum already counted in \(f\), and a mark on a field edge adds its own sum. Thus the dimension after the
+identities have been resolved, and the exponent that remains after the factors \(1/n\) have been
+extracted, are
+\[
+ D_*=2q-\mathfrak r+f+x_d,\qquad
+ j-q-k-x_b-x_d=-D_* .
+\]
+The numerical factor \(1/2\) of each mark is kept. By~\eqref{eq:pairing} every free knot on an oblique
+line touches a field edge, since marks are axial. In the products of marked components, the dimensions and
+the costs are added, and labels may coincide also between different components. Lemma~\ref{lem:cost}
+bounds \(q+2f+2(x_b+x_d)\le4j\) and \(k+x_b+x_d\le5j\), so only finitely many forms occur.
+Proposition~\ref{prop:mesh} applies to each.
+
+For the traces, resolve the identities and keep the diagonal weights at their indices. A cycle of
+\(r\ge1\) remaining kernels has \(r\) indices and a factor \(n^{-r}\). An oblique line next to a projector
+has zero weight, and every other free oblique occurs in a crossing or in an entry of \(nd_n\), as
+Proposition~\ref{prop:mesh} requires. This includes the case of a single \(d_n\), evaluated on its
+diagonal. A single crossing matrix has zero trace, and a single projector with weight \(w\) gives
+\((2n)^{-1}\sum_{\ell\in R,C} w_\ell\). This proves the assertion on traces. The kernels of the limit need
+not be of trace class~\cite{simon}, because the values on the diagonal have been specified.
+\end{proof}
+
+We have required that every free oblique line occurs in a kernel, and that the sums include the terms in
+which some labels coincide. Both conditions are necessary at this order. A free oblique line that occurs
+in no kernel would give the normalized sum \((2n-1)/n\), which has a term of order \(1/n\). Excluding the
+terms in which two labels coincide can remove a sublattice of codimension one, with the same effect. For
+the complete sums, the corollary gives in particular
+\[
+ n\bigl(\bar T_2(n)-\bar\tau_2\bigr)+\bar T_3(n)\longrightarrow\bar\tau_3 .
+\]

@@ -1,0 +1,38 @@
+\begin{abstract}\phantomsection\label{sec:resumen}
+\noindent Let \(Q(n)\) be the number of ways to place \(n\) mutually nonattacking queens on an
+\(n\times n\) board. In earlier works we introduced the canonical predictor \(Q_{\rm pred}(n)\), a finite
+formula built from the maximizer of an entropy on the board, and studied its signed error
+\(R_Q(n)=\log\bigl(Q(n)/Q_{\rm pred}(n)\bigr)\). We proved that \(nR_Q(n)\) converges to an explicit
+constant \(\cerr\). Here we determine the second correction and prove that
+\[
+ R_Q(n)=\frac{\cerr}{n}+\frac{c_2}{n^2}+o(n^{-2}),\qquad c_2=d_1+\bar\tau_3 ,
+\]
+where the constant \(c_2\) is the same for every residue class of \(n\). Two entropies are involved in the
+formula. The predictor is evaluated at the maximizer of one of them, and the expansion of the count is
+simplest at the maximizer of the other. The term \(d_1\) comes from the passage between the two
+maximizers, and \(\bar\tau_3\) is a finite signed sum of integrals that describe how a few squares
+interact through the lines that join them.
+
+\smallskip\noindent
+For the proof we place the queens one row at a time, in a random order of the rows, until a fixed fraction
+of the rows is still empty. We assign an explicit potential to each board and make its defect in the
+one-row recursion smaller than any prescribed power of \(1/n\). When all the boards, including the last
+one, stay close to a deterministic trajectory, each diagonal of the last one has few available squares,
+and a comparison with rook placements completes the estimate. The other cases are exceptional and are
+bounded separately. The last step replaces sums over the squares of the board by integrals. An error of
+order \(1/n\) in the sums that converge to \(\cerr\) would change \(c_2\), and we prove that there is
+none.
+
+\smallskip\noindent The proof uses results from our earlier works. The two computer-assisted steps in the
+proof of the limit \(\cerr\) are needed only to identify the coefficient of \(1/n\) with the explicit
+formula for \(\cerr\). The expansion has also been formally verified in Lean~4 without assuming any of
+those results. In the formal statement the two coefficients do not depend on \(n\), and each of them is
+the sum of two limits of finite sums, which the appendices identify with integrals. Numerically, \(c_2\)
+is about \(-0.90\). This value is an estimate, and certifying the sign and the digits of \(c_2\) remains
+open.
+
+\medskip\noindent \textbf{Keywords:} \(n\)-queens problem; asymptotic enumeration; permanents; Bethe
+approximation; lattice sums; formal verification; Lean~4.
+
+\noindent \textbf{MSC 2020:} 05A16; 60C05; 15A15; 68V20.
+\end{abstract}

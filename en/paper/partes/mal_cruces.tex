@@ -1,0 +1,67 @@
+\subsection{Line crossings and the two parity classes}
+
+We now describe the matrix of the crossings and its limit. The limit needs some care, because two oblique
+lines whose indices \(i-j\) and \(i+j\) have different parities do not meet at a cell, however close their
+positions may be.
+
+Write \(M_n\) for the symmetric matrix with entry \(P_e\) at each crossing of distinct families in a cell
+\(e\), and zero elsewhere. Set
+\[
+ G_n=I+M_n,\qquad
+ \omega=(\mathbf1_R,-\mathbf1_C,0,0),\qquad
+ E_n=\Pi=\frac{\omega\omega^{\mathsf T}}{2n},\qquad \mathcal H_n=M_n+E_n .
+\]
+In the line measure \(1/n\) per label, the quadratic form is
+\[
+ \langle v,G_nv\rangle_n
+ =\frac1{n^2}\sum_e p_n(e)\left|\sum_{\ell\ni e}v_\ell\right|^2
+       +\frac1n\sum_{\ell\in D,A}u_{\ell,n}|v_\ell|^2 .
+\]
+The second term controls the oblique components of \(v\). Viewed as functions on the cells, their norms do
+not increase, since every line has at most \(n\) cells. Subtracting them, we see that the form controls
+the mean square of \(v_R+v_C\) on cells. On \(\omega^\perp\) the two axial means agree, so this mean
+square dominates the sum of the two squared axial norms. As \(G_n\omega=0\), the lower bounds in
+\eqref{eq:mesh-input} and the bounded row sums give constants \(0<c_0<1<C_0\) with
+\begin{equation}\label{eq:mesh-gap}
+ c_0I\le I+\mathcal H_n=G_n+E_n\le C_0I .
+\end{equation}
+
+For the limiting operator let \(X\) consist of two axial copies of \([0,1]\) with Lebesgue measure, and
+two copies each of \([-1,1]\) and \([0,2]\) with half Lebesgue measure on each copy. The two copies of an
+oblique family are called its \emph{sheets}. They record the parity of the line: that of \(i-j\) on \(D\)
+and that of \(i+j+1\) on \(A\). The added unit appears because the coordinates are taken at the centers of
+the cells. At a cell \(i-j\) and \(i+j\) have the same parity, so the two oblique lines through it lie on
+opposite sheets. More precisely, two oblique lines \(D,A\) cross at a cell exactly when they lie on
+opposite sheets and the point \(((A+D)/2,(A-D)/2)\) lies in the square. For example, the lines \(i-j=1\)
+and \(i+j=3\) meet at the cell \((2,1)\), whereas \(i-j=1\) and \(i+j=2\) meet at a corner of the mesh.
+The sheets preserve this arithmetic information when the line labels are replaced by continuous intervals.
+For other pairs of distinct families only the geometric condition applies. Define
+\[
+ E(x,y)=\tfrac12\omega(x)\omega(y),\qquad
+ H(x,y)=E(x,y)+p(e)\mathbf1_{\{\text{admissible crossing at }e\}},
+\]
+where the second term vanishes for lines of the same family or without a crossing. In this definition the
+square is closed, so that the one-sided limits of the sections in \(L^1\) exist also at the ends of the
+axes. All the crossings of the finite mesh have half-integer cell coordinates in units of the mesh.
+
+Let \(\mathcal H\) denote the integral operator of kernel \(H\). As in the Nyström method for integral
+equations~\cite{bornemann}, we compare it with the matrix \(\mathcal H_n\) by means of a step kernel.
+Adjoin zero rows and columns to \(\mathcal H_n\) for \(D=-1\) and \(A=0\), so that each sheet has \(n\)
+labels. Partition each axial interval and each sheet into \(n\) equal intervals and assign the labels in
+increasing order. Each interval has mass \(1/n\) and its label is within \(2/n\) of all its points. Let
+\(\widehat{\mathcal H}_n\) have step kernel with value \(n(\mathcal H_n)_{ab}\) on rectangle \(a,b\), and
+write \(H_{n,a}\) for its row section and \(x_a\) for the corresponding label in \(X\). The operator
+\(\widehat{\mathcal H}_n\) acts on step functions as \(\mathcal H_n\), and it vanishes on their orthogonal
+complement. For \(x,x'\) on the same sheet or axial interval,
+\begin{equation}\label{eq:mesh-rows}
+\begin{aligned}
+ \|H(x,\cdot)-H(x',\cdot)\|_1&\le C|x-x'|,\\
+ \|H_{n,a}-H(x_a,\cdot)\|_1&\le C/n,\qquad
+ \|\widehat{\mathcal H}_n-\mathcal H\|_{2\to2}\le C/n .
+\end{aligned}
+\end{equation}
+Indeed, the lines that cross \(x\) form an intersection of intervals with affine ends, and the weight is
+Lipschitz on the part common to \(x\) and \(x'\). For the sampled section, only the intervals that contain
+an end require a bound by the supremum of the weight. The added rows correspond to sections that vanish
+almost everywhere. The analogous bounds for the columns follow by symmetry, and Schur's test gives the
+operator estimate.

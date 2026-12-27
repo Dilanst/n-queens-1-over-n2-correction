@@ -1,0 +1,75 @@
+\section{Strategy of the proof}\label{sec:mapa}
+We fill the board one row at a time, in a uniformly random order of the rows. This is the device of the
+entropy method~\cite{rad,ll}, on which the upper bounds of~\cite{luria,simkin} are based. Here each square
+is chosen with the Bethe weights of the current board, and we compare an approximate count on each board
+with the approximate counts on its children.
+
+\paragraph{One row.} Let \(P\) be any finite function of the residual boards, proposed as an approximation
+to \(\log Q\), and put \(Y_P(B)=Q(B)e^{-P(B)}\). If the approximation were exact, \(Y_P\) would be
+identically one. Splitting the completions according to the position of the queen in a row \(i\) gives
+\[
+ Y_P(B)=\sum_{e\ni i}e^{P(B_e)-P(B)}\,Y_P(B_e)
+       =\mathbb E_{e\mid B,i}
+          \left[\frac{e^{P(B_e)-P(B)}}{p_e}\,Y_P(B_e)\right],
+\]
+where, in the last expression, the cell \(e\) is drawn in row \(i\) with the Bethe weights \(p_e\) of
+\(B\). We call a board \emph{regular} if its Bethe point exists and satisfies the diffusion, vacancy and
+gap bounds of Section~\ref{sec:importados}. We use this expectation only on regular boards, on which every
+available cell of the row has positive weight. No logarithm of zero appears, since a child without
+completions simply has \(Y_P=0\).
+
+\paragraph{A stopped sequence of rows.} Now fix the order of the rows and iterate the identity until a
+stopping time \(\tau\). The exponentials telescope, and the product of the weights \(p_e\) is the
+probability of the sequence of choices. Each solution follows exactly one stopped sequence. With
+\(P=P_J\), the potential of Appendix~\ref{sec:insertions}, we obtain \(Q(n)e^{-P_J(B_0)}\) as the mean of
+a product of two factors, which Appendix~\ref{sec:transferencia} denotes by \(W_\tau\) and \(Y_\tau\). The
+factor \(W_\tau\) collects the errors made in the rows that have been filled, and \(Y_\tau\) measures the
+error on the board that remains when the process stops. Both must be estimated, since the rows alone
+cannot detect an error in an overall multiplicative constant.
+
+\paragraph{Order of the argument.} Three quantities appear one after another in the proof. They are
+collected in Table~\ref{tab:cantidades}. The order \(J\) of the potential used during the process is
+larger than the order two that is kept in the final formula, because the estimates lose some powers of
+\(n\) on the way back to the initial board.
+\begin{center}
+\small
+\begin{tabular}{@{}L{.14\linewidth}L{.78\linewidth}@{}}\toprule
+Quantity & Role in the proof\\\midrule
+\(P_J(B)\) & Explicit approximation to \(\log Q(B)\) on each residual board. On a regular board its row
+defect is small.\\
+\(P_2(B_0)\) & What remains of the potential on the initial board once the process has been undone. The
+terms
+of cost greater than two can now be discarded.\\
+\(u_j(n)\) & Coefficient of \(n^{-j}\) after the passage from the Poisson point to the Bethe point. It is
+still a sum on the finite mesh.\\\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:cantidades}\par\nobreak\smallskip\nobreak
+\textbf{Table \thetable.} The quantities compared at each stage.
+\end{center}
+
+Appendix~\ref{sec:insertions} constructs the potential. Its constant is fixed on boards where only rooks
+remain to be placed, and this uses the analytic estimate of Lemma~\ref{lem:gamma} for permanents, which is
+proved directly and does not depend on the row identity. Appendix~\ref{sec:arrival} uses the same estimate
+for a second purpose, to control the effect of prescribing many squares at once on the board left at the
+stopping time. Appendix~\ref{sec:transferencia} combines the two appendices and gives a statement about
+the count itself,
+\begin{equation}\label{eq:T}
+ \log Q(n)=P_2(B_0)+O_b(n^{-3}),
+\end{equation}
+where the fraction \(b\) of rows that are empty at the stopping time has been fixed once and for all.
+Everything on the right-hand side, except the implied constant, is evaluated on the initial board.
+
+It remains to compare \(P_2(B_0)\) with \(\ell_n\) and to pass to the continuum. Appendices~\ref{sec:mesh}
+and~\ref{sec:predictor} do this for the contraction sums and for the change of stationary point,
+respectively, and the result takes the form
+\begin{equation}\label{eq:descomposicion}
+ R_Q(n)=A_n+\frac{\bar T_2(n)}n+
+                  \frac{\bar T_3(n)}{n^2}+O_b(n^{-3}),\qquad
+ \bar T_{j+1}(n)=n^j\mathcal B_j(G_n).
+\end{equation}
+Here \(G_n\) is the balanced Poisson matrix of the initial board, \(\mathcal B_j\) is the signed
+contraction sum of cost \(j\), and \(A_n\) is the contribution of the change of stationary point, whose
+Taylor expansion starts with \(d_0(n)/n+d_1(n)/n^2\). To read off the coefficient of \(n^{-2}\) we need
+that \(n(\bar T_2(n)-\bar\tau_2)\) and \(n(d_0(n)-d_0)\) tend to zero; this is where the absence of an
+error of order \(1/n\) in the mesh is used. For \(\bar T_3(n)\) and \(d_1(n)\) convergence is enough.
+Appendix~\ref{sec:assembly} brings the two calculations together.

@@ -1,0 +1,64 @@
+\begin{lema}[Rank and size]\label{lem:cost}
+The only term of cost zero is
+\[
+ \mathcal B_0(x)=-\tfrac32\sum_{e:\,|e|=4}x_e^2,
+\]
+where \(|e|\) denotes the number of lines. For positive cost \(j\), writing \(x_* = x_b+x_d\) and adding
+counts in products, we have
+\begin{equation}\label{eq:size}
+ q+2f+2x_*\le4j,\qquad k+x_*\le5j .
+\end{equation}
+In particular, there are finitely many diagrams of each cost, apart from the sums over lines and sites. If
+\(s\asymp_b n\), the site masses and the entries of \(d\) are \(O_b(s^{-1})\), and the board has original
+side \(n\), then \(\mathcal B_j=O_{b,j}(s^{-j})\).
+\end{lema}
+
+\begin{proof}
+We merge two sites when the identity equations force both their coordinates to agree, and only then.
+Suppose that this gives \(p\) groups. Let \(a_i\) be the number of sites in group \(i\), and let \(b_i\)
+be the number of distinct directions in which the group is joined by identities to other groups. Inside
+the groups, the differences along a tree give \(2(q-p)\) independent equations. To count the remaining
+ones, choose one neighbor of group \(i\) for each of its \(b_i\) directions. These neighbors are distinct,
+since two directions determine a position. Order the groups arbitrarily. If \(t\) of the chosen neighbors
+precede \(i\), the pair of columns of group \(i\) contains \(\min(2,t)\) new independent pivots. Averaging
+over all orderings gives
+\[
+ \mathfrak r\ge 2(q-p)+\sum_i\mu(b_i),\qquad
+ \mu(b)=\frac1{b+1}\sum_{t=0}^b\min(2,t).
+\]
+
+Put \(D_i=(3-b_i)_+\) for a single site and \(D_i=\mathbf1_{\{b_i=0\}}\) for a multiple group. We claim
+that, except when the diagram is one closed group without a mark or a field edge,
+\[
+ 2k\ge\sum_iD_i+3f-x_b+x_d .
+\]
+To see this, consider a direction in which a single site has no neighbor. Its port must be an endpoint of
+a field edge, or be paired with a mark, or be joined by an identity to a knot that no other site uses.
+Such a knot cannot receive a second site identity, so it has an endpoint of its own, unless that demand is
+charged to the mark. Distinct directions use distinct knots. A multiple group without neighbors needs just
+one endpoint, on its own side or at a knot attached to it, for the component to continue; if the group is
+the whole component, an internal field edge supplies this endpoint. The ports of the free knots are
+disjoint from those counted so far, and each free knot has at least three of them. Finally, a mark on an
+identity can meet one of these demands, whereas a mark on a field edge uses an endpoint itself.
+
+Consequently
+\[
+ j\ge\sum_i\big(a_i-2+\mu(b_i)+D_i/2\big)+(f+x_*)/2
+   \ge q/4+(f+x_*)/2 ,
+\]
+where the last inequality is checked for \(b_i=0,\ldots,4\). A closed group costs \(q-2\). It cannot
+consist of one site, and for \(q\ge3\) we still have \(q-2\ge q/4\). If it consists of two copies of a
+site, no knot can have three contacts, and the two sets of directions must coincide. This gives four
+triples of sign \(-1\) and one quadruple of sign \(+1\), with divisor \(2!\), which proves the formula at
+cost zero. Every marked component has positive integral cost, and the closed double occurs only in the
+unmarked connected sum. The second bound in~\eqref{eq:size} follows from \(k+x_*=j+q+f+x_d-\mathfrak r\).
+The number of knot ports is at most \(4q+x_*+2k\), which bounds all the valencies.
+
+Finally, the free coordinates give at most \(n^{2q-\mathfrak r}\) assignments, and the sum over the line
+of a mark on a field edge absorbs its divisor. The remaining estimate, up to a constant for each fixed
+diagram, is
+\[
+ s^{2q-\mathfrak r}s^{-q}s^f s^{-k}s^{-x_b}=s^{-j}.
+\]
+Coincidences that occur only for some assignments of the indices were not counted as equations.
+\end{proof}

@@ -1,0 +1,67 @@
+\subsection{The profile on a common disc}
+
+Use the coordinates of Appendix~\ref{sec:mesh}. Write \(\mu_L\) for integration over the lines and
+\(\langle\cdot\rangle\) for integration over the cells. In the continuum these are the Lebesgue measures
+on the four intervals and on the unit square. In the discrete problem each line has measure \(1/n\) and
+each cell \(1/n^2\). A subscript on \(\mu\) restricts the integral to some of the families. The operator
+\(\mathcal T\) assigns to a cell the sum of the potentials of its four lines. Its adjoint \(\mathcal R\)
+integrates along each line, with the row or the column as parameter, or sums with weight \(1/n\) in the
+discrete problem. In particular \(\mu_L(\mathcal R v)=4\langle v\rangle\). We use the gauge
+\(\mu_R(z_R)=\mu_C(z_C)\) and solve
+\begin{equation}\label{eq:profile-disc}
+ \begin{aligned}
+ p(t)(1-tp(t))^3&=\exp(\mathcal T z(t)),\\
+ \mathcal R p(t)+(0,0,u_D(t),u_A(t))&=\mathbf1,\qquad
+ u_f(t)=\exp z_f(t)\quad(f=D,A).
+ \end{aligned}
+\end{equation}
+When distinguishing the two problems we use a subscript \(n\) for the discrete solution and a hat for
+samples of the continuum one.
+
+The parameter \(t\) joins the two stationary points on a fixed board. At \(t=0\) the density \(p_n(0)\) is
+the product of the factors of the four lines, which is the form of the Poisson masses used in the
+insertion formula. At \(t=1/n\) the additional factor \((1-p/n)^3\) gives the stationarity equation of the
+canonical predictor. In both cases the mass of a cell is the density divided by \(n\), and each row has
+total mass one. The coefficients \(d_{j-1}(n)\) defined below describe the passage from \(t=0\) to
+\(t=1/n\). The contraction sums \(\bar T_{j+1}(n)\), by contrast, are evaluated only at \(t=0\), so the
+displacement of the stationary point is counted once.
+
+\begin{lema}\label{lem:profile-disc}
+There is \(r_0>0\) such that the solutions continuing the positive equilibria at zero are holomorphic near
+\(|t|\le r_0\), in the continuum and for all sufficiently large \(n\). They are uniformly bounded there,
+and the moduli of \(p,u,1-tp,1-4tp\) are bounded below by a positive constant. On this disc,
+\begin{equation}\label{eq:profile-sampling}
+ \|z_n-\widehat z\|_\infty+
+ \|p_n-\widehat p\|_\infty+
+ \|u_n-\widehat u\|_\infty\le Cn^{-2}.
+\end{equation}
+The continuum potentials are continuous and piecewise \(C^{1,1}\), with uniform bounds and cuts only at
+\(D=0\) and \(A=1\). The cell weights have the same regularity on the resulting polygons. All these
+sampling and regularity bounds hold for each fixed Taylor coefficient with a constant depending on its
+degree.
+\end{lema}
+
+\begin{proof}
+At \(t=0\) we use the profile of mass one~\cite[Thm.~2.2]{ef}, with its positive Lipschitz factors and
+uniform lower bounds. In the expression \(p=b_0r_Rr_Cu_Du_A\), absorb \(b_0\) into the axial factors,
+adjusting them by reciprocal constants so their logarithms satisfy the gauge. Each axial factor is now the
+reciprocal of the fiber integral of the other three factors. Each oblique factor is the reciprocal of one
+plus that integral.
+
+\paragraph{Regularity along a fiber.} On a piece where the ends are affine, consider
+\[
+ I(y)=\int_{\alpha(y)}^{\beta(y)}
+          \prod_j f_j(a_js+b_jy+c_j)\,ds,\qquad a_j\ne0,
+\]
+with Lipschitz factors. The derivative almost everywhere consists of the endpoint terms and the integrals
+obtained by differentiating one factor at a time. This follows from absolute continuity, since the
+transverse slopes are not zero. In the term containing \(b_jf'_j\), change variables to
+\(v=a_js+b_jy+c_j\). Now \(f'_j(v)\) does not depend on \(y\) and is bounded, the other factors vary at
+bounded speed, and a change \(\Delta y\) moves the ends of the interval by \(O(|\Delta y|)\). Together
+with the endpoint terms, this gives a Lipschitz representative of the derivative. The \(C^{1,1}\) norm is
+bounded by a geometric constant times the product of the Lipschitz norms. In our case all transverse
+slopes have modulus one or two, and the ends change slope only at the two cuts stated in the lemma. The
+factor of the line along which we integrate can be taken outside the integral. Applying this argument to
+the reciprocal formulas shows that the potentials at zero belong to the Banach space \(\mathcal X\) of
+continuous functions with the maximum of the \(C^{1,1}\) norms on the closed pieces, using one-sided
+derivatives at the cuts.

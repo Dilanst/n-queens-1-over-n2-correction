@@ -1,0 +1,73 @@
+\subsection{Separating the diagonal of the determinant}
+
+We now express the Poisson value and the predictor through functions of \(t\), evaluated at \(t=0\) and at
+\(t=1/n\). We use the discrete measures and omit the subscript \(n\) on \(p(t),u(t),z(t)\). All logarithms
+are continued from their real values at zero. Define
+\begin{equation}\label{eq:comparison-functions}
+\begin{aligned}
+ h_n(t)&=\left\langle-p\log p+\frac3t(1-tp)\log(1-tp)\right\rangle
+                         -\mu_{D,A}(u\log u),\\
+ l_n(t)&=-\tfrac12\langle\log(1-4tp)-4\log(1-tp)\rangle,\\
+ g(t)&=p(1-tp)/(1-4tp),\qquad
+ S(t)=U(t)+\mathcal R(g(t)\mathcal T),\\
+ D(t)&=\diag S(t)
+      =I+3t\diag\mathcal R\bigl(p^2/(1-4tp)\bigr),\\
+ J_n(t)&=h_n(t)-\tfrac12\mu_L(\log D_{\ell\ell}(t)).
+\end{aligned}
+\end{equation}
+Here \(U(t)=\diag(0,0,u_D(t),u_A(t))\). The diagonal matrix \(D(t)\) is distinguished from the line family
+\(D\) by its argument, and the last expression for it follows from the margins and the identity
+\(g-p=3tp^2/(1-4tp)\). The local logarithm \(l_n(t)\) enters \eqref{eq:finite} through \(L_n=n^2l_n(x)\)
+at \(x=1/n\). At the same point \(S_n=S(x)\) and \(H_n(\pi)=n\log n+nh_n(x)\).
+
+The difference between rows and columns is in the kernel of \(S(t)\) for every \(t\). We add the projector
+\(E_n\) onto this direction before dividing by the diagonal, and put
+\[
+ K_n(t)=D(t)^{-1}(S(t)-D(t)+E_n),\qquad
+ b_n(t)=\tfrac12\log\det(I+K_n(t)).
+\]
+At zero \(S(0)=G_n,\ D(0)=I\). By \eqref{eq:mesh-gap} and a perturbation of order \(O(|t|)\) in absolute
+row and column sums, \(S(t)+E_n\) and \(I+K_n(t)\) have uniformly bounded inverses on a smaller fixed
+disc. At the two real values of \(t\), \(\det(S(t)+E_n)\) is the pseudodeterminant of \(S(t)\). Moreover,
+\[
+ \tfrac12\log\det(S(t)+E_n)
+ =\tfrac n2\mu_L(\log D_{\ell\ell}(t))+b_n(t).
+\]
+
+For \(P_{ij}=X_iY_j u_Du_A\) with the vacancy factors at the incident lines, summing \(\log P\) against
+\(P\) gives
+\[
+ n\log n+nh_n(0)
+ =-\sum_i\log X_i-\sum_j\log Y_j-\sum_{\ell\in D,A}\log u_\ell-3n .
+\]
+Indeed, the coefficient of \(\log u_\ell\) is the mass of the cells on the line \(\ell\) plus its vacancy,
+which is one. With \(M_2=\sum_e P_e^2=\langle p(0)^2\rangle\), we set
+\begin{equation}\label{eq:one-loop}
+\begin{aligned}
+ \log Q_{1L}
+ &= n\log n+nh_n(0)-\tfrac12\log\det(G_n+E_n)+\tfrac12\log(4\pi n),\\
+ A_n&=\log Q_{1L}-\tfrac32 M_2-\ell_n .
+\end{aligned}
+\end{equation}
+The first expression is the one-loop value at the Poisson point. Its correction of cost zero,
+\(-\tfrac32M_2\), is included in \(A_n\). The normalization of the null direction is the same in both
+determinants and cancels in the difference.
+
+\begin{proposicion}[Stationary comparison]\label{prop:comparison}
+For \(j\ge1\) put, with \([t^j]\) denoting a Taylor coefficient,
+\begin{equation}\label{eq:comparison-coeff}
+ d_{j-1}(n)=-[t^{j+1}]J_n(t)-[t^{j+2}]l_n(t)+[t^j]b_n(t).
+\end{equation}
+There are \(C,R>0\) such that for every \(k\ge1\) and all sufficiently large \(n\), with a common
+threshold,
+\begin{equation}\label{eq:comparison-remainder}
+ \left|A_n-\sum_{j=1}^k d_{j-1}(n)n^{-j}\right|\le C(Rn)^{-k-1}.
+\end{equation}
+For each fixed \(j\ge1\), replacing the local sums by integrals and the traces in
+\eqref{eq:comparison-traces} below by the rule of Corollary~\ref{cor:mesh-cost} defines a constant
+\(d_{j-1}\) with
+\[
+ d_{j-1}(n)=d_{j-1}+o_j(n^{-1}).
+\]
+In particular \(d_1(n)=d_1+o(n^{-1})\) and \(A_n=d_0/n+d_1/n^2+o(n^{-2})\).
+\end{proposicion}

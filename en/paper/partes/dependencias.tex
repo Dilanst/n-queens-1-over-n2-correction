@@ -1,0 +1,39 @@
+\subsection{Dependencies in the proof}\label{sec:dependencias}
+Table~\ref{tab:dependencias} gives an order in which the estimates can be verified. In particular, the
+cut-off \(b\) is chosen after the constants of the local and activation estimates, and the order \(J\) of
+the potential is chosen after the cut-off.
+
+{\small
+\begin{longtable}{@{}L{.24\linewidth}L{.69\linewidth}@{}}
+\toprule Result & Inputs and subsequent use\\ \midrule
+\endhead
+Permanents of a scaled mask & The common scaling (Lemma~\ref{lem:common-scale}) and the gamma approximation
+(Lemma~\ref{lem:gamma}) concern a doubly stochastic matrix and do not use the potential. They serve the rook
+leaves in Theorem~\ref{thm:local} and the inclusion probabilities of Lemma~\ref{lem:rook-inclusions}.\\
+Local estimates & Theorem~\ref{thm:local} combines the rank count (Lemma~\ref{lem:cost}), the factorial
+identity (Lemma~\ref{lem:factorial}) and the rook leaves. It fixes the fraction \(\eta\), the load
+\(\epsilon_0\) and the exponents before the order \(J\).\\
+Activation at arrival & For every set \(F\) of active sites, Theorem~\ref{thm:activation} bounds the
+logarithm of the probability \(Z(F)\) of Appendix~\ref{sec:arrival}. It uses
+Lemmas~\ref{lem:common-scale}, \ref{lem:gamma} and~\ref{lem:rook-inclusions}.\\
+Stopping & The results of~\cite{tc} in Section~\ref{sec:importados} give the diffusion, vacancy and gap
+bounds, and the cost of
+an exit. Lemma~\ref{lem:length} then chooses a single cut-off \(b\) that serves both
+Theorem~\ref{thm:local} and Theorem~\ref{thm:activation}.\\
+Transfer & Small faces and the scalar continuation (Lemma~\ref{lem:scalar}) give the error at arrival. The
+change of weights (Lemma~\ref{lem:weight}) carries it back to the initial board. The result is
+Proposition~\ref{prop:transfer}, that is,~\eqref{eq:T}.\\
+Mesh and stationary point & Lemma~\ref{lem:profile-disc} provides the sampling
+bounds~\eqref{eq:mesh-input}. Corollary~\ref{cor:mesh-cost} gives the limits of \(\bar T_2,\bar T_3\), and
+Proposition~\ref{prop:comparison} the expansion of \(A_n\).\\*
+Assembly & Lemma~\ref{lem:background} fixes the absolute constant, and Theorem~\ref{thm:second} follows.
+The first correction of~\cite{c1} enters only in Corollary~\ref{cor:second}.\\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+\vspace{-\baselineskip}
+\begin{center}
+\refstepcounter{table}\label{tab:dependencias}%
+\textbf{Table \thetable.} Order of the results and choice of the parameters.
+\end{center}
+}

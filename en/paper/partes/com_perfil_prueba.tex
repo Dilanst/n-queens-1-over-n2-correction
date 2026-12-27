@@ -1,0 +1,69 @@
+\paragraph{Inverting the margin derivative.} Use the branch of the scalar equation that starts at \(t=0\)
+to eliminate \(p\). At zero the derivative of the margin residual with respect to \(z\) is
+\[
+ G=U+\mathcal R(p\mathcal T),\qquad U=\diag(0,0,u_D,u_A).
+\]
+Here \(\mathcal R(p\mathcal T)\) denotes \(v\mapsto\mathcal R(p\mathcal T v)\). The quadratic form
+\(\langle p|\mathcal T v|^2\rangle+\mu_{D,A}(u|v|^2)\) controls the two oblique norms. The lifts of these
+components to cells have norm at most one. After subtracting them, the squared norm of \(v_R+v_C\) on the
+square is \(\|v_R\|_2^2+\|v_C\|_2^2+2|\mu_R(v_R)|^2\) in the gauge. This proves coercivity in the gauge.
+The same argument applies to the discrete derivative, evaluated at the samples of the solution at \(t=0\).
+The axial difference spans the kernel, and self-adjointness and coercivity give a bounded inverse on its
+orthogonal complement. The residual takes values in this complement because the axial totals agree
+identically.
+
+We also need this bound in the supremum norm. The diagonal is one in the continuum and uniformly positive
+at the samples, including the shortest lines. Every transverse block maps \(L^2\) to bounded functions,
+uniformly: in the continuum, taking the label of the other line as variable gives a bounded kernel, and on
+the mesh two lines of different families have at most one crossing, of weight \(O(1/n)\). Solving for each
+component gives the bound for the inverse in the supremum norm. After the same change of variable in the
+continuum, the unknown function in the integral does not depend on the parameter, and only the Lipschitz
+weight and the ends do. Thus a bounded input to a transverse block has Lipschitz output. For a source in
+\(\mathcal X\) the solution is first Lipschitz, and the preceding fiber argument applied with this
+additional factor then places it in \(\mathcal X\), with a bounded norm in terms of the source. This
+proves invertibility on the gauge subspace of \(\mathcal X\).
+
+\paragraph{Holomorphic solutions and sampling.} We can now solve the equations for small complex \(t\).
+Write the scalar branch as \(v\psi(tv)\), where \(v=\exp(\mathcal T z)\) and \(\psi(w)(1-w\psi(w))^3=1,\
+\psi(0)=1\). The scalar series converges in a neighborhood of zero. Each power \(v^m\) is a product of
+four functions \(e^{mz_f}\) whose piecewise norms grow at most exponentially in \(m\) on a bounded ball of
+\(\mathcal X\). The multilinear fiber estimate therefore gives normal convergence in \(\mathcal X\) of the
+margin series for small \(|t|\). The analytic implicit function theorem~\cite{zeidler} yields the
+continuum branch, and \(p\), which is obtained from it by composition, has the stated regularity on the
+polygons. On a smaller disc the required lower bounds persist.
+
+It remains to compare this solution with the discrete one. Along a line of the mesh, the cells divide the
+fiber into complete intervals of length \(1/n\) and the samples are taken at their midpoints, so affine
+functions are integrated exactly. The error is \(O(n^{-3})\) on each interval without an interior cut,
+because the derivative is Lipschitz. It is \(O(n^{-2})\) on each of the boundedly many intervals that
+contain a cut. These bounds are uniform, even for the shortest lines. The discrete margin residual at the
+samples is consequently \(O(n^{-2})\). The sampled axial means can be made equal by opposite constants of
+size \(O(n^{-2})\) by the axial midpoint rule, leaving \(\mathcal T z\) unchanged.
+
+Write \(F_n(t,z)\) for the discrete margin residual and \(G_n^0\) for its derivative in \(z\) at the
+adjusted samples at zero. On the gauge subspace the map
+\[
+ z\longmapsto z-(G_n^0)^{-1}F_n(t,z)
+\]
+has derivative of supremum norm at most \(1/2\) on a fixed ball about those samples for sufficiently small
+\(|t|\). Indeed, the bound just proved for the inverse is uniform, and so are the bounds on the second
+derivatives, which follow from the scalar branch and from \(\|\mathcal T\|_\infty\le4\), \(\|\mathcal
+R\|_\infty\le1\). The adjusted continuum samples at \(t\) lie in the inner half of the ball and move by
+\(O(n^{-2})\) in one iteration. A ball of radius \(C/n^2\) about them is invariant for \(C\) large enough.
+Uniform convergence of the holomorphic iterates gives \eqref{eq:profile-sampling}. Cauchy's formula on an
+interior circle gives the coefficient estimates.
+\end{proof}
+
+For real \(t\) the branch is real, by conjugation and local uniqueness. We check that its values at
+\(t=0\) and at \(t=1/n\) are the two equilibria that we want to compare. At \(t=0\) the residual is the
+gradient, in line measure, of
+\[
+ \langle e^{\mathcal T z}\rangle+\mu_{D,A}(e^z)-\mu_L(z).
+\]
+The same quadratic form is positive definite in the gauge at every real point. Thus \(P=p_n(0)/n\) is the
+unique balanced Poisson mass on cells and \eqref{eq:mesh-input} follows. At \(x=1/n\) we have
+\(\pi=p_n(x)/n\). Indeed, this array is interior for large \(n\), and~\eqref{eq:profile-disc} is the
+stationarity equation of the entropy in Section~\ref{sec:finito}: when the two vacancies are included, the
+derivative at a cell is a sum of axial potentials and a constant. The cell term has second derivative
+\((4q-1)/(q(1-q))<0\) for \(0<q<1/4\) and the vacancy terms are concave. This identifies the unique
+maximizer.

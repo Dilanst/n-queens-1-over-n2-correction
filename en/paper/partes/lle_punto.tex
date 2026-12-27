@@ -1,0 +1,25 @@
+\subsection{From the queen point to the rook scaling}
+
+The hypotheses~\eqref{eq:rook-class} concern the rook scaling \(D\), whereas the stopping argument
+controls the Bethe point of the residual board. We now show how the first follow from the second when the
+available diagonals are short. Write \(p\) for the interior Bethe point, \(C_h/m\) for the bound on its
+entries and \(\gamma_h>0\) for its axial gap. The margin block with diagonal blocks \(I\) and cross blocks
+\(p,p^\top\) has eigenvalues \(1\pm\sigma_j(p)\) off the two constant modes. Thus \(\|p-\mathsf
+U_m\|_2\le1-\min(1,\gamma_h)\). If each available diagonal has fewer than \(\lceil\alpha m\rceil\) sites,
+its load is at most \(C_h\alpha\). For the two diagonals \(f,f'\) through \(e=(i,j)\), denote their
+vacancies by \(h_f,h_{f'}\). Stationarity of the residual entropy gives
+\[
+ \log p_e+G_e=\lambda_i+\mu_j,\qquad
+ G_e=3\log(1-p_e)-\log h_f-\log h_{f'} ,
+\]
+where the additive constant in the derivative has been absorbed in the multipliers. Hence \(p_e e^{G_e}\)
+already factorizes on the support, and \(\max|G_e|=O(\alpha+m^{-1})\).
+
+Apply the contraction of the preceding proof at \(T=0\), with \(p\) in the initial Jacobian and \(mp_e
+e^{G_e}\) in place of \(d_e\) in \(F\). Both the residual and its derivative change by \(O(\max|G_e|)\) in
+the norms used there, since each axis has \(p\)-mass one. We obtain the exact scaling \(D\) of the mask,
+with \(D_e/p_e=1+O(\alpha+m^{-1})\). The absolute row and column sums of \(D-p\) have the same bound, and
+hence so does its operator norm. We can therefore fix \(C=2C_h\) and \(1-r_0=\min(1,\gamma_h)/2\) first
+and reduce \(\alpha\) afterwards to meet any other fixed threshold on the load, since \(\epsilon\le
+2C_h\alpha\). In particular, the constants in the next two lemmas can be fixed before the final choice of
+\(\alpha\).

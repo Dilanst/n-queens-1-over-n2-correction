@@ -1,0 +1,55 @@
+\subsection{The weight of a stopped history}
+We now return to the initial board. Use \(P_J\) at every step up to the stop, including the board of first
+exit. A stopped sequence of choices carries the weight
+\[
+ W_\tau=\prod_{t<\tau}
+ \frac{\exp\{P_J(B_{t+1})-P_J(B_t)\}}{p_{e_t}(B_t)} .
+\]
+The random order of the rows is used in two ways. In the identity~\eqref{eq:change} below we may fix the
+whole order in advance. To estimate conditional means, we reveal only the past and the next row.
+
+\begin{lema}\label{lem:weight}
+The weight \(W_\tau\) is bounded above and below by positive constants that depend only on \(b\), \(J\)
+and the constants in the diffusion, vacancy and gap bounds, and
+\begin{equation}\label{eq:change}
+ Q(n)e^{-P_J(B_0)}=\mathbb E_{\rm B}(W_\tau Y_\tau).
+\end{equation}
+If \(\alpha_{\rm ext}(J+1)>1\), then
+\[
+ |\log\mathbb E_{\rm B}W_\tau|
+ \le C_{b,J}\sum_{s=m+1}^{n}s^{-\alpha_{\rm ext}(J+1)} .
+\]
+\end{lema}
+
+\begin{proof}
+We first bound the product on a single history. Balance the weights of a parent of size \(s\), so that its
+atoms carry their Poisson masses. Occupying \(e\) removes four lines of mass one. The only atom that lies
+on more than one of them is \(e\), which is counted four times, since any two of these lines determine the
+cell. Thus the removed mass is \(4-3P_e\). If the remaining weights are not balanced again, the action
+\(\mathcal P\) changes by \(3P_e\) at this scale. The balancing of the child has a small effect: the
+margin residual and the change in each line potential are \(O_b(1/s)\) by the local estimates, there are
+\(O_b(s)\) lines, and the Hessian has bounded absolute row sums along the segment, so by Taylor's formula
+the action changes by a further \(O_b(1/s)\). Returning to unit weights adds the sum of the four deleted
+potentials, namely \(\log P_e\). Since \(P_e/p_e=1+O_b(1/s)\), we get
+\[
+ \mathcal P(B_e)-\mathcal P(B)=\log p_e+O_b(1/s).
+\]
+The other terms of~\eqref{eq:potential} need to be bounded only at the two ends of the history, because
+their differences telescope. The matrix \(G+\Pi\) is bounded away from zero, \(\tr(G+\Pi-I)=1\) and
+\(\|G+\Pi-I\|_{\rm HS}=O_b(1)\). The logarithm of the determinant is bounded, since \(|\log u-(u-1)|\le
+C_b(u-1)^2\) on the positive interval that contains the spectra. The term of cost zero is bounded by a
+constant times \(\sum P_e^2\), and the terms of positive cost are bounded by Lemma~\ref{lem:cost}. Hence
+\[
+ (P_J-\mathcal P)(B)=\tfrac12\log(2\pi s)+O_{b,J}(1).
+\]
+Since \(s/n\ge b\) and \(\sum_{s=m+1}^n 1/s=O_b(1)\), the two bounds on the product follow.
+
+For the identity, fix the order of the rows. The probability of a stopped sequence cancels the denominator
+of \(W_\tau\), and multiplying by \(Y_\tau\) leaves \(Q(B_\tau)e^{-P_J(B_0)}\). Every solution follows
+exactly one stopped sequence, and the sequences without completions contribute zero. Summing over the
+sequences and averaging over the orders proves~\eqref{eq:change}. Finally, conditional on the past and row
+\(i\), the next multiplier has mean \(\exp a_J(B,i)\) before the stop, and one after it.
+Theorem~\ref{thm:local} bounds the absolute value of the logarithm of this mean by
+\(C_{b,J}s^{-\alpha_{\rm ext}(J+1)}\). Since all the factors are positive, these bounds can be iterated,
+and the last assertion follows.
+\end{proof}

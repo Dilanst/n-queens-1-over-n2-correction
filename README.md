@@ -4,11 +4,12 @@ Dilan Steven Mejia
 
 DOI: [10.5281/zenodo.25677209](https://doi.org/10.5281/zenodo.25677209)
 
-This repository contains the Lean 4 formalization of the main theorem of the paper, and the programs that give its numerical
+This repository contains the paper, the Lean 4 formalization of its main theorem, and the programs that give its numerical
 estimates.
 
 | Folder | Contents |
 |---|---|
+| `en/paper/` | The paper: LaTeX sources, which compile with XeLaTeX, and the PDF |
 | `lean/` | The Lean 4 project (Lean 4.19.0, Mathlib `c44e0c8`): sources, fingerprints, and a file that shows the statements and their axioms |
 | `numerics/` | The programs and the finite values that give Table 4. They are estimates without error bounds, and no proof uses them |
 

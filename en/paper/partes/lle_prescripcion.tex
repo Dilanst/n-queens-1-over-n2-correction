@@ -1,0 +1,95 @@
+\subsection{Prescribing occupied sites}
+
+We can now estimate the probability that a random rook placement occupies a given set of sites. The
+estimate is uniform in the size of the set, up to a fixed fraction of \(m\).
+
+
+\begin{lema}[Inclusion probabilities]\label{lem:rook-inclusions}
+There are class constants \(a_*,c_0,c_1>0\), with \(3a_*<c_0\), such that the following holds for all
+\(m\) above a threshold that is also a class constant. For each mask there is a holomorphic function \(L\)
+on \(\|T\|<c_0m\), real on real arguments, with
+\[
+ L(0)=0,\quad |L|\le C'm,\quad \|DL(0)\|\le C'/m,\quad
+ \sup\|D^2L\|\le C'/m .
+\]
+For \(h=|U|\le a_*m\) and \(U\) axially compatible,
+\begin{equation}\label{eq:rook-inclusions}
+ p_U=\left(\prod_{e\in U}D_e\right)e^{L(T_U)}(1+\delta_U),
+ \qquad |\delta_U|\le C'e^{-c_1m},\qquad L(T_U)\le h.
+\end{equation}
+For all \(U\subseteq A\), including incompatible sets, we have \(p_U\le e^h\prod_{e\in U}D_e\).
+\end{lema}
+
+\begin{proof}
+The product of the entries of \(D\) is the same for all the rook placements on the mask. Thus, for a
+compatible set \(U\), writing \(D_{-U}\) for the surviving submatrix,
+\[
+ p_U=\left(\prod_{e\in U}D_e\right)\frac{\per D_{-U}}{\per D}.
+\]
+The quotient of permanents will be expressed through the functions
+\[
+ \begin{split}
+ S(T)&=-\sum_i(1-r_i)a_i-\sum_j(1-c_j)b_j,\\
+ B(h)&=h\log m+\log\Gamma(m+1-h)-\log\Gamma(m+1),\\
+ L(T)&=S(T)+B(h)+\log H(T)-\log H(0),
+ \end{split}
+\]
+where \(\log\Gamma\) is the branch that is real on the positive axis. At a physical deletion in the common
+ball, \(D_{ij}=(k/m)D'_{ij}e^{-a_i-b_j}\) on the surviving axes. Hence
+\[
+ \frac{\per D_{-U}}{\per D}
+ =e^{S(T_U)+B(h)}\,\frac{\mathcal H(D')}{\mathcal H(D)},
+ \qquad (k/m)^k\,\frac{k!/k^k}{m!/m^m}=m^h k!/m! .
+\]
+Lemma~\ref{lem:gamma} now gives the relative error of \eqref{eq:rook-inclusions}, zero for
+\(U=\varnothing\).
+
+We next bound \(L\) and its derivatives. In the common ball \(S=O(m)\), and \(DS(0)=0\). Indeed, the
+differential of \(Pv=\mathbf1\) at zero gives \(\dot a+D\dot b+d\dot v=0\). Averaging over the rows, and
+using \(\nu^\top d=\mathbf1^\top\) and \(\sum_j\dot v_j=0\), we obtain
+\(\sum_i\dot a_i+\sum_j\dot b_j=0\). The terms from differentiating the survival factors vanish at zero.
+Convexity of \(\log\Gamma\) between the integers \(m,m+1,m+2\) gives \(|B'(0)|\le\log(1+1/m)\). Moreover,
+\(B''(h)=\sum_{\ell\ge0}(m+1-h+\ell)^{-2}=O(m^{-1})\) for \(|h|<m/2\). Thus \(|B(h)|\le C'(|h|+|h|^2)/m\).
+Cauchy's bound for \(\log H\) on complex lines shows that its derivative at zero is of order \(m^{-1}\).
+Applying Cauchy's bound in two arbitrary unit directions to \(L\), with radii proportional to \(m\), gives
+the stated Hessian estimate on a smaller ball. In particular \(|L(T_U)|\le C'(h+h^2)/m\), so decreasing
+\(a_*\) ensures \(L(T_U)\le h\).
+
+It remains to prove the bound that holds for sets of all sizes. Here we use the entropy argument
+of~\cite{rad}. Take surviving axes \(I,J\) of size \(k\) and put \(M=D_{I,J}\),
+\(r_i^*=\sum_{j\in J}M_{ij}\), \(x=C/m\le1/2\). We may suppose that \(\per M>0\). Choose a permutation
+\(\sigma\) with probability proportional to its product of entries of \(M\), and reveal it in a uniform
+random order of the rows, independent of \(\sigma\). When row \(i\) is reached, let \(S_i^*\) be its mass
+on the columns that are still free. Adding the conditional entropies row by row gives
+\[
+ \log\per M=\operatorname{Ent}(\sigma)+
+   \mathbb E\sum_i\log M_{i,\sigma(i)}
+ \le\sum_i\mathbb E\log S_i^* .
+\]
+Indeed, for the conditional choice probabilities \(q_j\) at a row,
+\(\sum_{q_j>0}q_j\log(M_{ij}/q_j)\le\log S_i^*\). Generate the order by independent uniform priorities on
+\([0,1]\). Given \(\sigma\) and priority \(t\) at \(i\), its own column is free and every other column is
+free with probability \(1-t\). Thus
+\[
+ \mathbb E[S_i^*\mid \sigma,t]
+ =(1-t)r_i^*+t M_{i,\sigma(i)}
+ \le 1-t+tx-(1-t)(1-r_i^*).
+\]
+Apply Jensen's inequality, use \(\log(q-u)\le\log q-u\) for \(0\le u<q\le1\), and integrate. This yields
+\[
+ \log\per M\le -k+k\frac{x\log(1/x)}{1-x}
+              -\tfrac12\sum_{i\in I}(1-r_i^*).
+\]
+Centering the two axis indicators gives squared norms \(kh/m\), so
+\(\mathbf1_I^\top D\mathbf1_J\le k^2/m+r_0kh/m\). The last sum is therefore at least \((1-r_0)kh/m\). By
+Lemma~\ref{lem:gamma} at zero and Stirling's formula, \(\per D\ge c\sqrt m\,e^{-m}\). We conclude
+\[
+ \log\frac{\per M}{\per D}-h
+ \le \frac{k}{m}\left(2C\log m-\frac{1-r_0}{2}h\right)
+       -\log(c\sqrt m).
+\]
+This also covers the empty minor, whose permanent is one. The right-hand side is nonpositive for
+\(h\ge4C\log m/(1-r_0)\) and large \(m\). For smaller positive \(h\) the analytic comparison gives the
+bound directly, since \(C'(h+h^2)/m+O(e^{-c_1m})\le h\). For the empty set there is equality, and an
+incompatible set has probability zero.
+\end{proof}

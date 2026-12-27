@@ -1,0 +1,60 @@
+\subsection{A scalar continuation}\label{sec:scalar}
+We pass from small sets of active rows to all the rows by means of a polynomial in one variable. For a
+function \(g\) of subsets of the \(m\) rows, put
+\[
+ \mathfrak B_mg(z)=\sum_{Y\subseteq[m]}g(Y)z^{|Y|}(1-z)^{m-|Y|}.
+\]
+This is the average over independent activations introduced in Appendix~\ref{sec:arrival}. Its value at
+\(z=1\) is \(g([m])\), and for small \(z\) it involves mainly small sets. The Gothic letter distinguishes
+this average from a contraction sum of cost \(m\).
+
+\begin{lema}[Continuation from small sets]\label{lem:scalar}
+Let \(R=2/\sqrt3,\ \mathcal L=4e/\eta,\ c_*=\log 2-1/2\). For every integer \(d\ge1\),
+\begin{equation}\label{eq:scalar}
+ |E([m])|\le \mathcal L^d\bigl(D_m+C_{b,J}m^2e^{-c_*\eta m}\bigr)
+             +C_{b,J}m^2 R^{-d}.
+\end{equation}
+\end{lema}
+\begin{proof}
+Theorem~\ref{thm:activation} bounds \(\mathfrak B_mL_{\rm phys}\) on \(|z|\le2\). Since activating more
+rows can only decrease the mass, \(L_{\rm phys}([m])\le L_{\rm phys}(Y)\le0\), and the value of the
+average at one therefore controls \(L_{\rm phys}\) on every face. Let \(B_m=C_{b,J}m^2\) be a common
+majorant for these bounds and for the bound on \(P_Y(t)\), \(|t|\le4\), in Lemma~\ref{lem:activation}. By
+that lemma
+\[
+ p_a(z)=\mathfrak B_m\bigl([t^a]P_Y(t)\bigr)(z)
+ \quad\text{has degree at most }a,\qquad
+ \sup_{0\le z\le1}|p_a(z)|\le B_m4^{-a}.
+\]
+Indeed, a product of indicators that involves \(l\) distinct rows has mean \(z^l\). The second bound holds
+only for real \(z\) in \([0,1]\), where \(\mathfrak B_m\) is an average, and it must be extended to
+complex \(z\).
+
+Choose \(|w|\ge1\) with \(2z-1=(w+w^{-1})/2\). The maximum principle applied to \(u^ap_a((2+u+u^{-1})/4)\)
+at \(u=1/w\) gives
+\[
+ |p_a(z)|\le B_m(|w|/4)^a,\qquad
+ |w|+|w|^{-1}=2(|z|+|1-z|).
+\]
+For \(\phi(v)=v/(2-v)\) the disc \(|v|\le R\) maps onto \(|z-1/2|\le\sqrt3/2\). There \(|z|+|1-z|\le2\),
+so \(|w|\le2+\sqrt3<4\). Summing the geometric series in \(a\) bounds the average of the potential at
+\(t=1\) uniformly. We obtain
+\[
+ F(v)=\mathfrak B_mE(\phi(v)),\qquad
+ \sup_{|v|\le R}|F(v)|\le
+ \left(1+\frac{1}{1-(2+\sqrt3)/4}\right)B_m .
+\]
+The composition is holomorphic in a neighborhood of this closed disc.
+
+For \(0\le v\le\eta/2\), we have \(0\le z=\phi(v)\le v\). The binomial weight of \(|Y|>\eta m\) is at most
+\(2^{-\eta m}(1+z)^m\le e^{-c_*\eta m}\). This bounds \(|F(v)|\) by \(D_m+2B_me^{-c_*\eta m}\) on the real
+interval. Interpolate in \(v\) at \(x_i=i\eta/(2d)\), \(0\le i\le d\). At one the sum of absolute Lagrange
+weights is at most
+\[
+ (2d/\eta)^d\sum_{i=0}^d\frac1{i!(d-i)!}\le(4e/\eta)^d.
+\]
+In the contour formula for the interpolation remainder at one, each factor on \(|v|=R\) satisfies
+\(\left|(1-x_i)/(v-x_i)\right|\le (1-x_i)/(R-x_i)\le1/R\). The remaining Cauchy kernel costs at most
+\(R/(R-1)\). Since \(F(1)=E([m])\), this proves~\eqref{eq:scalar}. The large factor \(\mathcal L^d\)
+multiplies only the errors at the nodes, which are very small.
+\end{proof}

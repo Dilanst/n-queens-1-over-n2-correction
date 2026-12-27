@@ -1,0 +1,86 @@
+
+\paragraph{The sums \(\mathcal B_j\).} We now describe the terms of~\eqref{eq:potential} explicitly. They
+arise from expanding the line factors of the atoms about \(y=\mathbf1\). The linear part of the expansion
+is fixed by the margins, and the quadratic part is contained in \(G\). Two kinds of terms remain: products
+of three or four different lines of the same atom, and powers of degree at least three of a single line,
+which come from the logarithm of its factor.
+
+Each term is represented by a diagram whose vertices have \emph{ports}, that is, places for a line index.
+As in the formula of Isserlis for the moments of Gaussian variables~\cite{isserlis}, we sum over all
+pairings of the ports, and each pair supplies one matrix entry. The diagrams describe products of weights,
+and none of these operations places another queen on the board. There are three kinds of vertices.
+\begin{itemize}
+\item A \emph{site vertex} has one port on each of a chosen set of three or four lines of a four-line
+atom. Its weight is the balanced mass of the atom.
+\item A \emph{knot} is a vertex on a single line. It has \(l\ge3\) ports and weight
+\((-1)^{l-1}(l-1)!/l!\).
+\item A \emph{mark} has one port on an axial line and weight \(1/(2s)\).
+\end{itemize}
+We sum over the line of each knot and of each mark and over the position of each site, and the sums
+include the values at which some of them coincide. The ports of a knot are numbered, and those of a site
+are distinguished by their directions. The site vertices form one ordered list and the knots another, and
+we divide by the factorial of the length of each list, as in the product of two exponentials.
+
+Write \(S\) for a port of a site or of a mark, and \(K\) for a port of a knot. All the ports are paired,
+and each pair contributes one of the two entries in the corresponding row of
+\begin{equation}\label{eq:pairing}
+ \begin{array}{c|rr}
+   &\text{identity}&\text{field}\\ \hline
+ SS&-I& d\\
+ SK& I&-d\\
+ KK& 0& d
+ \end{array}
+\end{equation}
+evaluated at its two line indices. Two ports of the same vertex may be paired with each other. A pair that
+uses the second column is called a \emph{field edge}. The sites with only two ports, which we call
+quadratic, do not appear as vertices because the field already contains the sum over them, as we prove
+below. A pair that uses the first column is nonzero only if its two lines agree, so it identifies two
+lines of the same family. For a connected diagram put
+\[
+ \begin{array}{ll}
+ q=\#\{\text{sites}\}, & k=\#\{\text{field edges}\},\\
+ f=\#\{\text{knots free of site identities}\},&
+ x_b,\ x_d=\#\{\text{marks on identity or field edges}\},
+ \end{array}
+\]
+where \(x_b\) counts the marks on identities and \(x_d\) those on field edges. A connected diagram has at
+most one mark, so \(x_b+x_d\le1\). The positions of the \(q\) sites are described by \(2q\) row and column
+coordinates. After the line indices have been eliminated, the identities become linear equations among
+these coordinates; for instance, all the sites joined to one knot by identities must agree on the
+corresponding line. Let \(\mathfrak r\) be the rank over \(\mathbb R\) of these equations. The \emph{cost}
+of the diagram is
+\begin{equation}\label{eq:cost}
+ j=\mathfrak r-q-f+k+x_b .
+\end{equation}
+
+The cost is the power of \(1/s\) carried by the diagram, and it can be found by counting. The \(2q\)
+coordinates lose \(\mathfrak r\) independent choices, and each free knot adds one. Each site, each field
+edge, and a mark on an identity brings a factor of order \(1/s\). The factor of a mark on a field edge is
+compensated by the sum over its own line. If a mark is joined to a free knot by an identity, the sum over
+the line of the knot and the factor of the mark are both present. For example, take two sites with ports
+on \(R,C,D\), and join their axial ports by identities and the two remaining ports by the field. The
+identities place both sites at the same cell, so \(\mathfrak r=2\), \(k=1\), and \(j=1\). Their signs
+multiply to \(+1\), and the term is
+\[
+ \tfrac12\sum_{e:\,|e|=4}x_e^2\,d_{D(e)D(e)} .
+\]
+It contains a diagonal entry of the field. For this reason the kernel that replaces the field in the
+continuum has to be specified at every point of its diagonal, and not only almost everywhere;
+see~\eqref{eq:mesh-pointwise}.
+
+Let \(U_j\) and \(V_j\) be the sums over the connected diagrams of cost \(j\) without a mark and with one
+mark, respectively. The contraction sum of cost \(j\) is
+\begin{equation}\label{eq:marked-products}
+ \mathcal B_j=U_j+
+ \sum_{p=1}^{j}\frac{(-1)^{p-1}}p
+ \sum_{\substack{j_1+\cdots+j_p=j\\j_i\ge1}} V_{j_1}\cdots V_{j_p}.
+\end{equation}
+The second term comes from the logarithm of the mean of the mark, and the cost of a product is the sum of
+the costs of its factors. The labels in different factors are summed independently, even when they take
+equal values. For the two costs that enter the final formula,
+\[
+ \mathcal B_1=U_1+V_1,\qquad
+ \mathcal B_2=U_2+V_2-\tfrac12V_1^2 .
+\]
+In \(V_1^2\), in particular, the two factors may share a label, and excluding these terms would change the
+value. The subtraction in~\eqref{eq:potential} is made after the products have been formed.

@@ -1,0 +1,110 @@
+\subsection{Centered moments and the return to the exact probabilities}
+
+The fixed point removes the linear term of the correction. We now bound the remaining terms by means of
+centered moments and then compare the result with \(Z\). Let \(Y_U=T_U-\mu\) and put
+\[
+ M_l=Z_\xi^{-1}\sum_U w_U e^{\xi[T_U]} Y_U^{\odot l}.
+\]
+Thus \(M_0=1\) and \(M_1=0\). On sequences of symmetric tensors we use the norm \(\sum_l t^l\|X_l\|\),
+with \(0<t\le1\), and the convolution defined by \(\odot\). Multiplying each polymer weight by
+\(\exp_\odot T_\gamma=\sum_l T_\gamma^{\odot l}/l!\) costs at most \(e^{3t v_\gamma}\). Hence
+\eqref{eq:polymer-log} remains valid in this algebra. After division by \(Z_\xi\) and multiplication by
+\(\exp_\odot(-\mu)\), we see that the series with coefficients \(M_l/l!\) is the exponential
+of~\eqref{eq:polymer-log} with each summand multiplied by
+\[
+ \exp_\odot T_{\symbf{\gamma}}-1-T_{\symbf{\gamma}}.
+\]
+Indeed, the division removes the constant, and the linear term vanishes by the definition of \(\mu\). The
+norm of the displayed factor is at most \((3tV)^2e^{3tV}/2\). The bound with weight \(e^{10V}\) therefore
+gives an exponent of norm at most \(C'S_*t^2\). With \(t=\min(1,\sqrt{l/S_*})\) we obtain the full tensor
+estimate
+\begin{equation}\label{eq:full-moment}
+ \|M_l\|\le l!\,t^{-l}e^{C'S_*t^2}
+ \le [C'(\sqrt{lS_*}+l)]^l,\qquad l\ge1 .
+\end{equation}
+
+Expand the remaining correction in symmetric forms,
+\[
+ \Psi(y)=\exp\{\mathscr L(\mu+y)-\mathscr L(\mu)-\xi[y]\}
+       =\sum_{l\ge0} A_l[y^{\odot l}].
+\]
+By the fixed point equation \(A_0=1\), \(A_1=0\). The coefficient of degree \(l\ge2\) in the exponent is
+bounded in the algebra norm of multilinear forms by
+\[
+ \sum_{q\ge l}\binom ql C'm(K_1/m)^q\|\mu\|^{q-l}
+ \le 2C'm(2K_1/m)^l
+ \qquad (K_1\|\mu\|/m\le1/2).
+\]
+Symmetrizing products does not increase their norms. Exponentiating the scalar majorant gives, for \(0\le
+r\le r_1m\) with \(r_1>0\) small,
+\begin{equation}\label{eq:psi-majorant}
+ \sum_l\|A_l\|r^l\le \exp(C_1r^2/m).
+\end{equation}
+We truncate this series at degree \(d=\lfloor\kappa m\rfloor\), with \(\kappa>0\) small. For \(2\le l\le
+d\), taking \(r=c\sqrt{ml}\) for small fixed \(c\) gives
+\[
+ \|A_l\|\le (C'/\sqrt{ml})^l,\qquad
+ l!\|A_l\|\le(C'\sqrt\kappa)^l .
+\]
+Write \(P_d(y)=\sum_{l=0}^d A_l[y^{\odot l}]\) and first sum the polynomial over \emph{all} compatible
+prescriptions,
+\[
+ Z^{(d)}=e^{\mathscr L(\mu)-\xi[\mu]}
+        \sum_U w_U e^{\xi[T_U]}P_d(Y_U),\qquad
+ N_\xi^{-1}Z^{(d)}-1=\sum_{l=2}^d A_l[M_l].
+\]
+By \eqref{eq:full-moment} the norm of term \(l\) is bounded by \([C'(\sqrt{S_*/m}+\sqrt{l/m})]^l\). Take
+\(\kappa,S_*/m\) small enough that the bracket is at most \(1/2\). Keeping the first two factors and
+bounding the rest by \(2^{2-l}\) gives
+\begin{equation}\label{eq:trunc-activation}
+ \|N_\xi^{-1}Z^{(d)}-1\|\le C'(S_*+1)/m .
+\end{equation}
+
+It remains to compare \(Z^{(d)}\) with \(Z\), which we do in two ranges of the size of \(U\). For
+\(h=|U|\le a'm\), where \(0<a'<a_*\), dropping \(\delta_U\) in \eqref{eq:rook-inclusions} costs at most
+\(C'e^{-c_1m+C'S_*}\) after normalization by \(N_\xi\), using \(L(T_U)\le h\) and
+\eqref{eq:polymer-bounds}. In this range
+\[
+ e^{L(T_U)}
+ = e^{\mathscr L(\mu)-\xi[\mu]} e^{\xi[T_U]}\Psi(Y_U).
+\]
+Choose \(c'>0\) with \(c'\sqrt\kappa\le r_1\) and \(C_1(c')^2<(\log 2)/2\) in \eqref{eq:psi-majorant}.
+Take \(r=c'\sqrt\kappa\,m\) and require \(3a'm+C'S_*\le r/2\). Then \(\|Y_U\|\le r/2\) and
+\[
+ \|\Psi(Y_U)-P_d(Y_U)\|
+ \le2^{-d-1}e^{C_1(c')^2\kappa m}\le e^{-(\log 2)\kappa m/2}.
+\]
+The sum over \(U\) with the factor \(e^{\xi[T_U]}\) and the normalization cost at most \(e^{C'S_*}\).
+
+For \(h>a'm\) the exact normalized sum costs at most \(e^{-a'm+C'S_*}\) by the all-size bound of
+Lemma~\ref{lem:rook-inclusions} and \eqref{eq:polymer-bounds}. For the polynomial, take
+\(C'\sqrt\kappa\le1\) in the factorial estimate, so that \(\|P_d(Y_U)\|\le e^{\|Y_U\|}\le e^{3h+C'S_*}\).
+The factor \(e^{\xi[T_U]}\) costs at most \(e^{3h}\), and the same bound for large sets follows
+from~\eqref{eq:polymer-bounds}. In this range \(L(T_U)\) is not used, and it need not even be defined.
+
+These choices are compatible if they are made in the following order. First fix the constants of
+Lemma~\ref{lem:rook-inclusions} and a preliminary threshold for the load, which serves
+for~\eqref{eq:polymer-bounds}, for the contraction, and for~\eqref{eq:psi-majorant}. Next fix \(\kappa\)
+for the coefficient and moment estimates, then \(c'\) and \(3a'<c'\sqrt\kappa/4\). Finally decrease
+\(S_*/m\) so that the factors \(e^{C'S_*}\) take up at most half of the smallest of the three positive
+exponential rates \(c_1,(\log 2)\kappa/2,a'\). Since \(S_*/m=\epsilon+1/m\), one fixed threshold for the
+load serves for all sufficiently large \(m\). By \eqref{eq:trunc-activation}, after one further decrease
+if necessary,
+\[
+ \|N_\xi^{-1}Z-1\|\le C'(S_*+1)/m+C'e^{-c_*m}<1/2.
+\]
+At every \(F\) all these quantities are real and \(N_\xi>0\), so \(Z(F)>0\). The logarithm of
+\(N_\xi^{-1}Z\) is given by its convergent power series about one. Adding it to \(\log N_\xi\) gives the
+real logarithm of \(Z\), with norm \(O(S_*)\). This proves \eqref{eq:activation-norm}.
+
+Finally, let \(\pi U\) be the set of rows that meet \(U\). When only whole rows are activated, \(z^U\)
+becomes the indicator of \(\pi U\subseteq Y\), and its average \(\mathfrak B_m\) is the polynomial
+\(z^{|\pi U|}\). Hence
+\[
+ \mathfrak B_m L_{\rm phys}(z)
+   =\sum_{U\subseteq A}(\Delta_U\log Z) z^{|\pi U|}.
+\]
+Since \(|\pi U|\le |U|\), \eqref{eq:activation-norm} gives the asserted disk bound. If the sites are
+weighted by \(D\), the total mass of the placements allowed on the face \(Y\) is \(\per D\,Z(A[Y])\), so
+the logarithms on all the faces differ from \(L_{\rm phys}\) by the same constant \(\log\per D\). This
+proves Theorem~\ref{thm:activation}.\hfill\(\square\)

@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[english]{babel}
+\addto\captionsenglish{\renewcommand{\figurename}{Figure}}
+\input{estilo}
+\input{operadores}
+\hypersetup{pdfauthor={Dilan Steven Mejia},
+ pdftitle={The 1/n² correction to the canonical n-queens predictor},
+ pdfsubject={Asymptotic enumeration; second correction to the canonical predictor},pdflang={en}}
+\title{The $1/n^2$ correction\\to the canonical $n$-queens predictor}
+\author{Dilan Steven Mejia\thanks{\href{mailto:mejiadilan@hotmail.com}{%
+ \nolinkurl{mejiadilan@hotmail.com}}}}
+\date{}
+\begin{document}
+\maketitle
+\input{partes/resumen}
+\input{partes/intro}
+\input{partes/resultado}
+\input{partes/guia_notacion}
+\input{partes/predictor_finito}
+\input{partes/mapa_prueba}
+\input{partes/dependencias}
+\input{partes/resultados_importados}
+\input{partes/datos}
+\input{partes/estados}
+\input{partes/verificacion}
+\appendix
+\input{partes/inserciones}
+\input{partes/llegada}
+\input{partes/transferencia}
+\input{partes/mallas}
+\input{partes/comparacion}
+\input{partes/enlace}
+% la seccion 6 va despues de los apendices y conserva su numero
+\setcounter{section}{5}\setcounter{subsection}{0}
+\renewcommand{\thesection}{\arabic{section}}\renewcommand{\theHsection}{\arabic{section}}
+\input{partes/abiertos}
+\input{partes/declaracion}
+\input{bibliografia}
+\end{document}

@@ -1,0 +1,74 @@
+\subsection{Which residual boards occur at the cut-off?}\label{sec:macro}
+From the stopping argument of~\cite[\S4 and Prop.~6.4]{tc} we use only the part that concerns a positive
+fraction of the rows, as listed in Section~\ref{sec:importados}. The arrival estimates of
+Appendix~\ref{sec:arrival} require short oblique lines, and their constants must be fixed before the
+cut-off is chosen. We therefore specify the inputs and the order in which they are used.
+
+Choose a remaining row uniformly and in it sample a cell with the Bethe weights \(p_e\) of the parent.
+Denote this law by \(\mathbb P_{\rm B}\). Use the discrepancy \(\Delta=\Delta_0+\Delta_F+\Delta_R\)
+of~\cite[\S4.2]{tc}, whose terms measure, respectively, the discrepancy of the free lines on intervals, of
+the available crossings along each line, and of the rectangle counts. Fix a cut-off \(0<b<1\), write
+\(m=\lceil bn\rceil\), and stop when \(\Delta\ge\varrho\) for the first time or when the size reaches
+\(m\), whichever occurs first. Write \(\tau\) for the stopping time. The event \(H\) is that the process
+arrives at \(m\) and that \(\Delta<\varrho\) on all its boards, including the last one.
+
+The rectangular gap, reconstruction and stopping estimates of~\cite[Lemma~4.6, Props.~4.9 and~4.11]{tc}
+give the following, with the constants in the proof of~\cite[Cor.~4.12]{tc}. We may first fix constants
+\(C,c,\gamma>0\) that depend only on the profile. For any given \(b\) choose \(\varrho\) sufficiently
+small, then the interval partition sufficiently fine, and finally \(n\) sufficiently large. At every size
+\(s\) up to the stop, the Bethe point satisfies
+\begin{equation}\label{eq:macro}
+ s\max p_e\le C,\qquad \min_f h_f\ge c,\qquad
+ 1-\sigma_2(p)\ge\gamma,\qquad
+ \mathbb P_{\rm B}(H^c)\le C_b e^{-c_bn},
+\end{equation}
+where \(\sigma_2(p)\) is the second largest singular value of the doubly stochastic matrix \(p\), and the
+last estimate is for the stopped process. The first three are the diffusion, vacancy and gap bounds of
+Section~\ref{sec:importados}. They must also hold on the board of first exit. For it we use the
+deterministic reconstruction with tolerance \(2\varrho\). Occupying one line changes at most one cell of a
+transverse line that is still free, and it freezes the observation of the lines that it occupies. It
+changes \(O(n^3)\) of the rectangle tuples. With the partition fixed, the normalized change in the
+discrepancy, including the change in the targets, is \(O_b(n^{-1})\). Thus, for large \(n\), the board of
+first exit is within this tolerance, and the three bounds hold on it with relaxed constants. The constants
+in the probability estimate may depend on the chosen partition.
+
+\begin{lema}[Length at arrival]\label{lem:length}
+For every free oblique \(f\) on \(H\), the set \(E(B_\tau)\) of available cells satisfies
+\[
+ \frac{|E(B_\tau)\cap f|}{m}\le b+\frac1n+\frac{\varrho}{b}.
+\]
+Consequently, \(b\) can be fixed so that the hypotheses of Theorem~\ref{thm:local} and of
+Theorem~\ref{thm:activation} hold on \(H\).
+\end{lema}
+\begin{proof}
+Write \(F_{f,I}\) for the observed count on the part of \(f\) in the interval \(I\), divided by \(n\), and
+\(F_{f,I}^*\) for its target. At \(x=m/n\) a cell of \(f\) is counted when the other three lines through
+it are free, so the target has density \(x^2U_{\rm opp}\) on an interval of length at most one, where
+\(0<U_{\rm opp}\le1\) is the vacancy profile of the opposite diagonals. Summing over the intervals \(I\)
+of the partition gives
+\[
+ n^{-1}|E(B_\tau)\cap f|=\sum_I F_{f,I}
+   \le \sum_I F^*_{f,I}+\Delta_F\le x^2+\varrho .
+\]
+Dividing by \(x\) proves the bound. The count on the left already excludes the cells blocked by the
+opposite diagonal.
+
+Choose admissible diffusion and gap bounds for the rook scaling with some slack relative
+to~\eqref{eq:macro}. A relative length \(\alpha\) gives Bethe load at most \(C\alpha\). The rebalancing
+estimate of Appendix~\ref{sec:arrival} yields \(D_e/p_e=1+O(\alpha+1/m)\) on the support, and hence a rook
+load of at most \(2C\alpha\), with the chosen diffusion and gap bounds. Indeed, a relative change of size
+\(\delta\) in the entries changes the operator norm by at most \(\delta\), by the bounds on the absolute
+row and column sums. Take \(0<\alpha<1\) small enough for all the local and activation estimates with
+these bounds. Now choose \(b=\alpha/8\) and \(0<\varrho<\alpha b/4\) within the reconstruction tolerance.
+For large \(n\) the bound of the lemma is then less than \(\alpha\).
+\end{proof}
+
+On an exit board without completions the count is zero. If there are completions, the static estimate
+of~\cite[Prop.~6.4]{tc} applies, with \(2n-1\le2s/b\) labels in each oblique family. In the notation of
+Section~\ref{sec:finito} it gives \((\log Q(B_\tau)-L(B_\tau))^+\le C_b n^{2/3}\). Together with the local
+comparison in Lemma~\ref{lem:compare}, this gives, for fixed \(J\ge2\),
+\begin{equation}\label{eq:exit}
+ Y_\tau=Q(B_\tau)e^{-P_J(B_\tau)},\qquad
+ 0\le Y_\tau\mathbf1_{H^c}\le \exp\{C_{b,J}(1+n^{2/3})\},
+\end{equation}
+in both cases.

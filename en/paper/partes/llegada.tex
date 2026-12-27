@@ -1,0 +1,65 @@
+\section{The logarithm of the count at arrival}\label{sec:arrival}
+
+Consider a history that reaches the prescribed cut-off with its discrepancy below the threshold on every
+board, including the last one. This is the event \(H\) of Appendix~\ref{sec:macro}. On the board that is
+left, which we call the \emph{arrival board}, each oblique line has few available sites relative to the
+number of free rows (Lemma~\ref{lem:length}). The contribution of all the other histories is bounded
+separately in Appendix~\ref{sec:transferencia}. The completions of the arrival board are the rook
+placements on the mask of available sites in which no two pieces share an oblique line, so their number is
+a permanent times the probability that a random rook placement has no such pair. In this appendix we bound
+the logarithm of this probability.
+
+Later we shall impose the diagonal constraints on some rows only. We therefore work with an arbitrary set
+of \emph{active} sites and require only that no two occupied active sites attack each other on a diagonal.
+We take the logarithm for each choice of the active sites and average afterwards over the choices of
+active rows. Part of the argument is to prove that the probability is positive for every choice.
+
+In this appendix \(A\) and \(D\) denote the mask and its scaling, and not the two families of oblique
+lines. Thus \(A\) is the support of the mask, with \(m\) surviving rows and \(m\) surviving columns, and
+the diagonals keep the labels that they have on the original board. Let \(D\) be a doubly stochastic
+scaling~\cite{sk} of the binary mask, positive on \(A\), and put \(\mathsf U_s=\mathbf1\mathbf1^\top/s\)
+in dimension \(s\), which is the matrix \(U_s\) of Appendix~\ref{sec:insertions}. We assume that
+\begin{equation}\label{eq:rook-class}
+ m\max_{i,j}D_{ij}\le C,\qquad
+ \|D-\mathsf U_m\|_2\le r_0<1 ,
+\end{equation}
+where \(\|\cdot\|_2\) is the Euclidean operator norm on matrices. The constants below depend only on \(C\)
+and \(r_0\). We call them class constants, and we write \(C_1,C_2\) or \(C'\) for bounds that may increase
+from line to line. Let \(\epsilon=\max_f\sum_{e\in f}D_e\), where \(f\) runs over both families of
+diagonals. For \(F\subseteq A\) let \(Z(F)\) be the probability that a uniform rook placement has no two
+pieces on sites of \(F\) that share a diagonal. Write
+\[
+ \Delta_U g=\sum_{V\subseteq U}(-1)^{|U|-|V|}g(V),
+ \qquad A[Y]=\{(i,j)\in A:i\in Y\}.
+\]
+
+\begin{teorema}[Activation at arrival]\label{thm:activation}
+For all sufficiently large \(m\) satisfying \eqref{eq:rook-class} and sufficiently small \(\epsilon\),
+with both thresholds uniform in the class, we have \(Z(F)>0\) for every \(F\subseteq A\) and
+\begin{equation}\label{eq:activation-norm}
+ \sum_{U\subseteq A}2^{|U|}|\Delta_U\log Z|\le C'(1+m\epsilon).
+\end{equation}
+In particular, for \(L_{\rm phys}(Y)=\log Z(A[Y])\),
+\[
+ \sup_{|z|\le2}|\mathfrak B_m L_{\rm phys}(z)|\le C'(1+m\epsilon),
+ \qquad
+ \mathfrak B_m g(z)=\sum_{Y\subseteq[m]}z^{|Y|}(1-z)^{m-|Y|}g(Y).
+\]
+\end{teorema}
+
+The proof develops the activation argument of~\cite[App.~B.2]{c1} in the form needed here. It rests on the
+inclusion probabilities \(p_U=\Pr(U\subseteq\mathcal R)\) of the random placement \(\mathcal R\). Once the
+rows and columns of \(U\) have been deleted, every remaining site of the mask is still available, so
+\(p_U\) is a quotient of two permanents. This would not be so if we prescribed the exact intersection of
+\(\mathcal R\) with a list of sites, because the unoccupied sites of the list would then be forbidden, and
+the difference matters when \(|U|\) is proportional to \(m\). We first construct a single analytic
+approximation for the inclusion probabilities, valid up to sets \(U\) of that size, and then sum its
+errors with the weights of the diagonal pairs.
+\input{partes/lle_escala}
+\input{partes/lle_punto}
+\input{partes/lle_gamma}
+\input{partes/lle_gamma_prueba}
+\input{partes/lle_prescripcion}
+\input{partes/lle_algebra}
+\input{partes/lle_componentes}
+\input{partes/lle_momentos}

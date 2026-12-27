@@ -1,0 +1,40 @@
+\subsection{Continuing the row defect}
+
+We can now bound the row defect. Near \(z=0\) the first local estimate makes it small, and an estimate of
+Hadamard type carries this smallness along the segment up to \(z=1\).
+
+In a slightly smaller tube \(\log\det W\) is bounded, with initial value \(\log2\). Indeed, \(W'\) has
+entries \(O_b(1/s)\) by Cauchy's estimate on \(W-I\), and the row norm of the inverse bounds
+\(\tr(W^{-1}W')\) by \(O_b(1)\). The entries of \(d\) satisfy the hypotheses of Lemma~\ref{lem:cost}
+throughout this smaller tube. Put
+\[
+ H_e(z)=w_e(z)\exp\{P_J(w(z)|_{-e})-P_J(w(z))\},\qquad
+ f_i(z)=\sum_{e\ni i}H_e(z)-1 .
+\]
+The removed lines have bounded total absolute mass, correcting the surviving weights changes the total
+mass by \(O_b(1)\), and the logarithmic scales of the child sum to \(O_b(1)\). The change in the factorial
+term is bounded as well. It follows that
+\[
+ \sup_z|H_e(z)|\le C_{b,J}/s,\qquad
+ \sum_{e\ni i}\sup_z|H_e(z)|\le C_{b,J}.
+\]
+
+Reduce \(\rho<1\) so that the disc of radius \(2\rho\) lies in all the smaller tubes. Write \(R_e,R_p\)
+for the local errors \(\log Z-P_J\) of the child and of the parent. Since each covering uses exactly one
+atom at \(i\), extracting the row exactly gives, modulo \(z^{N+1}\),
+\[
+ f_i=\sum_{e\ni i}H_e(1-e^{R_e-R_p}).
+\]
+Cauchy's estimate gives \(\sum_e\|H_e\|_{\rho,N}=O_{b,J}(1)\). The norm is submultiplicative, so by the
+first local estimate \(\|f_i\|_{\rho,N}=O_{b,J}(s^{-J-1})\). Only the terms of \(f_i\) of degree greater
+than \(N\) are missing, and they cost \(O_{b,J}(2^{-N})=O_{b,J}(n^{-J-2})\) on \(|z|\le\rho\). This
+argument applies to \(f_i\), which is defined through the potential, and not to the exact partition
+functions, which may have zeros elsewhere in the tube.
+
+For either class \(u\) choose \(0<h_u\le\rho\) so that the closed discs of radius \(4h_u\) about the
+segment lie in the tube where the bounds hold. Use \(p_u=\lceil1/h_u\rceil\) equal steps. The disc of
+radius \(h_u\) about the next center is contained in the disc of radius \(2h_u\) about the present one. By
+Hadamard's three-circles theorem at the radii \(h_u,2h_u,4h_u\), the exponent is halved at each step. Thus
+\(|f_i(1)|=O_{b,J}(s^{-2^{-p_u}(J+1)})\). The behavior of \eqref{eq:potential} under changes of scale
+returns the row to its original weights. Taking \(\log(1+f_i(1))\) proves the row estimate with
+\(\alpha_u=2^{-p_u}\).
