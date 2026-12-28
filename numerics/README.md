@@ -24,9 +24,10 @@ python3 stationary_term.py 24 60 107      # log Q_pred(n) and n A_n
 python3 enumerate_cost_one.py             # the list of diagrams of cost one, about 20 seconds
 python3 cost_one.py --check 24 25 36 60   # recomputes some sums and compares them with two_loops.csv
 
-gcc -O3 -march=native -fopenmp three_loops/three_loops.c -o three_loops/three_loops -lm gcc -O2 -fopenmp
-three_loops/split_diagrams.c -o three_loops/split_diagrams -lm python3 three_loops.py 8 11 12 16 # recomputes some sums and
-compares them with three_loops.csv ```
+gcc -O3 -march=native -fopenmp three_loops/three_loops.c -o three_loops/three_loops -lm
+gcc -O2 -fopenmp three_loops/split_diagrams.c -o three_loops/split_diagrams -lm
+python3 three_loops.py 8 11 12 16         # recomputes some sums and compares them with three_loops.csv
+```
 
 The time of `cost_one.py` grows like n⁴. The time of `three_loops.py` grows faster, from ten seconds at n = 12 to a few
 minutes at n = 24 with two threads. The largest boards were computed with 24 threads.
